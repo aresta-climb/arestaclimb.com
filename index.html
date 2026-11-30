@@ -1,21 +1,17 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
-  <script>try{const t=localStorage.getItem('aresta-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aresta Climb — Croquis de Escalada Offline</title>
-  <meta name="description" content="Croquis interativos de escalada em rocha, setores, vias, acessos e regras locais. Leve no bolso e consulte 100% offline.">
+  <title>Aresta Climb — Croquis de escalada feitos pela comunidade</title>
+  <meta name="description" content="Croquis interativos, acessos, setores e vias de escalada para consultar no campo, inclusive offline. Feito pela comunidade e aberto para o mundo.">
   <meta name="keywords" content="croqui de escalada, escalada em rocha, vias de escalada, offline first, Minas Gerais, Serra do Cipó, Aresta Climb">
   <link rel="canonical" href="https://arestaclimb.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Aresta Climb">
-  <!-- Open Graph / WhatsApp / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Aresta Climb">
   <meta property="og:url" content="https://arestaclimb.com/">
-  <meta property="og:title" content="Aresta Climb — Quer um Beta? Use o Aresta!">
+  <meta property="og:title" content="Aresta Climb — Croquis de escalada feitos pela comunidade">
   <meta property="og:description" content="Croquis interativos, setores e vias 100% offline no iOS e Android.">
   <meta property="og:image" content="https://arestaclimb.com/og.png">
   <meta property="og:image:secure_url" content="https://arestaclimb.com/og.png">
@@ -26,557 +22,227 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Aresta Climb — Quer um Beta? Use o Aresta!">
+  <meta name="twitter:title" content="Aresta Climb — Croquis de escalada feitos pela comunidade">
   <meta name="twitter:description" content="Croquis interativos, setores e vias 100% offline no iOS e Android.">
   <meta name="twitter:image" content="https://arestaclimb.com/og.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/assets/logo_app.png">
   <link rel="apple-touch-icon" href="/assets/logo_app.png">
-  <link rel="stylesheet" href="/src/landing.css">
+  <link rel="stylesheet" href="/src/pagina-inicial.css">
   <script defer src="https://analytics.arestaclimb.com/script.js" data-website-id="acafa0de-17ce-402b-a249-876ca5722659"></script>
-  <script type="module" src="/src/landing.js"></script>
+  <script type="module">
+    import { configurarMenuDaLanding, configurarRolagemDaLanding } from "/src/landing.js";
+    configurarMenuDaLanding(document.querySelector(".premiumMobileMenu"));
+    configurarRolagemDaLanding(document.querySelector(".navWrap"), window);
+  </script>
 </head>
 <body>
-  <!-- Header / Barra de Navegação -->
-  <header class="header">
-    <div class="container nav">
-      <a href="#inicio" class="logo" aria-label="Aresta Climb - Início">
-        <img src="/assets/logo_app.png" alt="Aresta Climb Logo" class="logo-img" width="34" height="34">
-        <span>ARESTA CLIMB</span>
-      </a>
-      <nav class="navlinks" aria-label="Navegação principal">
-        <a href="/croquis">Croquis</a>
-        <a href="#app">Aplicativo</a>
-        <a href="#offline">Offline</a>
-        <a href="#cobertura">Cobertura</a>
-        <a href="#autoria">Autoria</a>
-        <a href="#editor">Editor</a>
-        <a href="#codigo-aberto">Código Aberto</a>
-        <a href="#faq">FAQ</a>
-        <a href="#comunidade">Comunidade</a>
+  <div class="navWrap">
+    <div class="wrap">
+      <nav class="nav" aria-label="Navegação principal">
+        <a class="brand" href="#inicio"><span class="brandIcon"><img src="/assets/landing/simbolo-branco.svg" width="300" height="167" alt="Símbolo da montanha Aresta Climb" title="Aresta Climb — escalada, croquis e território" decoding="async" fetchpriority="high"></span><span class="brandName">ARESTA CLIMB</span></a>
+        <div class="navLinks">
+          <a href="#contribuir">Contribuir</a>
+          <a href="#aplicativo">Aplicativo</a>
+          <a href="#territorio">Território</a>
+          <a href="#transparencia">Transparência</a>
+        </div>
+        <div class="navActions">
+          <button class="theme" id="themeToggle" aria-label="Alternar tema">☼</button>
+          <details class="premiumMobileMenu">
+            <summary aria-label="Menu de navegação">Menu</summary>
+            <div class="mobileMenuLinks">
+              <a href="#contribuir">Contribuir</a>
+              <a href="#aplicativo">Aplicativo</a>
+              <a href="#territorio">Território</a>
+              <a href="#transparencia">Transparência</a>
+            </div>
+          </details>
+          <a class="btn" href="/app" data-umami-event="download-app-header"><span>Baixar App</span><span>→</span></a>
+        </div>
       </nav>
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro">◐</button>
-        <a href="/app" class="btn btn-primary" style="padding: 10px 18px; font-size: 0.88rem;" data-umami-event="download-app-header">Baixar App</a>
-      </div>
     </div>
-  </header>
-
-  <main id="inicio">
-    <!-- Hero Section -->
-    <section class="container hero">
-      <div class="hero-copy">
-        <div class="eyebrow mono">ESCALADA EM ROCHA · CROQUIS · 100% OFFLINE</div>
-        <h1>Quer um Beta?<br><em>Use o Aresta!</em></h1>
-        <p class="hero-lead">
-          Encontre a via, navegue pela parede e leve o croqui interativo para o campo — pronto para funcionar quando o sinal fica pelo caminho.
-        </p>
-        <div class="hero-actions">
-          <div class="store-badge-group">
-            <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" class="store-badge" aria-label="Baixar na Apple App Store" data-umami-event="download-click" data-umami-event-plataforma="ios">
-              <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-              <span class="store-badge-text">
-                <small>Disponível na</small>
-                <strong>App Store</strong>
-              </span>
-            </a>
-
-            <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" class="store-badge" aria-label="Baixar no Google Play" data-umami-event="download-click" data-umami-event-plataforma="android">
-              <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
-              <span class="store-badge-text">
-                <small>Disponível no</small>
-                <strong>Google Play</strong>
-              </span>
-            </a>
+  </div>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap heroContent">
+        <div>
+          <h1 class="display">A escalada é de quem <span class="accent">a constrói.</span></h1>
+          <p>O Aresta reúne croquis de escalada para consultar até sem sinal. Conhece um pico que ainda falta, tem um croqui ou quer ajudar a manter as informações atualizadas? Construa com a gente.</p>
+          <div class="heroBtns">
+            <a class="btn" href="#indicar-pico">Indicar um pico ↓</a>
+            <a class="btn ghost" href="#ajudar-projeto">Quero contribuir ↓</a>
+            <a class="textlink" href="/app">Baixar o app ↗</a>
           </div>
-
-          <div class="hero-subactions">
-            <button id="open-qr-modal" class="btn-qr-trigger" aria-label="Abrir QR Code para baixar no celular" data-umami-event="visualizou-qr" data-umami-event-origem="hero">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              Escanear QR Code no celular
-            </button>
-            <a href="/croquis" class="btn-qr-trigger" data-umami-event="explorar-croquis" data-umami-event-origem="hero">Explorar Croquis na Web ↗</a>
-            <a href="/editor" class="btn-qr-trigger" data-umami-event="conhecer-editor" data-umami-event-origem="hero">Conhecer o Editor Desktop ↗</a>
-          </div>
-        </div>
-        <div class="hero-note mono">OFFLINE FIRST / DADOS ORGANIZADOS / CONSTRUÇÃO COLETIVA</div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="rock-backdrop"></div>
-        <div class="phone-mockup">
-          <img src="/assets/app/croqui-interativo.png" alt="Tela real do aplicativo Aresta mostrando croqui interativo">
-        </div>
-        <span class="phone-pill pill-1 mono">✓ 100% OFFLINE EM CAMPO</span>
-        <span class="phone-pill pill-2 mono">PICOS · SETORES · VIAS</span>
-      </div>
-    </section>
-
-    <!-- A Dor vs A Solução -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2>Menos caça à informação.<br>Mais tempo na parede.</h2>
-          <p>
-            Uma interface pensada para juntar aquilo que costuma estar fragmentado em PDFs pesados, mensagens de WhatsApp, fotos de fotos e anotações perdidas.
-          </p>
-        </div>
-        <div class="cards-triad">
-          <article class="card-item">
-            <div>
-              <span class="num mono">01 / CROQUI INTERATIVO</span>
-              <h3>O que escalar?</h3>
-              <p>Toque nas linhas desenhadas sobre a foto da parede para abrir a via, graduação, proteções e histórico.</p>
-            </div>
-            <div class="card-trace"></div>
-          </article>
-          <article class="card-item">
-            <div>
-              <span class="num mono">02 / ACESSOS E MAPAS</span>
-              <h3>Como chegar?</h3>
-              <p>Mapas de setores, trilhas e pontos de referência no bolso antes da estrada terminar e o sinal sumir.</p>
-            </div>
-            <div class="card-trace"></div>
-          </article>
-          <article class="card-item">
-            <div>
-              <span class="num mono">03 / CONTEXTO E REGRAS</span>
-              <h3>O que saber?</h3>
-              <p>Recomendações locais, ética de mínimo impacto, estado das paradas e avisos dos mantenedores do pico.</p>
-            </div>
-            <div class="card-trace"></div>
-          </article>
         </div>
       </div>
     </section>
-
-    <!-- Showcase Interativo do Aplicativo -->
-    <section id="app" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>O Aresta na palma da mão.</h2>
-          <p>
-            Explore os recursos desenhados especificamente para a rotina de quem escala: visual escuro de alto contraste, navegação direta e foco no conteúdo da rocha.
-          </p>
+    <section id="contribuir" class="intro section">
+      <div class="wrap">
+        <p class="caps accent">CONSTRUA COM A GENTE</p>
+        <h2 class="display">Qual vai ser sua primeira contribuição?</h2>
+        <p class="copy">Quem conhece o pico pode ajudar a documentar as vias, preservar a autoria e manter as informações em dia.</p>
+        <div class="questionGrid">
+          <article class="qCard" id="indicar-pico">
+            <h3>Indique um pico.</h3>
+            <p>Conte o nome, a cidade e como você conhece o lugar. Se houver um croqui ou uma referência pública, mande junto.</p>
+            <div class="actions">
+              <a class="btn" href="mailto:contato@arestaclimb.com?subject=Aresta%20%7C%20Indica%C3%A7%C3%A3o%20de%20pico&amp;body=Nome%20do%20pico%3A%0ACidade%20e%20estado%3A%0ARefer%C3%AAncia%20p%C3%BAblica%20ou%20croqui%20existente%20%28se%20houver%29%3A%0AComo%20voc%C3%AA%20conhece%20o%20pico%3F%0ASe%20souber%20como%20aproximar%20o%20Aresta%20de%20um%20grupo%20local%2C%20conte%20como%3A%0A" data-umami-event="indicar-pico">Enviar indicação por e-mail ↗</a>
+            </div>
+          </article>
+          <article class="qCard" id="contribuir-croqui">
+            <h3>Envie ou corrija um croqui.</h3>
+            <p>Diga qual pico, setor ou via precisa de atualização. Se você tem material, indique a fonte e quem produziu o croqui.</p>
+            <div class="actions">
+              <a class="btn" href="mailto:contato@arestaclimb.com?subject=Aresta%20%7C%20Contribui%C3%A7%C3%A3o%20de%20croqui&amp;body=Pico%2C%20cidade%20e%20estado%3A%0ASetor%20ou%20via%20%28se%20houver%29%3A%0AO%20que%20voc%C3%AA%20quer%20enviar%20ou%20corrigir%3F%0ALink%20p%C3%BAblico%2C%20autoria%20e%20fonte%20%28se%20houver%29%3A%0A" data-umami-event="contribuir-croqui">Enviar contribuição ↗</a>
+              <a class="textlink" href="/editor" data-umami-event="conhecer-editor">Conhecer o Editor ↗</a>
+            </div>
+          </article>
+          <article class="qCard" id="ajudar-projeto">
+            <h3>Ajude o projeto.</h3>
+            <p>Quer colaborar com curadoria, pesquisa, testes, design, código ou comunicação? Conte o que você quer fazer primeiro.</p>
+            <div class="actions">
+              <a class="btn" href="mailto:contato@arestaclimb.com?subject=Aresta%20%7C%20Quero%20contribuir%20com%20o%20projeto&amp;body=Nome%3A%0ACidade%20e%20estado%3A%0AComo%20quer%20ajudar%3F%20Ex.%3A%20curadoria%2C%20pesquisa%2C%20testes%2C%20design%2C%20c%C3%B3digo%20ou%20comunica%C3%A7%C3%A3o.%0AQue%20primeira%20tarefa%20voc%C3%AA%20teria%20interesse%20em%20assumir%3F%0A" data-umami-event="ajudar-projeto">Falar com a equipe ↗</a>
+              <a class="textlink" href="/comunidade" data-umami-event="comunidade-whatsapp-click">Entrar na comunidade ↗</a>
+            </div>
+          </article>
         </div>
-        <div class="showcase-layout">
-          <div class="showcase-tab-list" role="tablist" aria-label="Recursos do aplicativo">
-            <button class="showcase-tab active" role="tab" aria-selected="true" data-index="0">
-              <span class="tab-icon">01</span>
+        <p class="subtle" style="margin-top:20px">Os botões de envio abrem um e-mail com perguntas prontas. A equipe pode pedir mais contexto ou conversar com quem conhece o pico antes de publicar. Preserve a autoria e evite enviar coordenadas sensíveis.</p>
+      </div>
+    </section>
+    <section class="product section" id="aplicativo">
+      <div class="wrap productGrid">
+        <div id="app">
+          <div class="caps" style="color:var(--accent)">Aplicativo</div>
+          <h2 class="display">O Aresta na palma da mão.</h2>
+          <p>Uma interface escura de alto contraste, navegação direta e foco no conteúdo da rocha. Os recursos são organizados para a rotina de quem precisa consultar rápido e continuar usando mesmo fora de cobertura.</p>
+          <div class="featureList">
+            <div class="feature">
+              <div class="n">01</div>
               <div>
-                <h3>Croqui Interativo na Foto</h3>
-                <p>Navegue pelas paredes e toque nas linhas para abrir os dados no contexto da rocha.</p>
+                <b>Croqui interativo na foto</b>
+                <span>Navegue pela parede e abra os dados no contexto visual da rocha.</span>
               </div>
-            </button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-index="1">
-              <span class="tab-icon">02</span>
+            </div>
+            <div class="feature">
+              <div class="n">02</div>
               <div>
-                <h3>Explorar Setores e Picos</h3>
-                <p>Descubra picos esportivos, tradicionais e boulders com localização e acessos.</p>
+                <b>Explorar setores e picos</b>
+                <span>Consulte áreas esportivas, tradicionais e boulders com localização e acessos.</span>
               </div>
-            </button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-index="2">
-              <span class="tab-icon">03</span>
+            </div>
+            <div class="feature">
+              <div class="n">03</div>
               <div>
-                <h3>Ficha da Via & Beta</h3>
-                <p>Consulte grau, quantidade de costuras, conquistadores e dicas de segurança.</p>
+                <b>Ficha da via &amp; beta</b>
+                <span>Veja grau, proteções, conquistadores e informações técnicas disponíveis.</span>
               </div>
-            </button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-index="3">
-              <span class="tab-icon">04</span>
+            </div>
+            <div class="feature">
+              <div class="n">04</div>
               <div>
-                <h3>100% Salvo Offline</h3>
-                <p>Baixe o pacote do pico em casa e consulte tudo na rocha sem depender de sinal.</p>
-              </div>
-            </button>
-          </div>
-
-          <div class="showcase-visual">
-            <div class="showcase-phone-frame">
-              <img id="showcase-screen" src="/assets/app/croqui-interativo.png" alt="Croqui Interativo no Aplicativo Aresta">
-              <span id="showcase-badge" class="showcase-badge-pill mono">Toque na linha e abra a via</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Modo Offline Imersivo (Dark Zone) -->
-    <section id="offline" class="section section-offline">
-      <div class="container">
-        <div class="section-head">
-          <h2>Funciona offline. De verdade.</h2>
-          <p>
-            O sinal acaba, mas o croqui continua funcionando. Baixe as informações antes de sair da cidade e leve a segurança dos dados para a base da via.
-          </p>
-        </div>
-        <div class="offline-flow-grid">
-          <div class="offline-step-card">
-            <div class="glyph">⬇</div>
-            <div>
-              <b>01. Baixe na cidade</b>
-              <span>Salve o pico completo com fotos, croquis e mapas enquanto estiver no Wi-Fi ou 4G.</span>
-            </div>
-          </div>
-          <div class="offline-step-card">
-            <div class="glyph">⛰</div>
-            <div>
-              <b>02. Vá para a rocha</b>
-              <span>Acesse a trilha e o setor com tranquilidade, sem depender de cobertura de operadora.</span>
-            </div>
-          </div>
-          <div class="offline-step-card">
-            <div class="glyph">⚡</div>
-            <div>
-              <b>03. Consulte no setor</b>
-              <span>Toque nas vias, confira o grau e as proteções instantaneamente no pé da parede.</span>
-            </div>
-          </div>
-          <div class="offline-step-card">
-            <div class="glyph">↻</div>
-            <div>
-              <b>04. Atualize na volta</b>
-              <span>Envie sugestões de correções, novas conquistas e mudanças de acesso quando reconectar.</span>
-            </div>
-          </div>
-        </div>
-        <div class="offline-signal-badge mono">● ● ▰ SEM SINAL NÃO SIGNIFICA SEM INFORMAÇÃO</div>
-      </div>
-    </section>
-
-    <!-- Prova Real & Cobertura -->
-    <section id="cobertura" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Uma base real para começar a explorar.</h2>
-          <p>
-            O Aresta já reúne milhares de vias e centenas de setores organizados e disponíveis para consulta imediata no aplicativo.
-          </p>
-        </div>
-        <div class="metrics-grid">
-          <div class="metric-box">
-            <strong>25+</strong>
-            <span>croquis publicados</span>
-          </div>
-          <div class="metric-box">
-            <strong>2.500+</strong>
-            <span>vias e boulders</span>
-          </div>
-          <div class="metric-box">
-            <strong>250+</strong>
-            <span>setores catalogados</span>
-          </div>
-          <div class="metric-box">
-            <strong>MG</strong>
-            <span>e expansão Brasil</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Autoria, Governança & Território -->
-    <section id="autoria" class="section section-alt">
-      <div class="container">
-        <div class="governance-panel">
-          <div class="governance-copy">
-            <div class="eyebrow mono">GOVERNANÇA & AUTORIA</div>
-            <h3>Um croqui é patrimônio coletivo.</h3>
-            <p>
-              Reunimos o trabalho de autores, conquistadores, equipadores e mantenedores locais. Fonte, data, versão e histórico de quem abriu a via são preservados com clareza.
-            </p>
-            <p style="font-size: 0.95rem;">
-              Crédito não equivale a apropriação: autores de croquis possuem canal direto e autonomia plena para <strong>aprovar ou rejeitar mudanças nos próprios croquis</strong>, garantindo fidelidade técnica e respeito à conquista.
-            </p>
-          </div>
-          <div class="governance-network">
-            <div class="gov-node accent">
-              <strong>Autores & Conquistadores</strong>
-              <small>Autonomia para aprovar ou rejeitar mudanças nos próprios croquis e respeito integral ao histórico</small>
-            </div>
-            <div class="gov-node">
-              <strong>Associações & Clubes</strong>
-              <small>Preservação e regras de acesso ao território</small>
-            </div>
-            <div class="gov-node">
-              <strong>Escaladores</strong>
-              <small>Uso responsável e envio de correções</small>
-            </div>
-            <div class="gov-node">
-              <strong>Código Aberto</strong>
-              <small>Transparência total sem venda de dados</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- O Editor Aresta (Desktop) -->
-    <section id="editor" class="section">
-      <div class="container">
-        <div class="editor-layout">
-          <div class="editor-frame">
-            <div class="window-header-bar">
-              <span class="window-dot dot-red"></span>
-              <span class="window-dot dot-yellow"></span>
-              <span class="window-dot dot-green"></span>
-              <span class="window-title">Editor Aresta — Setor Igarameca · Complexo Pedra Grande</span>
-            </div>
-            <img src="/brand/editor-screenshot.png" alt="Editor Aresta Desktop para traçado vetorial de croquis">
-          </div>
-          <div class="editor-copy">
-            <div class="eyebrow mono">FERRAMENTA DESKTOP</div>
-            <h2>Quem conhece o pico constrói o Aresta.</h2>
-            <p>
-              O <strong>Editor Aresta</strong> é o aplicativo desktop oficial para desenhar linhas de vias sobre fotos de alta resolução, cadastrar graus e publicar atualizações em minutos.
-            </p>
-            <div class="editor-features-list">
-              <div class="editor-feature-row">
-                <b>Vetor na foto:</b>
-                <span>Traçado preciso de linhas, paradas e chapeletas sobre a imagem da rocha.</span>
-              </div>
-              <div class="editor-feature-row">
-                <b>Micro-melhorias:</b>
-                <span>Chega de esperar anos por um PDF. Abriu uma via nova? Publique instantaneamente.</span>
-              </div>
-              <div class="editor-feature-row">
-                <b>Sincronização:</b>
-                <span>As alterações são distribuídas diretamente para os usuários do app Aresta Climb.</span>
+                <b>Salvo offline</b>
+                <span>Baixe o pacote do pico e leve fotos, croquis e mapas para a rocha.</span>
               </div>
             </div>
-            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-              <a href="/editor" class="btn btn-primary" aria-label="Conhecer o Editor (Windows, Mac OS e Linux)">Conhecer o Editor (Windows, Mac OS e Linux) ↗</a>
-            </div>
+          </div>
+          <div class="links-app" aria-label="Links do aplicativo Aresta Climb">
+            <a href="/croquis" data-umami-event="explorar-croquis">Explorar croquis na web ↗</a>
+            <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" data-umami-event="download-click" data-umami-event-plataforma="ios">App Store ↗</a>
+            <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" data-umami-event="download-click" data-umami-event-plataforma="android">Google Play ↗</a>
+            <details id="qr-app">
+              <summary data-umami-event="visualizou-qr" data-umami-event-origem="aplicativo">Escanear QR Code</summary>
+              <img width="164" height="164" loading="lazy" src="/assets/qr_arestaclimb.svg" alt="QR Code para abrir o aplicativo Aresta Climb">
+            </details>
+          </div>
+        </div>
+        <div class="phones">
+          <div class="phone front">
+            <img src="data:image/webp;base64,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" alt="Tela inicial real do Aresta Climb" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Código Aberto & Ecossistema Comunitário -->
-    <section id="codigo-aberto" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow mono">CÓDIGO ABERTO · CONSTRUÇÃO COLETIVA</div>
-            <h2>Feito pela comunidade.<br>Aberto para o mundo.</h2>
+    <section id="territorio" class="intro section">
+      <div class="wrap split">
+        <div>
+          <p class="caps accent">03 / PRESERVE · TERRITÓRIO PILOTO PROPOSTO</p>
+          <h2 class="display">Lapinha.<br>Mais do que um pico.</h2>
+          <p class="copy">No Parque Estadual do Sumidouro, a escalada atravessa gerações, conservação, patrimônio e desafios de acesso. Com a Rupestre da Lapa, queremos aproximar conhecimento digital e cuidado local.</p>
+          <div class="actions">
+            <a class="btn light" href="https://evandrojaconi.github.io/aresta-lab/v2/blog/historia-escalada-gruta-da-lapinha/">Conheça a história ↗</a>
+            <a class="btn darkGhost" href="https://www.rupestredalapa.com.br/">Rupestre da Lapa ↗</a>
           </div>
-          <p>
-            O Aresta Climb não tranca dados em paywalls nem cria monopólios sobre a rocha. Nosso aplicativo móvel e nosso banco de dados estruturado são projetos 100% de código aberto, mantidos com transparência e livres para quem quiser auditar, integrar ou contribuir.
-          </p>
         </div>
-
-        <div class="opensource-grid">
-          <article class="opensource-card">
-            <div class="opensource-card-body">
-              <div class="opensource-tag mono">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>REPOSITÓRIO MOBILE</span>
-              </div>
-              <h3>aresta_app</h3>
-              <p>
-                O aplicativo oficial para iOS e Android em Flutter. Focado em alta performance, renderização de traçados vetoriais sobre fotos de alta resolução e funcionamento 100% offline no setor. Todo o código vai ser da comunidade para sempre devido à licença <strong>Mozilla Public License 2.0</strong>.
-              </p>
-            </div>
-            <div class="opensource-card-action">
-              <a href="https://github.com/aresta-climb/aresta_app" target="_blank" rel="noopener" class="btn btn-secondary btn-repo" aria-label="Ver repositório aresta_app no GitHub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>Ver repositório aresta_app ↗</span>
-              </a>
-            </div>
-          </article>
-
-          <article class="opensource-card">
-            <div class="opensource-card-body">
-              <div class="opensource-tag mono">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>BASE DE DADOS & MOTOR</span>
-              </div>
-              <h3>aresta_db</h3>
-              <p>
-                O repositório aberto e pipeline de dados da escalada. Ferramentas em Python para processamento de croquis, validação de regras de acesso e compilação para o app. Todos os metadados vão ser da comunidade para sempre devido à licença <strong>Open Database License 1.0</strong>.
-              </p>
-            </div>
-            <div class="opensource-card-action">
-              <a href="https://github.com/aresta-climb/aresta_db" target="_blank" rel="noopener" class="btn btn-secondary btn-repo" aria-label="Ver repositório aresta_db no GitHub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>Ver repositório aresta_db ↗</span>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="opensource-banner">
-          <div class="opensource-banner-content">
-            <strong>Participe do ecossistema Aresta no GitHub</strong>
-            <span>Escaladores, desenvolvedores, cartógrafos e equipadores: ajude a construir o futuro da documentação da escalada.</span>
-          </div>
-          <a href="https://github.com/aresta-climb" target="_blank" rel="noopener" class="btn btn-primary" aria-label="Conhecer a organização Aresta Climb no GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            <span>Conhecer Organização ↗</span>
-          </a>
+        <div class="panel">
+          <span class="pill">Proposta de cooperação</span>
+          <h3 style="margin-top:20px">O que queremos construir na Lapinha.</h3>
+          <p>Croquis atualizados, memória das vias, comunicação sobre acesso, registro de ocorrências, monitoramento de setores e projetos de regeneração com as autorizações necessárias.</p>
+          <p>Inspirado na ISO 14001:2026: planejar, executar, verificar e melhorar, respeitando as competências do IEF, da gestão do parque e das entidades locais.</p>
+          <p class="subtle">O piloto não implica delegação de gestão, aprovação de intervenções ou direito sobre ativos ambientais. Consulte as orientações oficiais do parque.</p>
         </div>
       </div>
     </section>
-
-    <!-- FAQ (Perguntas Frequentes) -->
-    <section id="faq" class="section">
-      <div class="container faq-container">
-        <div class="section-head" style="grid-template-columns: 1fr; text-align: center; margin-bottom: 40px;">
-          <div class="eyebrow mono" style="justify-content: center;">DÚVIDAS FREQUENTES</div>
-          <h2>Perguntas que importam antes de ir pra rocha</h2>
-        </div>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
-              <span>O Aresta Climb funciona sem internet?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div id="faq-ans-1" class="faq-answer" hidden>
-              <p>Sim! Você pode baixar o pacote completo de qualquer pico publicado. Fotos, croquis, graduações e instruções de acesso ficam salvos no seu aparelho e funcionam perfeitamente offline.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
-              <span>O aplicativo é gratuito?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div id="faq-ans-2" class="faq-answer" hidden>
-              <p>Sim. A consulta de croquis e informações de acesso é gratuita para toda a comunidade da escalada.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
-              <span>Como faço para sugerir uma correção ou nova via?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div id="faq-ans-3" class="faq-answer" hidden>
-              <p>Você pode enviar feedbacks diretamente dentro do aplicativo ou entrar em contato através da nossa comunidade oficial no WhatsApp.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
-              <span>Sou autor ou conquistador. Como gerenciar meu croqui?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div id="faq-ans-4" class="faq-answer" hidden>
-              <p>Você pode utilizar o Editor Aresta para diagramar e atualizar seus croquis, além de manter contato com a curadoria para validação de créditos e histórico. Autores têm autonomia total para aprovar ou rejeitar mudanças nos próprios croquis.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-5">
-              <span>O aplicativo substitui equipamentos ou formação de segurança?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div id="faq-ans-5" class="faq-answer" hidden>
-              <p>Não. O Aresta organiza informações técnicas e croquis. A avaliação das condições reais, uso de equipamentos homologados e decisões de segurança são de responsabilidade dos escaladores.</p>
-            </div>
-          </div>
+    <section id="transparencia" class="faq section">
+      <div class="wrap">
+        <h2 class="display">Participação por território.</h2>
+        <p class="copy">Cada associação organiza a participação no seu território, em articulação com as federações e a confederação.</p>
+        <div class="faqList">
+          <details id="economia">
+            <summary>Como funciona a participação pelo Nest Impacto?</summary>
+            <p>A proposta do Aresta para o Nest Impacto começa pelas associações locais. Cada associação atua no seu território e organiza a participação de quem contribui ali.</p>
+            <ol>
+              <li><strong>Associe-se</strong> à associação que atua no território onde você quer contribuir.</li>
+              <li><strong>Participe ativamente</strong> das atividades da associação naquele território.</li>
+              <li><strong>Registre no app</strong> as informações e contribuições que você produziu.</li>
+            </ol>
+            <p>Essas são as condições propostas para participar de um eventual repasse pelo modelo. A implementação do registro e dos repasses faz parte da proposta.</p>
+          </details>
         </div>
       </div>
     </section>
-
-    <!-- Comunidade no WhatsApp & CTA Final -->
-    <section id="comunidade" class="section" style="padding-bottom: 80px;"><span id="usar"></span>
-      <div class="container">
-        <div class="community-cta-box">
-          <div class="eyebrow mono" style="color: #ffb7a8;">COMUNIDADE & DOWNLOAD</div>
-          <h2>O próximo beta está no seu bolso.</h2>
-          <p>
-            Baixe o aplicativo para iOS ou Android e entre na comunidade oficial no WhatsApp para trocar betas, sugerir novos picos e acompanhar o desenvolvimento.
-          </p>
-          <div class="community-cta-actions">
-            <a href="https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA" target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="Entrar na Comunidade do WhatsApp" data-umami-event="comunidade-whatsapp-click" data-umami-event-origem="cta-final">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086.159.058 1.011.477 1.184.564.173.087.289.13.332.202.043.073.043.419-.101.824z"/></svg>
-              Entrar na Comunidade do WhatsApp
-            </a>
-            <a href="/app" class="btn btn-secondary" data-umami-event="download-app-comunidade">Baixar o Aplicativo</a>
-          </div>
+    <section id="convite" class="final">
+      <div class="wrap">
+        <p class="lead">Conhece um pico que falta? Tem um croqui ou quer ajudar a equipe?</p>
+        <div class="finalBtns">
+          <a class="btn" href="#indicar-pico">Indicar um pico ↓</a>
+          <a class="btn ghost" href="#contribuir">Escolher como contribuir ↓</a>
+          <a class="textlink" href="/app">Baixar o Aresta ↗</a>
         </div>
+        <h2 class="display" style="margin-top:32px"><span>FEITO PELA COMUNIDADE.</span><br><span class="accent">ABERTO PARA O MUNDO.</span></h2>
       </div>
     </section>
   </main>
-
-  <!-- Modal / Popover de QR Code no Desktop -->
-  <div id="qr-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
-    <div class="modal-card">
-      <button id="close-qr-modal" class="modal-close-btn" aria-label="Fechar modal">✕</button>
-      <h3 id="qr-modal-title" style="margin-top: 0; font-size: 1.4rem;">Baixar Aresta Climb</h3>
-      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 0;">
-        Aponte a câmera do seu celular para abrir o app na loja correspondente:
-      </p>
-      <div class="modal-qr-frame">
-        <img src="/assets/qr_arestaclimb.svg" alt="QR Code para baixar o app Aresta Climb">
-      </div>
-      <div style="display: flex; justify-content: center; gap: 8px;">
-        <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 14px;">App Store</a>
-        <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 14px;">Google Play</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Rodapé Institucional -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-brand-lockup">
-            <img src="/assets/logo_app.png" alt="Aresta Logo" width="28" height="28" style="border-radius: 6px;">
-            <span>ARESTA CLIMB</span>
-          </div>
-          <p style="margin: 0; font-size: 0.9rem;">
-            Plataforma aberta e offline para croquis de escalada em rocha, preservação de fontes e valorização do território.
-          </p>
-        </div>
-        <div class="footer-links-grid">
-          <div class="footer-links-col">
-            <h4>Produto</h4>
-            <ul>
-              <li><a href="/croquis">Explorar Croquis</a></li>
-              <li><a href="/app">Baixar App</a></li>
-              <li><a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener">App Store (iOS)</a></li>
-              <li><a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener">Google Play (Android)</a></li>
-              <li><a href="/editor">Editor Aresta</a></li>
-              <li><a href="/editor/beta">Editor Aresta (Beta)</a></li>
-              <li><a href="https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA" target="_blank" rel="noopener">Comunidade WhatsApp</a></li>
-            </ul>
-          </div>
-          <div class="footer-links-col">
-            <h4>Documentação</h4>
-            <ul>
-              <li><a href="/termos-de-uso">Termos de Uso</a></li>
-              <li><a href="/politica-de-privacidade">Privacidade (App)</a></li>
-              <li><a href="/politica-de-privacidade-editor">Privacidade (Editor)</a></li>
-              <li><a href="/privacidade-contribuidores">Privacidade (Contribuidores)</a></li>
-              <li><a href="/termos-de-uso-fixalog">Termos (Fixalog)</a></li>
-              <li><a href="/politica-de-privacidade-fixalog">Privacidade (Fixalog)</a></li>
-            </ul>
-          </div>
-          <div class="footer-links-col">
-            <h4>Projeto</h4>
-            <ul>
-              <li><a href="https://github.com/aresta-climb" target="_blank" rel="noopener">Organização no GitHub</a></li>
-              <li><a href="https://github.com/aresta-climb/aresta_app" target="_blank" rel="noopener">aresta_app (Mobile)</a></li>
-              <li><a href="https://github.com/aresta-climb/aresta_db" target="_blank" rel="noopener">aresta_db (Base & Dados)</a></li>
-              <li><a href="/contato">Contato & Canais</a></li>
-              <li><a href="mailto:contato@arestaclimb.com">Contato por E-mail</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Aresta Climb · Liberdade com responsabilidade no outdoor.</span>
-        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-          <span>Feito com foco na comunidade da escalada.</span>
-          <a href="https://sentry.io/?utm_source=arestaclimb.com&utm_medium=referral" target="_blank" rel="noopener" aria-label="Monitorado com Sentry (Sponsored Business Plan)" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.78rem; font-weight: 600; text-decoration: none;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.91 2.505c-.873-1.514-3.058-1.514-3.93 0L6.935 7.78c4.693 2.518 8.037 7.252 8.515 12.847h-2.322c-.465-4.462-3.226-8.268-7.108-10.172l-2.99 5.18c2.193 1.24 3.743 3.49 4.027 6.136H1.964a.296.296 0 0 1-.256-.444l1.482-2.567a6.038 6.038 0 0 0-1.933-.954L.3 19.63a2.268 2.268 0 0 0 1.964 3.402h6.893c-.114-3.525-2.063-6.597-4.96-8.172l1.161-2.012c3.524 1.986 5.952 5.66 6.096 9.93h4.525c-.148-6.433-3.79-12.017-9.152-14.79l2.01-3.482a.296.296 0 0 1 .512 0l10.39 17.996a.296.296 0 0 1-.256.444h-2.46a14.47 14.47 0 0 1 0 1.95h2.46a2.268 2.268 0 0 0 1.965-3.402L13.91 2.505z"/></svg>
-            <span>Monitorado com Sentry</span>
-          </a>
-        </div>
-      </div>
+    <div class="wrap foot">
+      <span>© 2026 Aresta Climb · Liberdade com responsabilidade no outdoor.</span>
+      <span><a href="https://evandrojaconi.github.io/aresta-lab/v2/visao/">Visão do Aresta no Lab</a> · <a href="https://evandrojaconi.github.io/aresta-lab/v2/blog/">Diário de Rocha no Lab</a></span>
     </div>
+    <nav class="wrap links-rodape" aria-label="Informações institucionais">
+      <div>
+        <h2>Produto</h2>
+        <a href="/croquis">Croquis na web</a>
+        <a href="/editor/beta">Editor Aresta Beta</a>
+        <a href="/comunidade">Comunidade no WhatsApp</a>
+      </div>
+      <div>
+        <h2>Documentação</h2>
+        <a href="/termos-de-uso">Termos de uso</a>
+        <a href="/politica-de-privacidade">Privacidade do app</a>
+        <a href="/politica-de-privacidade-editor">Privacidade do Editor</a>
+        <a href="/privacidade-contribuidores">Privacidade de contribuidoras e contribuidores</a>
+        <a href="/termos-de-uso-fixalog">Termos do Fixalog</a>
+        <a href="/politica-de-privacidade-fixalog">Privacidade do Fixalog</a>
+      </div>
+      <div>
+        <h2>Projeto</h2>
+        <a href="https://github.com/aresta-climb">Organização no GitHub</a>
+        <a href="https://github.com/aresta-climb/aresta_app">Código do aplicativo (MPL 2.0)</a>
+        <a href="https://github.com/aresta-climb/aresta_db">Base de croquis (ODbL 1.0)</a>
+        <a href="/contato">Contato e canais</a>
+        <a href="https://sentry.io/?utm_source=arestaclimb.com&amp;utm_medium=referral">Monitorado com Sentry</a>
+      </div>
+    </nav>
   </footer>
 </body>
 </html>
