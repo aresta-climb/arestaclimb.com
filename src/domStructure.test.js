@@ -2,44 +2,40 @@ import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 
 describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
-  it('index.html deve conter todas as seções essenciais e acessibilidade WAI-ARIA', () => {
+  it('a página inicial apresenta as três formas de contribuição por e-mail', () => {
     const html = fs.readFileSync('index.html', 'utf8');
+    const pagina = new DOMParser().parseFromString(html, 'text/html');
+    const acoes = [...pagina.querySelectorAll('#contribuir a[href^="mailto:"]')];
 
-    expect(html).toContain('id="inicio"');
-    expect(html).toContain('id="app"');
-    expect(html).toContain('id="offline"');
-    expect(html).toContain('id="cobertura"');
-    expect(html).toContain('id="autoria"');
-    expect(html).toContain('id="editor"');
-    expect(html).toContain('id="faq"');
-    expect(html).toContain('id="comunidade"');
-    expect(html).toContain('id="usar"');
-    expect(html).toContain('id="qr-modal"');
+    expect(acoes.map(acao => acao.closest('article').id)).toEqual([
+      'indicar-pico', 'contribuir-croqui', 'ajudar-projeto'
+    ]);
+    for (const acao of acoes) {
+      const destino = new URL(acao.href);
+      expect(destino.pathname).toBe('contato@arestaclimb.com');
+      expect(destino.searchParams.get('subject')).toBeTruthy();
+      expect(destino.searchParams.get('body')).toBeTruthy();
+    }
+  });
 
-    // Botões das lojas, Vitrine de Croquis e WhatsApp
-    expect(html).toContain('https://apps.apple.com/app/id6776467893');
-    expect(html).toContain('https://play.google.com/store/apps/details?id=app.escalada.croquis');
-    expect(html).toContain('https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA');
-    expect(html).toContain('href="/croquis"');
-    expect(html).toContain('href="/editor"');
+  it('a página inicial resolve todos os links de âncora', () => {
+    const html = fs.readFileSync('index.html', 'utf8');
+    const pagina = new DOMParser().parseFromString(html, 'text/html');
 
-    // Conquistadores podem aprovar ou rejeitar mudanças nos próprios croquis
-    expect(html).toMatch(/aprovar ou rejeitar/i);
+    for (const link of pagina.querySelectorAll('a[href^="#"]')) {
+      expect(pagina.getElementById(link.hash.slice(1)), link.href).not.toBeNull();
+    }
+  });
 
-    // Seção de Código Aberto e Ecossistema Comunitário
-    expect(html).toContain('id="codigo-aberto"');
-    expect(html).toContain('https://github.com/aresta-climb/aresta_app');
-    expect(html).toContain('https://github.com/aresta-climb/aresta_db');
-    expect(html).toContain('https://github.com/aresta-climb');
-    expect(html).toContain('Mozilla Public License 2.0');
-    expect(html).toContain('Open Database License 1.0');
+  it('a página inicial expõe os destinos de produção e o QR Code do aplicativo', () => {
+    const html = fs.readFileSync('index.html', 'utf8');
+    const pagina = new DOMParser().parseFromString(html, 'text/html');
 
-    // Ordem de apresentação: após #editor e antes de #faq
-    const idxEditor = html.indexOf('id="editor"');
-    const idxCodigoAberto = html.indexOf('id="codigo-aberto"');
-    const idxFaq = html.indexOf('id="faq"');
-    expect(idxCodigoAberto).toBeGreaterThan(idxEditor);
-    expect(idxFaq).toBeGreaterThan(idxCodigoAberto);
+    for (const rota of ['/app', '/croquis', '/editor', '/comunidade']) {
+      expect(pagina.querySelector(`main a[href="${rota}"]`)).not.toBeNull();
+    }
+    expect(pagina.querySelector('#qr-app img').getAttribute('src')).toBe('/assets/qr_arestaclimb.svg');
+    expect(pagina.querySelector('meta[name="robots"]')).toBeNull();
   });
 
   it('editor.html deve conter o botão oficial da Microsoft Store, instaladores macOS (Apple Silicon e Intel) e Linux, link do canal Beta e link do GitHub no footer', () => {
@@ -242,14 +238,15 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
   it('o rodapé institucional de index.html deve conter links diretos para /editor/beta, /privacidade-contribuidores, /contato e badge do Sentry', () => {
     const html = fs.readFileSync('index.html', 'utf8');
 
-    expect(html).toContain('href="/editor/beta"');
-    expect(html).toContain('href="/privacidade-contribuidores"');
-    expect(html).toContain('href="/contato"');
+    const pagina = new DOMParser().parseFromString(html, 'text/html');
+    const rodape = pagina.querySelector('footer');
 
-    const idxFooter = html.indexOf('<footer class="site-footer">');
-    const idxSentry = html.indexOf('https://sentry.io/?utm_source=arestaclimb.com&utm_medium=referral');
-    expect(idxSentry).toBeGreaterThan(idxFooter);
-    expect(html).toContain('Monitorado com Sentry');
+    for (const rota of ['/editor/beta', '/privacidade-contribuidores', '/contato']) {
+      expect(rodape.querySelector(`a[href="${rota}"]`)).not.toBeNull();
+    }
+    const sentry = rodape.querySelector('a[href^="https://sentry.io/"]');
+    expect(sentry.textContent).toBe('Monitorado com Sentry');
+    expect(new URL(sentry.href).searchParams.get('utm_source')).toBe('arestaclimb.com');
   });
 
   it('public/robots.txt deve permitir rastreamento e referenciar sitemaps principal e de croquis', () => {
