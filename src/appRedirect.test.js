@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
 import {
   STORE_LINKS,
   detectPlatform,
+  isBotUserAgent,
   getStoreUrl,
   performRedirect,
   setupAppPage,
@@ -77,6 +78,39 @@ describe("appRedirect.js - Detecção de Sistema Operacional e Redirecionamento"
       
       expect(result).toBeNull();
       expect(mockLocation.replace).not.toHaveBeenCalled();
+    });
+
+    it("não deve redirecionar crawlers móveis como Googlebot Smartphone, Applebot e WhatsApp", () => {
+      const uaGooglebotMobile =
+        "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+      const uaApplebotMobile =
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1 (Applebot/0.1)";
+
+      expect(isBotUserAgent(uaGooglebotMobile)).toBe(true);
+      expect(isBotUserAgent(uaApplebotMobile)).toBe(true);
+      expect(isBotUserAgent("WhatsApp/2.24.12 i")).toBe(true);
+      expect(isBotUserAgent("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)")).toBe(false);
+      expect(isBotUserAgent("")).toBe(false);
+      expect(isBotUserAgent(null)).toBe(false);
+
+      const mockLocation = { replace: vi.fn(), href: "" };
+      expect(performRedirect(uaGooglebotMobile, mockLocation)).toBeNull();
+      expect(mockLocation.replace).not.toHaveBeenCalled();
+
+      delete window.location;
+      window.location = mockLocation;
+      setupAppPage({ userAgent: uaGooglebotMobile, autoRedirect: true });
+      expect(document.getElementById("redirect-status").textContent).toBe("");
+      expect(mockLocation.replace).not.toHaveBeenCalled();
+
+      const locationComErro = {
+        replace() {
+          throw new Error("Bloqueado");
+        },
+        href: "",
+      };
+      performRedirect("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)", locationComErro);
+      expect(locationComErro.href).toBe(STORE_LINKS.ios);
     });
   });
 

@@ -55,7 +55,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(html).toContain('https://flatpak.org/setup/');
     expect(html).toContain('id="themeToggle"');
     expect(html).toContain('href="/croquis"');
-    expect(html).toContain('href="/editor/beta"');
+    expect(html).toContain('href="/editor/beta/"');
     expect(html).toContain('https://github.com/aresta-climb');
   });
 
@@ -139,6 +139,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(configContent).toContain("appType: 'mpa'");
     expect(configContent).toContain('plugin404');
     expect(configContent).toContain('pluginSitemap');
+    expect(configContent).toContain('pluginMarkdownSsg');
   });
 
   it('todas as páginas HTML devem conter links para a Google Play e Apple App Store', () => {
@@ -190,7 +191,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
       { arquivo: 'index.html', urlCanonica: 'https://arestaclimb.com/' },
       { arquivo: 'app.html', urlCanonica: 'https://arestaclimb.com/app' },
       { arquivo: 'editor.html', urlCanonica: 'https://arestaclimb.com/editor' },
-      { arquivo: 'editor/beta/index.html', urlCanonica: 'https://arestaclimb.com/editor/beta' },
+      { arquivo: 'editor/beta/index.html', urlCanonica: 'https://arestaclimb.com/editor/beta/' },
       { arquivo: 'contato.html', urlCanonica: 'https://arestaclimb.com/contato' },
       { arquivo: 'termos-de-uso.html', urlCanonica: 'https://arestaclimb.com/termos-de-uso' },
       { arquivo: 'politica-de-privacidade.html', urlCanonica: 'https://arestaclimb.com/politica-de-privacidade' },
@@ -239,10 +240,10 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     }
   });
 
-  it('o rodapé institucional de index.html deve conter links diretos para /editor/beta, /privacidade-contribuidores, /contato e badge do Sentry', () => {
+  it('o rodapé institucional de index.html deve conter links diretos para /editor/beta/, /privacidade-contribuidores, /contato e badge do Sentry', () => {
     const html = fs.readFileSync('index.html', 'utf8');
 
-    expect(html).toContain('href="/editor/beta"');
+    expect(html).toContain('href="/editor/beta/"');
     expect(html).toContain('href="/privacidade-contribuidores"');
     expect(html).toContain('href="/contato"');
 

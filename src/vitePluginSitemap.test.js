@@ -80,7 +80,7 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
         'https://arestaclimb.com/app',
         'https://arestaclimb.com/contato',
         'https://arestaclimb.com/editor',
-        'https://arestaclimb.com/editor/beta',
+        'https://arestaclimb.com/editor/beta/',
         'https://arestaclimb.com/politica-de-privacidade',
         'https://arestaclimb.com/politica-de-privacidade-editor',
         'https://arestaclimb.com/politica-de-privacidade-fixalog',

@@ -67,6 +67,22 @@ export function getDeepLinkUri(deepLinkInfo) {
   return `aresta://${deepLinkInfo.tipo}/${deepLinkInfo.id}`;
 }
 
+const PADRAO_BOT_USER_AGENT =
+  /googlebot|adsbot-google|apis-google|mediapartners-google|google-inspectiontool|storebot-google|bingbot|duckduckbot|baiduspider|yandexbot|slurp|applebot|facebookexternalhit|facebot|twitterbot|linkedinbot|whatsapp|telegrambot|discordbot|slackbot|pinterestbot|petalbot/i;
+
+/**
+ * Identifica se o User-Agent pertence a um motor de busca ou pré-visualizador social,
+ * evitando que crawlers móveis (como Googlebot Smartphone) sofram redirecionamento client-side.
+ * @param {string | null} userAgent
+ * @returns {boolean}
+ */
+export function isBotUserAgent(userAgent) {
+  if (!userAgent || typeof userAgent !== 'string') {
+    return false;
+  }
+  return PADRAO_BOT_USER_AGENT.test(userAgent);
+}
+
 /**
  * Identifica a plataforma do usuário baseada no User Agent
  * @param {string} userAgent 
@@ -116,6 +132,10 @@ export function performRedirect(
   locationObj = (typeof window !== 'undefined' ? window.location : null),
   options = {}
 ) {
+  if (isBotUserAgent(userAgent)) {
+    return null;
+  }
+
   const platform = detectPlatform(userAgent);
   const pathname = options.pathname || (typeof window !== 'undefined' && window.location ? window.location.pathname : '');
   const deepLink = parseDeepLink(pathname);
@@ -172,7 +192,7 @@ export function setupAppPage(options = {}) {
   if (btnAndroid) btnAndroid.setAttribute('href', STORE_LINKS.android);
   if (btnWhatsapp) btnWhatsapp.setAttribute('href', STORE_LINKS.whatsapp);
 
-  if (autoRedirect) {
+  if (autoRedirect && !isBotUserAgent(userAgent)) {
     const platform = detectPlatform(userAgent);
     if (platform === 'ios' || platform === 'android') {
       if (redirectStatus) {

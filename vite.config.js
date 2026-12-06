@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { plugin404 } from './src/vitePlugin404.js';
+import { pluginMarkdownSsg } from './src/vitePluginMarkdownSsg.js';
 import { pluginSitemap } from './src/vitePluginSitemap.js';
 
 if (process.env.CI && !process.env.SENTRY_AUTH_TOKEN && process.env.NODE_ENV !== 'test') {
@@ -11,6 +12,7 @@ if (process.env.CI && !process.env.SENTRY_AUTH_TOKEN && process.env.NODE_ENV !==
 export default defineConfig({
   appType: 'mpa',
   plugins: [
+    pluginMarkdownSsg(),
     plugin404(),
     pluginSitemap(),
     sentryVitePlugin({

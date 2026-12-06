@@ -16,6 +16,9 @@ export function inicializarDocumento(documento = (typeof document !== 'undefined
   const mainArea = documento.querySelector('.content-area');
 
   if (mainArea && container) {
+    if (mainArea.getAttribute('data-prerenderizado') === 'true') {
+      return;
+    }
     const docUrl = mainArea.getAttribute('data-doc');
     if (docUrl) {
       loadAndRenderMarkdown(docUrl, container);

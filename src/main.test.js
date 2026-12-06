@@ -1,107 +1,105 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { inicializarDocumento, initMain } from './main.js';
-import * as markdownRenderer from './markdownRenderer.js';
-
-vi.mock('./markdownRenderer.js', () => ({
-  loadAndRenderMarkdown: vi.fn()
-}));
 
 describe('main.js — Inicialização e Carregamento de Documentos Markdown', () => {
+  const fetchOriginal = globalThis.fetch;
+
   beforeEach(() => {
-    vi.clearAllMocks();
     document.body.innerHTML = '';
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      text: async () => '# Documento Carregado\n\nConteúdo real.',
+    });
   });
 
   afterEach(() => {
+    globalThis.fetch = fetchOriginal;
     vi.restoreAllMocks();
   });
 
-  it('deve chamar loadAndRenderMarkdown com o data-doc correto se os elementos existirem', () => {
+  it('carrega e renderiza Markdown via fetch quando ainda não está pré-renderizado', async () => {
     document.body.innerHTML = `
       <main class="content-area" data-doc="/docs/termos-de-uso.md">
         <div id="markdown-container">Carregando...</div>
       </main>
     `;
 
-    const container = document.getElementById('markdown-container');
     inicializarDocumento(document);
+    await vi.waitFor(() => {
+      expect(document.getElementById('markdown-container').innerHTML).toContain(
+        '<h1>Documento Carregado</h1>'
+      );
+    });
+    expect(globalThis.fetch).toHaveBeenCalledWith('/docs/termos-de-uso.md');
+  });
 
-    expect(markdownRenderer.loadAndRenderMarkdown).toHaveBeenCalledWith(
-      '/docs/termos-de-uso.md',
-      container
+  it('pula fetch em tempo de execução quando o HTML já veio pré-renderizado no build (data-prerenderizado="true")', () => {
+    document.body.innerHTML = `
+      <main class="content-area" data-doc="/docs/termos-de-uso.md" data-prerenderizado="true">
+        <div id="markdown-container"><h1>Termos Estáticos</h1></div>
+      </main>
+    `;
+
+    inicializarDocumento(document);
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+    expect(document.getElementById('markdown-container').innerHTML).toBe(
+      '<h1>Termos Estáticos</h1>'
     );
   });
 
-  it('não deve chamar loadAndRenderMarkdown se data-doc estiver ausente', () => {
+  it('não chama fetch se data-doc estiver ausente ou elementos não existirem', () => {
     document.body.innerHTML = `
       <main class="content-area">
         <div id="markdown-container">Carregando...</div>
       </main>
     `;
-
     inicializarDocumento(document);
-    expect(markdownRenderer.loadAndRenderMarkdown).not.toHaveBeenCalled();
-  });
+    expect(globalThis.fetch).not.toHaveBeenCalled();
 
-  it('não deve quebrar se o container ou a área principal não existirem', () => {
     document.body.innerHTML = `<div>Outra página</div>`;
-
-    expect(() => {
-      inicializarDocumento(document);
-    }).not.toThrow();
-    expect(markdownRenderer.loadAndRenderMarkdown).not.toHaveBeenCalled();
+    expect(() => inicializarDocumento(document)).not.toThrow();
+    expect(globalThis.fetch).not.toHaveBeenCalled();
   });
 
-  it('não deve quebrar se documento for nulo', () => {
-    expect(() => {
-      inicializarDocumento(null);
-    }).not.toThrow();
+  it('não quebra se documento for nulo', () => {
+    expect(() => inicializarDocumento(null)).not.toThrow();
+    expect(() => initMain(null)).not.toThrow();
   });
 
-  it('initMain deve executar imediatamente se document.readyState não for loading', () => {
+  it('initMain executa imediatamente quando readyState não é loading e aguarda DOMContentLoaded quando loading', () => {
     document.body.innerHTML = `
       <main class="content-area" data-doc="/docs/termos-de-uso.md">
         <div id="markdown-container">Carregando...</div>
       </main>
     `;
 
-    const docMock = {
+    const docCompleto = {
       readyState: 'complete',
       getElementById: (id) => document.getElementById(id),
       querySelector: (sel) => document.querySelector(sel),
-      addEventListener: vi.fn()
+      addEventListener: vi.fn(),
     };
+    initMain(docCompleto);
+    expect(docCompleto.addEventListener).not.toHaveBeenCalled();
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
 
-    initMain(docMock);
-
-    expect(docMock.addEventListener).not.toHaveBeenCalled();
-    expect(markdownRenderer.loadAndRenderMarkdown).toHaveBeenCalled();
-  });
-
-  it('initMain deve registrar ouvinte de DOMContentLoaded se document.readyState for loading', () => {
-    document.body.innerHTML = `
-      <main class="content-area" data-doc="/docs/termos-de-uso.md">
-        <div id="markdown-container">Carregando...</div>
-      </main>
-    `;
-
-    const listeners = {};
-    const docMock = {
+    const ouvintes = {};
+    const docCarregando = {
       readyState: 'loading',
       getElementById: (id) => document.getElementById(id),
       querySelector: (sel) => document.querySelector(sel),
-      addEventListener: vi.fn((ev, cb) => {
-        listeners[ev] = cb;
-      })
+      addEventListener: vi.fn((evento, callback) => {
+        ouvintes[evento] = callback;
+      }),
     };
+    initMain(docCarregando);
+    expect(docCarregando.addEventListener).toHaveBeenCalledWith(
+      'DOMContentLoaded',
+      expect.any(Function)
+    );
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
 
-    initMain(docMock);
-
-    expect(docMock.addEventListener).toHaveBeenCalledWith('DOMContentLoaded', expect.any(Function));
-    expect(markdownRenderer.loadAndRenderMarkdown).not.toHaveBeenCalled();
-
-    // Dispara o evento
-    listeners['DOMContentLoaded']();
-    expect(markdownRenderer.loadAndRenderMarkdown).toHaveBeenCalled();
+    ouvintes['DOMContentLoaded']();
+    expect(globalThis.fetch).toHaveBeenCalledTimes(2);
   });
 });
