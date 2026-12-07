@@ -1,0 +1,72 @@
+# Como Contribuir com o Aresta Climb
+
+O **Aresta Climb** é um ecossistema de código aberto construído por e para escaladores. Nosso objetivo é preservar a memória das montanhas, valorizar o trabalho de conquistadores e associações locais e garantir que croquis confiáveis cheguem ao pé da via **100% offline**.
+
+Você pode contribuir de três formas complementares — **mesmo sem escrever uma única linha de código**.
+
+---
+
+## 1. Mapear Picos, Setores e Corrigir Vias (Sem Programar)
+
+Se você frequenta a rocha, conquistou vias ou percebeu uma graduação, proteção ou acesso desatualizado:
+
+- **Pelo Aresta Editor (Desktop):** baixe gratuitamente o [Aresta Editor para Windows, macOS ou Linux](/editor), desenhe traçados vetoriais sobre fotos, ajuste informações técnicas e clique em enviar — o aplicativo cria a sugestão de revisão automaticamente para você.
+- **Pelo Aplicativo Móvel:** toque no botão de feedback na própria tela da via ou do setor para relatar correções ou alertas de segurança em campo.
+- **Autonomia para Autores e Conquistadores:** se você é autor de um croqui ou conquistador local, veja o [Guia para Autores no `aresta_db`](https://github.com/aresta-climb/aresta_db/blob/main/AUTORES.md) para aprovar ou revisar diretamente sugestões nos seus setores.
+
+---
+
+## 2. Sugerir Ideias e Propor Novas Funcionalidades (PEAs)
+
+Para evitar retrabalho e garantir que toda evolução do ecossistema seja pensada em conjunto antes de ser codificada, adotamos as **Propostas de Evolução do Aresta (PEAs)**.
+
+### Passo A — Ideia ainda aberta? Comece no GitHub Discussions
+Tem uma dor real em campo ou uma ideia inicial que ainda quer amadurecer com a comunidade?
+- Abra um tópico livre em **[GitHub Discussions da Aresta Climb](https://github.com/orgs/aresta-climb/discussions)** (categoria **Ideias**). Não é preciso conhecer código nem arquitetura.
+
+### Passo B — Propor uma funcionalidade estruturada (`PEA-NNNN`)
+Toda funcionalidade nova ou mudança em contratos compartilhados nasce como um documento no diretório **[`peas/` do repositório `aresta_api`](https://github.com/aresta-climb/aresta_api/tree/main/peas)**, seguindo o modelo **[`PEA-modelo.md`](https://github.com/aresta-climb/aresta_api/blob/main/peas/PEA-modelo.md)** dividido em **duas camadas**:
+
+1. **Camada 1 — Visão de Produto e Experiência (Leitura e escrita universal):**
+   Explica em linguagem simples o resumo da ideia, o problema resolvido, como funciona na prática (incluindo o comportamento sem internet) e o que fica **fora de escopo**.
+   > **Qualquer pessoa pode abrir uma PEA preenchendo apenas a Camada 1!** Você para exatamente na linha de corte do documento e os mantenedores ajudam a desenhar a parte técnica durante a revisão do Pull Request.
+2. **Camada 2 — Arquitetura de Alto Nível (Engenharia):**
+   Detalha quais repositórios e contratos (`.proto`, `.sql`, OpenAPI) mudam, o fluxo de dados e as alternativas descartadas antes de a proposta receber `Status: Aprovada`.
+
+**Como numerar sua PEA sem conflito:**
+- Enquanto escreve o rascunho na sua branch, chame o arquivo de `peas/PEA-0000-nome-curto.md`.
+- Ao abrir o Pull Request em `aresta-climb/aresta_api`, use os 4 dígitos do próprio número do seu PR (por exemplo, se o GitHub criar o PR `#42`, renomeie para `PEA-0042-nome-curto.md`).
+- **Usa agentes de IA (Antigravity, Claude Code, Cursor)?** Nossos repositórios já trazem as skills prontas: rode `/explorar-pea` para investigar a ideia cruzando todos os repositórios, `/grill-me` para estressar casos de borda e `/propor-pea` para gerar e abrir o Pull Request automaticamente.
+
+---
+
+## 3. Contribuir com Código, Bugfixes e Engenharia
+
+Nosso código-fonte é distribuído sob a licença **[Mozilla Public License 2.0 (MPL 2.0)](https://www.mozilla.org/en-US/MPL/2.0/)** e os metadados estruturados sob **Open Database License 1.0 (ODbL 1.0)**.
+
+### Quando preciso de uma PEA antes de programar?
+
+| Natureza da Contribuição | Fluxo Exigido |
+|---|---|
+| **Funcionalidade nova, novo fluxo visual ou mudança de contrato** | **1.** PEA aprovada em `aresta_api/peas/` → **2.** Especificação local no `openspec/` do repositório → **3.** Código com TDD + Pull Request |
+| **Bugfix, crash do Sentry, otimização de performance ou refatoração interna** | **Via rápida direta:** TDD + Pull Request marcando *Dispensa PEA* na descrição (uso de OpenSpec técnico é opcional) |
+
+### Padrões Técnicos Inegociáveis (`AGENTS.md`)
+
+Antes de abrir um Pull Request de código em qualquer repositório (`aresta_app`, `aresta_db`, `aresta_backend`, `aresta_api`, `fixalog` ou `arestaclimb.com`), leia o arquivo `AGENTS.md` na raiz do projeto:
+
+1. **Tudo em Português Brasileiro:** documentação, comentários, nomes de classes, funções, variáveis e mensagens de commit.
+2. **TDD (*Red-Green-Refactor*) e 100% de Cobertura 1:1:** escreva o teste falhando antes da implementação; todo arquivo de produção possui seu arquivo de teste espelhado exercitando comportamentos públicos reais (sem mocks para código interno).
+3. **Zero Dados Simulados em Produção:** é proibido incluir placeholders inventados ou estimativas fabricadas no código de produção; exiba estados reais de indisponibilidade quando não houver medição.
+4. **Tudo via Pull Request + Assinatura DCO (`-s`) + Cabeçalho SPDX:** não fazemos pushes diretos na branch `main`. Assine todos os commits com `git commit -s -m "..."` (Developer Certificate of Origin v1.1) e mantenha o cabeçalho SPDX `MPL-2.0` nos arquivos de código.
+
+---
+
+## Repositórios Principais no GitHub
+
+- **[`aresta-climb/aresta_api`](https://github.com/aresta-climb/aresta_api):** Contratos canônicos (`proto`, `sql`, `openapi`), central de **PEAs (`peas/`)** e **GitHub Discussions**.
+- **[`aresta-climb/aresta_app`](https://github.com/aresta-climb/aresta_app):** Aplicativo móvel Android e iOS em Flutter (offline-first).
+- **[`aresta-climb/aresta_db`](https://github.com/aresta-climb/aresta_db):** Base aberta de croquis, compilador de pacotes e **Aresta Editor** (Python / Qt).
+- **[`aresta-climb/aresta_backend`](https://github.com/aresta-climb/aresta_backend):** Cloudflare Workers de borda e Supabase Edge Functions.
+- **[`aresta-climb/fixalog`](https://github.com/aresta-climb/fixalog):** Aplicativo de auditoria técnica e laudos periciais de proteções fixas.
+- **[`aresta-climb/arestaclimb.com`](https://github.com/aresta-climb/arestaclimb.com):** Portal institucional e documentação legal pública.

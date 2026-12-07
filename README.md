@@ -28,6 +28,7 @@ Este projeto usa a arquitetura de Múltiplas Páginas (MPA) configurada no Vite.
 - `/politica-de-privacidade-fixalog` ➔ Renderiza `politica-de-privacidade-fixalog.md`
 - `/privacidade-contribuidores` ➔ Renderiza `privacidade-contribuidores.md`
 - `/contato` ➔ Renderiza `contato.md`
+- `/contribuir` ➔ Guia unificado de contribuição aberta e PEAs (`contribuir.md`, pré-renderizado via SSG)
 - `/comunidade` ➔ Redirecionamento para a comunidade oficial no WhatsApp (`noindex`)
 - `/404` ➔ Página de erro e redirecionamento de rotas inexistentes (`404.html`, `noindex`)
 
@@ -73,6 +74,10 @@ A hospedagem está configurada para aproveitar o Edge Global da Cloudflare, gara
 
 2. **Deploy Automático:**
    O deploy é automatizado através da integração direta com o **Cloudflare Pages**. Basta realizar o push para a branch `main` e o Cloudflare irá rodar o build e publicar o site na mesma hora.
+
+## 🤝 Como Contribuir
+
+Confira o guia unificado do ecossistema em **[https://arestaclimb.com/contribuir](https://arestaclimb.com/contribuir)**. Todas as alterações seguem fluxo orientado a Pull Requests com commits assinados via DCO (`git commit -s`), e funcionalidades novas exigem uma **PEA** aprovada em [`aresta_api/peas/`](https://github.com/aresta-climb/aresta_api/tree/main/peas).
 
 ## 💜 Apoio Open Source — Sentry
 

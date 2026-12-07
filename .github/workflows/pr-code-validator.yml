@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 Aresta Climb Contributors
+# SPDX-License-Identifier: MPL-2.0
+
+name: Validador de Código e Governança (Pull Request)
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  governanca:
+    uses: aresta-climb/.github/.github/workflows/validar-governanca-pea.yml@main
+
+  testes-e-build:
+    name: Vitest (100% Cobertura) e Build Estático Vite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar Dependências
+        run: npm ci
+
+      - name: Executar Testes com Cobertura (Vitest)
+        run: npx vitest run --coverage
+
+      - name: Validar Build Estático de Produção (Vite SSG + Sitemap)
+        run: npx vite build

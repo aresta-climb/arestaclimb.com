@@ -5,11 +5,12 @@ context: |
   Domínio: arestaclimb.com - Hub central, landing pages, redirecionamento inteligente de downloads e documentação legal pública do ecossistema Aresta Climb.
 
   IMPORTANTE: Você DEVE seguir rigorosamente os princípios de engenharia definidos no arquivo `AGENTS.md` na raiz do repositório. Leia este arquivo antes de tomar decisões arquiteturais, propor mudanças ou implementar código e testes.
+  GOVERNANÇA PEA: É PROIBIDO criar uma mudança OpenSpec para funcionalidade nova sem referenciar uma `PEA-NNNN` já com `Status: Aprovada` em `aresta_api/peas/`. Se não houver PEA aprovada, pare e oriente o uso de `/explorar-pea` -> `/grill-me` -> `/propor-pea`. Bugfixes, atualizações legais e refatorações técnicas internas podem usar OpenSpec opcionalmente declarando dispensa explícita de PEA.
 
 rules:
   proposal:
     - OBRIGATÓRIO estar escrito em português brasileiro (PT-BR).
-    - Considerar integralmente os 8 princípios do AGENTS.md em qualquer proposição.
+    - Considerar integralmente os princípios do AGENTS.md e informar a `PEA-NNNN` aprovada (quando se tratar de funcionalidade nova) ou justificativa explícita de dispensa técnica.
   tasks:
     - OBRIGATÓRIO estar escrito em português brasileiro (PT-BR).
     - Seguir a arquitetura modular, TDD com espelhamento 1:1, testes orientados a comportamento e Fakes determinísticos conforme AGENTS.md.
