@@ -36,6 +36,8 @@ describe('vitePluginMarkdownSsg — Pré-renderização Estática de Páginas Ma
 
       const htmlSaida = injetarMarkdownPrerenderizado(htmlEntrada, pastaTemp);
       expect(htmlSaida).toContain('data-prerenderizado="true"');
+      expect(htmlSaida).toContain('<!--email_off-->');
+      expect(htmlSaida).toContain('<!--/email_off-->');
       expect(htmlSaida).toContain('<h1>Termos Oficiais</h1>');
       expect(htmlSaida).toContain('<strong>importante</strong>');
       expect(htmlSaida).not.toContain('Carregando documento...');

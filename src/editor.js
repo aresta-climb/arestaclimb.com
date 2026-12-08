@@ -31,7 +31,11 @@ export function setupDownloadButton() {
  * @param {string} [userAgent]
  * @returns {'windows' | 'macos' | 'linux'}
  */
-export function detectDesktopPlatform(userAgent = (typeof navigator !== 'undefined' ? navigator.userAgent : '')) {
+export function detectDesktopPlatform(...argumentos) {
+  const userAgent =
+    argumentos.length === 0
+      ? (typeof navigator !== 'undefined' ? navigator.userAgent : '')
+      : argumentos[0];
   if (!userAgent || typeof userAgent !== 'string') {
     return 'windows';
   }

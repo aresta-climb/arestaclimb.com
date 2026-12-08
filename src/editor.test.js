@@ -98,14 +98,26 @@ describe('editor.js - detectDesktopPlatform', () => {
     expect(detectDesktopPlatform(uaAndroid)).toBe('windows');
   });
 
-  it('deve retornar windows para navegadores Windows e casos não identificados ou nulos', () => {
+  it('deve retornar windows para navegadores Windows e casos não identificados ou nulos (inclusive em host Linux)', () => {
     const uaWindows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
-
-    expect(detectDesktopPlatform(uaWindows)).toBe('windows');
-    expect(detectDesktopPlatform('')).toBe('windows');
-    expect(detectDesktopPlatform(null)).toBe('windows');
-    expect(detectDesktopPlatform(undefined)).toBe('windows');
-    expect(detectDesktopPlatform(123)).toBe('windows');
+    const uaOriginal = navigator.userAgent;
+    Object.defineProperty(navigator, 'userAgent', {
+      value: 'Mozilla/5.0 (X11; Linux x86_64) jsdom/29.1.1',
+      configurable: true,
+    });
+    try {
+      expect(detectDesktopPlatform()).toBe('linux');
+      expect(detectDesktopPlatform(uaWindows)).toBe('windows');
+      expect(detectDesktopPlatform('')).toBe('windows');
+      expect(detectDesktopPlatform(null)).toBe('windows');
+      expect(detectDesktopPlatform(undefined)).toBe('windows');
+      expect(detectDesktopPlatform(123)).toBe('windows');
+    } finally {
+      Object.defineProperty(navigator, 'userAgent', {
+        value: uaOriginal,
+        configurable: true,
+      });
+    }
   });
 });
 

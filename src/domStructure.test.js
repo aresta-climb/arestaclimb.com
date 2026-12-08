@@ -257,13 +257,19 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(html).toContain('Monitorado com Sentry');
   });
 
-  it('public/robots.txt deve permitir rastreamento e referenciar sitemaps principal e de croquis', () => {
+  it('public/robots.txt deve bloquear /cdn-cgi/, permitir rastreamento e referenciar sitemaps principal e de croquis', () => {
     const robots = fs.readFileSync('public/robots.txt', 'utf8');
 
     expect(robots).toContain('User-agent: *');
+    expect(robots).toContain('Disallow: /cdn-cgi/');
     expect(robots).toContain('Allow: /');
     expect(robots).toContain('Sitemap: https://arestaclimb.com/sitemap.xml');
     expect(robots).toContain('Sitemap: https://arestaclimb.com/croquis/sitemap.xml');
+
+    const indexHtml = fs.readFileSync('index.html', 'utf8');
+    expect(indexHtml).toContain(
+      '<!--email_off--><a href="mailto:contato@arestaclimb.com">Contato por E-mail</a><!--/email_off-->'
+    );
   });
 
   it('public/.well-known/apple-app-site-association deve restringir Universal Links a /croquis/*', () => {
@@ -276,10 +282,12 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(detalhe.components).toEqual([{ '/': '/croquis/?*' }]);
   });
 
-  it('public/serving-robots.txt deve permitir imagens e bloquear arquivos .binarypb, .yaml/.yml e pastas de instaladores', () => {
+  it('public/serving-robots.txt deve permitir imagens e bloquear raiz vazia, /cdn-cgi/, .binarypb, .yaml/.yml e pastas de instaladores', () => {
     const servingRobots = fs.readFileSync('public/serving-robots.txt', 'utf8');
 
     expect(servingRobots).toContain('User-agent: *');
+    expect(servingRobots).toContain('Disallow: /$');
+    expect(servingRobots).toContain('Disallow: /cdn-cgi/');
     expect(servingRobots).toContain('Disallow: /*.binarypb$');
     expect(servingRobots).toContain('Disallow: /*.binarypb?*');
     expect(servingRobots).toContain('Disallow: /*.yaml$');

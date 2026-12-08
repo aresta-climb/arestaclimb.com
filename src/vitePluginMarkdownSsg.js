@@ -41,7 +41,10 @@ export function injetarMarkdownPrerenderizado(conteudoHtml, diretorioPublico) {
 
   return conteudoHtml
     .replace(REGEX_MAIN_DATA_DOC, '$1 data-prerenderizado="true">')
-    .replace(REGEX_CONTAINER_LOADER, `$1\n${htmlRenderizado}\n        $2`);
+    .replace(
+      REGEX_CONTAINER_LOADER,
+      `$1\n<!--email_off-->\n${htmlRenderizado}\n<!--/email_off-->\n        $2`
+    );
 }
 
 /**
