@@ -7,6 +7,8 @@
  */
 
 const PADRAO_ERRO_REDE = /failed to fetch|networkerror|load failed|erro de rede/i;
+const PADRAO_PROTOCOLO_EXTERNO_INJETADO =
+  /^(?:iabjs|chrome-extension|moz-extension|safari-web-extension|webkit-masked-url):\/\//i;
 
 /**
  * DSN oficial do projeto `arestaclimb-com` no Sentry.
@@ -198,6 +200,50 @@ export function extrairImagensDebugMeta(
 }
 
 /**
+ * Resolve deterministicamente o ambiente operacional (`development`, `preview` ou `production`)
+ * a partir da URL da página quando nenhum ambiente explícito é fornecido.
+ * @param {string} urlPagina
+ * @returns {"development" | "preview" | "production"}
+ */
+export function resolverAmbientePorUrl(urlPagina) {
+  if (!urlPagina) {
+    return "production";
+  }
+  try {
+    const hostname = new URL(urlPagina).hostname.toLowerCase();
+    if (
+      hostname === "localhost" ||
+      hostname === "127.0.0.1" ||
+      hostname === "[::1]" ||
+      hostname.endsWith(".local")
+    ) {
+      return "development";
+    }
+    if (hostname === "arestaclimb.com" || hostname === "www.arestaclimb.com") {
+      return "production";
+    }
+    return "preview";
+  } catch {
+    return "production";
+  }
+}
+
+/**
+ * Indica se todos os quadros da pilha pertencem exclusivamente a scripts injetados
+ * por WebViews de terceiros (ex.: Instagram `iabjs://`) ou extensões de navegador.
+ * @param {Array<{ filename: string }> | null | undefined} quadros
+ * @returns {boolean}
+ */
+export function ehExcecaoScriptExternoInjetado(quadros) {
+  if (!Array.isArray(quadros) || quadros.length === 0) {
+    return false;
+  }
+  return quadros.every((quadro) =>
+    PADRAO_PROTOCOLO_EXTERNO_INJETADO.test(quadro.filename)
+  );
+}
+
+/**
  * Gera um identificador hexadecimal de 32 caracteres para o evento do Sentry.
  * @returns {string}
  */
@@ -253,6 +299,9 @@ export async function enviarExcecaoSentryWeb(erro, opcoes = {}) {
     ? erro
     : JSON.stringify(erro);
   const quadros = ehInstanciaErro ? extrairQuadrosPilhaNavegador(erro.stack) : [];
+  if (ehExcecaoScriptExternoInjetado(quadros)) {
+    return false;
+  }
 
   const objetoGlobal =
     typeof window !== "undefined"
@@ -265,10 +314,10 @@ export async function enviarExcecaoSentryWeb(erro, opcoes = {}) {
   const eventId = gerarIdEventoHex();
   const timestamp = new Date().toISOString();
   const servico = opcoes.servico || "aresta-web";
-  const ambiente = opcoes.ambiente || "production";
   const urlPagina =
     opcoes.urlPagina ||
     (typeof window !== "undefined" && window.location ? window.location.href : "");
+  const ambiente = opcoes.ambiente || resolverAmbientePorUrl(urlPagina);
   const userAgent =
     opcoes.userAgent ||
     (typeof navigator !== "undefined" ? navigator.userAgent : "");

@@ -2,8 +2,10 @@ import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   extrairConfiguracaoDsnSentry,
   ehErroDeRedeOffline,
+  ehExcecaoScriptExternoInjetado,
   extrairQuadrosPilhaNavegador,
   extrairImagensDebugMeta,
+  resolverAmbientePorUrl,
   enviarExcecaoSentryWeb,
   inicializarMonitoramentoErrosSentry,
 } from "./telemetria.js";
@@ -353,6 +355,85 @@ describe("telemetria.js - Monitoramento de Exceções Client-Side (Sentry Envelo
         fetchImpl: fetchOk,
       });
       expect(enviadoString).toBe(true);
+    });
+
+    it("deve inferir automaticamente development, preview e production pela URL da página quando ambiente não for informado", async () => {
+      expect(resolverAmbientePorUrl("http://localhost:5173/editor")).toBe("development");
+      expect(resolverAmbientePorUrl("http://127.0.0.1:4173/")).toBe("development");
+      expect(resolverAmbientePorUrl("http://[::1]:5173/")).toBe("development");
+      expect(resolverAmbientePorUrl("http://devbox.local:5173/")).toBe("development");
+      expect(resolverAmbientePorUrl("https://pr-42.arestaclimb-com.pages.dev/")).toBe("preview");
+      expect(resolverAmbientePorUrl("https://arestaclimb.com/")).toBe("production");
+      expect(resolverAmbientePorUrl("https://www.arestaclimb.com/contribuir")).toBe("production");
+      expect(resolverAmbientePorUrl("")).toBe("production");
+      expect(resolverAmbientePorUrl("url-invalida")).toBe("production");
+
+      const envelopes = [];
+      const fetchFake = async (_url, init) => {
+        envelopes.push(JSON.parse(init.body.split("\n")[2]));
+        return { ok: true, status: 200 };
+      };
+
+      await enviarExcecaoSentryWeb(new Error("Erro dev local"), {
+        dsn: "https://pub123@o1.ingest.sentry.io/99",
+        urlPagina: "http://localhost:5173/",
+        fetchImpl: fetchFake,
+      });
+      await enviarExcecaoSentryWeb(new Error("Erro preview pages"), {
+        dsn: "https://pub123@o1.ingest.sentry.io/99",
+        urlPagina: "https://branch-teste.arestaclimb-com.pages.dev/",
+        fetchImpl: fetchFake,
+      });
+      await enviarExcecaoSentryWeb(new Error("Erro prod"), {
+        dsn: "https://pub123@o1.ingest.sentry.io/99",
+        urlPagina: "https://arestaclimb.com/",
+        fetchImpl: fetchFake,
+      });
+
+      expect(envelopes.map((e) => e.environment)).toEqual([
+        "development",
+        "preview",
+        "production",
+      ]);
+    });
+
+    it("deve ignorar exceções originadas exclusivamente de scripts injetados por WebViews ou extensões (ex.: iabjs:// do Instagram)", async () => {
+      expect(ehExcecaoScriptExternoInjetado([])).toBe(false);
+      expect(ehExcecaoScriptExternoInjetado(null)).toBe(false);
+
+      let chamouFetch = false;
+      const fetchFake = async () => {
+        chamouFetch = true;
+        return { ok: true, status: 200 };
+      };
+
+      const erroInstagram = new Error("Error invoking postMessage: Java object is gone");
+      erroInstagram.stack =
+        "Error: Error invoking postMessage: Java object is gone\n" +
+        "    at sendDataToNative (iabjs://navigation_performance_logger_android:1:11722)\n" +
+        "    at sendJsBlockingTimeMessage (iabjs://navigation_performance_logger_android:1:16303)";
+
+      const enviadoInstagram = await enviarExcecaoSentryWeb(erroInstagram, {
+        dsn: "https://pub123@o1.ingest.sentry.io/99",
+        urlPagina: "https://arestaclimb.com/",
+        fetchImpl: fetchFake,
+      });
+      expect(enviadoInstagram).toBe(false);
+      expect(chamouFetch).toBe(false);
+
+      const erroMisto = new Error("Falha ao interagir com script");
+      erroMisto.stack =
+        "Error: Falha ao interagir com script\n" +
+        "    at helper (chrome-extension://abc/content.js:1:10)\n" +
+        "    at initLanding (https://arestaclimb.com/src/landing.js:20:5)";
+
+      const enviadoMisto = await enviarExcecaoSentryWeb(erroMisto, {
+        dsn: "https://pub123@o1.ingest.sentry.io/99",
+        urlPagina: "https://arestaclimb.com/",
+        fetchImpl: fetchFake,
+      });
+      expect(enviadoMisto).toBe(true);
+      expect(chamouFetch).toBe(true);
     });
   });
 
