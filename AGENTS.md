@@ -1,6 +1,6 @@
 # Princípios de Engenharia Aresta (`arestaclimb.com`)
 
-Para garantir que o nosso código, seja ele escrito por humanos ou por agentes autônomos de IA (como Google Antigravity e OPSX), se mantenha coeso, testável, sustentável e simples, adotamos dez princípios basilares e inegociáveis.
+Para garantir que o nosso código, seja ele escrito por humanos ou por agentes autônomos de IA (como Google Antigravity e OPSX), se mantenha coeso, testável, sustentável e simples, adotamos doze princípios basilares e inegociáveis.
 
 Estes princípios devem guiar toda e qualquer nova implementação, revisão ou refatoração no repositório web e de documentação legal.
 
@@ -63,6 +63,11 @@ Toda funcionalidade web deve ser projetada para **performance extrema, carregame
 ## XI. Governança de Propostas de Evolução do Aresta (PEAs) e Pull Requests
 - **PEA Aprovada antes de Funcionalidades Novas**: é proibido iniciar mudanças OpenSpec ou código de funcionalidades novas sem uma `PEA-NNNN` com `Status: Aprovada` em `aresta_api/peas/`. Caso não exista PEA aprovada, interrompa e conduza `/explorar-pea` (seguido de `/grill-me` e `/propor-pea`).
 - **Via Rápida para Correções**: bugfixes, problemas reportados no Sentry, otimizações internas, atualizações de documentos legais e refatorações sem alterar produto dispensam PEA (sendo o OpenSpec técnico opcional), mas continuam exigindo TDD e envio via Pull Request (sem `git push` direto na `main`).
+
+## XII. Fronteiras de Repositório e Contratos Canônicos Obrigatórios em `aresta_api`
+- **Confinamento de Infraestrutura de Backend em `aresta_backend`**: É estritamente proibido manter diretórios `supabase/` ou `cloudflare/` (migrations PostgreSQL, Edge Functions, Cloudflare Workers ou Durable Objects) em `arestaclimb.com` ou em qualquer repositório cliente fora de `aresta_backend`.
+- **Fonte Única de Contratos em `aresta_api`**: Toda comunicação entre processos ou servidores próprios do ecossistema (REST/OpenAPI 3.1 em `aresta_api/openapi/`, esquemas binários `.proto` em `aresta_api/proto/` e schemas SQLite/D1 compartilhados em `aresta_api/sql/`) DEVE estar registrada e compilada no submódulo `aresta_api`.
+- **Zero Duplicação Manual de Transporte**: Quando páginas ou módulos web consumirem endpoints próprios do ecossistema, DEVEM importar URLs de servidores, rotas e tipos dos artefatos compilados de `aresta_api/openapi/generated/ts/`, sem duplicar contratos manualmente.
 
 ---
 > **Nota para Agentes Autônomos**: Vocês estão estritamente obrigados a considerar este documento como diretriz de mais alta prioridade ao planejar arquitetura, sugerir refatorações, ou implementar novas rotinas (incluindo o uso do OpenSpec).
