@@ -2,59 +2,86 @@
 
 Die Anwendung **Fixalog** wurde vom Aresta-Climb-Ökosystem als technisches Werkzeug für Sicherheit, Dokumentation und Prüfung von Sicherungspunkten in Kletterrouten entwickelt.
 
-Diese Richtlinie beschreibt klar und transparent, welche Berechtigungen verwendet werden, wie Ihre Daten lokal gespeichert werden und wie Ihre Informationen geschützt sind.
+Diese Richtlinie beschreibt klar und transparent, welche Berechtigungen verwendet werden, wie Ihre lokalen Daten und Ihr einheitliches öffentliches Profil verarbeitet werden und wie Ihre Informationen geschützt sind.
 
 ---
 
 ## 1. Prinzip der Lokalen Speicherung und Datensouveränität (Offline-First)
 
-Fixalog wurde mit einer strikten **Offline-First**-Architektur entwickelt:
-- Ihre Identitätsdaten (Name, öffentliche E-Mail, öffentlicher Schlüssel und Zertifikat) sowie alle laufenden Berichte werden **ausschließlich in der lokalen Datenbank (SQLite)** Ihres Geräts gespeichert.
-- Keine Fotos, Videos oder GPS-Koordinaten geprüfter Routen werden ohne Ihren ausdrücklichen Befehl zum Teilen oder Exportieren an externe Server übertragen.
+Fixalog ist vorrangig für die **Offline-Nutzung** konzipiert:
+- Prüfungsentwürfe, im Gelände aufgenommene Medien und Ihr privater kryptografischer Signaturschlüssel bleiben lokal auf Ihrem Gerät gespeichert (einschließlich des sicheren Speichers Ihres Betriebssystems).
+- Fotos, Videos oder GPS-Koordinaten aus Entwürfen werden niemals ohne Ihren ausdrücklichen Befehl zum Synchronisieren, Veröffentlichen oder Exportieren übertragen.
 
 ---
 
-## 2. Angeforderte Geräteberechtigungen
+## 2. Passwortloses Konto, Einheitliches Aresta-Profil und Cloud-Berichte
 
-### A. Kamera
-- **Zweck:** Aufnahme detaillierter Fotos und Videos der fixen Sicherungspunkte.
-- **Verwendung:** Mediendateien werden im lokalen Sitzungsordner gespeichert und in den signierten EPUB-3- und PDF-Bericht eingebettet.
+Um technische Berichte mit Identitätsbestätigung digital zu signieren und auf `fixalog.app` zu synchronisieren:
+
+- **Passwortlose Anmeldung mit kryptografischer Bindung:** Die Anmeldung erfolgt ausschließlich über **Google** oder **Apple** (ohne Passwörter) und verknüpft die auf Ihrem Gerät erzeugte digitale Signatur mit Ihrer authentifizierten Identität, um die Echtheit der Berichte sicherzustellen.
+- **Einheitliches Öffentliches Profil:** Ihr Profil wird zwischen **Fixalog**, **Aresta Climb** und dem **Aresta Climb Editor** geteilt und enthält nur die Angaben, die Sie beim Erstellen oder Bearbeiten Ihres Kontos bestätigen:
+  - **Öffentliche Kennung:** Ein automatisch erzeugter Zufallscode, der Ihre öffentlichen Beiträge kennzeichnet, ohne interne Kontodaten offenzulegen.
+  - **Anzeigename:** Name oder Spitzname, der in Ihren signierten technischen Berichten und anderen Aresta-Werkzeugen angezeigt wird (für andere Nutzer sichtbar).
+  - **Verein oder Verband (optional):** Ein Kletterverband oder Verein, den Sie freiwillig angeben können.
+  - **Profilbild (optional):** Wenn Sie ein Foto hochladen (oder das von Ihrem Google- oder Apple-Konto vorgeschlagene Bild bestätigen), wird es für die Anzeige im Ökosystem optimiert und mit Maßnahmen gegen die Indexierung durch Suchmaschinen versehen. Sie können Ihr Foto jederzeit entfernen und zum Standard-Avatar von Aresta zurückkehren, wodurch das Bild von unseren Servern gelöscht wird.
+- **Veröffentlichung und Sicherung von Berichten (EPUB / PDF):** Wenn Sie einen technischen Bericht veröffentlichen oder synchronisieren, werden das signierte Paket und die zugehörigen Integritätsprüfdaten auf unseren Cloud-Servern für technische Einsichtnahme und öffentliche Echtheitsprüfung gespeichert.
+
+---
+
+## 3. Angeforderte Geräteberechtigungen
+
+Für die technische Routenprüfung fordert Fixalog folgende Betriebssystemberechtigungen an:
+
+### A. Kamera und Fotogalerie
+- **Zweck:** Aufnahme detaillierter Fotos und Videos der fixen Sicherungspunkte sowie optionale Auswahl Ihres Profilbilds.
+- **Verwendung:** Prüfungsmedien werden lokal in der Berichtssitzung gespeichert und in signierte Berichtspakete eingebettet. Die Kamera wird niemals ohne Ihre Aktion im Hintergrund aktiviert.
 
 ### B. Genauer Standort (GPS)
-- **Zweck:** Erfassung der geografischen Koordinaten zum Zeitpunkt der Prüfung.
-- **Verwendung:** Stellt sicher, dass der technische Bericht den genauen Ort des Eingriffs am Fels belegt.
+- **Zweck:** Erfassung der geografischen Koordinaten im genauen Moment der Beweisaufnahme.
+- **Verwendung:** Stellt sicher, dass der technische Bericht den genauen Ort des Eingriffs am Fels belegt. GPS wird nur während der aktiven Erfassung verwendet.
 
 ---
 
-## 3. Kryptografie und Digitale Signatur
+## 4. Kryptografie und Verwahrung des Privaten Schlüssels
 
-Von Fixalog erstellte Berichte verwenden Ihre lokalen kryptografischen Schlüssel zur digitalen Signatur (X.509 XML-DSig). Der private Schlüssel verbleibt geschützt im sicheren Speicher Ihres Geräts (Secure Storage / Keystore) und wird niemals an externe Server gesendet.
-
----
-
-## 4. Diagnosedaten und Fehlerüberwachung (Crashlytics und Sentry)
-
-Zur Gewährleistung der Anwendungsstabilität erfasst Fixalog anonyme Absturzberichte über **Firebase Crashlytics** und **Sentry**, ohne jemals Hakenfotos, GPS-Koordinaten oder private Schlüssel einzubeziehen.
+Von Fixalog erstellte technische Berichte nutzen lokale kryptografische Schlüssel zur digitalen Signatur. Ihr privater Schlüssel bleibt ausschließlich im sicheren Speicher Ihres Smartphones geschützt und wird **niemals** an externe Server gesendet.
 
 ---
 
-## 5. Drittanbieterdienste
+## 5. Diagnosedaten und Fehlerüberwachung (Crashlytics und Sentry)
+
+Zur Gewährleistung der Anwendungsstabilität und der Berichterstellung (EPUB 3 und PDF) erfasst Fixalog anonyme technische Absturzberichte über **Firebase Crashlytics** und **Sentry**, ohne jemals Entwurfsfotos von Sicherungspunkten, unveröffentlichte Koordinaten oder private Schlüssel einzubeziehen.
+
+---
+
+## 6. Drittanbieterdienste
+
+Die Anwendung nutzt folgende Anbieter für Infrastruktur, Authentifizierung und Fehlerdiagnose:
 
 - [Apple](https://www.apple.com/legal/privacy/)
+- [Cloudflare](https://www.cloudflare.com/privacypolicy/)
 - [Google Play Services](https://policies.google.com/privacy)
-- [Firebase](https://firebase.google.com/support/privacy)
+- [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
+- [Firebase Crashlytics](https://firebase.google.com/support/privacy)
+- [Firebase Remote Config](https://firebase.google.com/support/privacy)
+- [Firebase App Check](https://firebase.google.com/support/privacy)
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
 
 ---
 
-## 6. Ihre Rechte (DSGVO / LGPD)
+## 7. Ihre Rechte und Datenlöschung (DSGVO / LGPD)
 
-Da Ihre Daten unter Ihrer direkten Kontrolle auf Ihrem eigenen Gerät verbleiben, können Sie Ihre Identitätsdaten und lokalen Berichte jederzeit ändern oder löschen sowie Kamera- und Standortberechtigungen widerrufen.
+Gemäß DSGVO und LGPD können Sie jederzeit:
+- Ihren Anzeigenamen, Verein/Verband und Ihr Profilbild direkt im Bereich Identität/Profil bearbeiten (oder zum Standard-Avatar zurückkehren, wodurch Ihr eigenes Foto von unseren Servern gelöscht wird);
+- Sich abmelden oder die endgültige Löschung Ihres Kontos und Profilbilds im Aresta-Ökosystem anfordern;
+- Lokale Berichtsentwürfe löschen sowie Kamera- und Standortberechtigungen in den Android- oder iOS-Einstellungen widerrufen.
 
 ---
 
-## 7. Kontakt und Inkrafttreten
+## 8. Kontakt und Inkrafttreten
 
-Bei Fragen besuchen Sie [arestaclimb.com](https://arestaclimb.com) oder kontaktieren Sie **contato@arestaclimb.com**. Diese Richtlinie tritt am 25. Oktober 2026 in Kraft.
+Bei Fragen oder Anliegen besuchen Sie [arestaclimb.com](https://arestaclimb.com) oder kontaktieren Sie **contato@arestaclimb.com**.
+
+Diese Richtlinie tritt am 13. Dezember 2026 in Kraft.

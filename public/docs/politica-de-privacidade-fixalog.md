@@ -8,23 +8,23 @@ Esta política descreve de forma clara e transparente quais permissões são uti
 
 ## 1. Princípio do Armazenamento Local e Soberania dos Dados (Offline-First)
 
-O Fixalog foi construído com arquitetura **offline-first**:
-- Os rascunhos de vistorias, mídias capturadas em campo e a chave criptográfica privada de assinatura permanecem sob custódia local no seu dispositivo (SQLite local e cofre seguro do sistema operacional).
-- Nenhuma foto, vídeo ou coordenada geográfica de vias em auditoria em rascunho é transmitida sem o seu comando explícito de sincronização, publicação ou exportação de laudo.
+O Fixalog foi construído para funcionar prioritariamente **offline**:
+- Os rascunhos de vistorias, mídias capturadas em campo e a chave criptográfica privada de assinatura permanecem salvos localmente no seu dispositivo (incluindo o cofre seguro do sistema operacional).
+- Nenhuma foto, vídeo ou coordenada geográfica de vias em rascunho é transmitida sem o seu comando explícito de sincronização, publicação ou exportação de laudo.
 
 ---
 
-## 2. Autenticação OIDC, Perfil Público Unificado Aresta e Laudos na Nuvem
+## 2. Conta Sem Senha, Perfil Unificado Aresta e Laudos na Nuvem
 
-Para assinar digitalmente relatórios periciais com atestado de identidade e sincronizar laudos em `fixalog.app`:
+Para assinar digitalmente relatórios periciais com confirmação de identidade e sincronizar laudos em `fixalog.app`:
 
-- **Autenticação OIDC com Vínculo Criptográfico (OpenPubkey):** O login é realizado exclusivamente via **Google** ou **Apple** (sem senhas), vinculando criptograficamente a chave pública ECDSA gerada no seu aparelho ao token OIDC da sessão via **Supabase Auth** e verificação de integridade **Firebase App Check**.
-- **Perfil Público Unificado (`public.perfis`):** Sua identidade pública é sincronizada em tabela única compartilhada com o **Aresta Climb** e o **Editor Aresta Climb**, contendo apenas os dados confirmados por você na conclusão ou edição de perfil:
-  - **Identificador Público (`autor_id_publico`):** Código aleatório de 14 caracteres (NanoID) que desacopla o seu `UUID` interno de autenticação da sua identidade pública no ecossistema.
-  - **Nome Público de Exibição (`autor_nome_publico`):** Nome ou apelido exibido nos seus relatórios técnicos assinados e nas demais ferramentas Aresta (outros usuários poderão visualizar este nome).
-  - **Clube ou Associação (`clube_associacao`, opcional):** Federação, associação de escalada ou clube informado opcionalmente por você.
-  - **Foto de Perfil (`avatar_url`, opcional):** Quando enviada (ou confirmada a partir do provedor social), é convertida para WebP (`512x512` pixels, até `512 KB`) e hospedada no **Cloudflare R2** em `https://serving.arestaclimb.com/perfil/{autor_id_publico}/avatar.webp`, sob diretivas `Disallow: /perfil/` (`robots.txt`) e `noindex`/`noimageindex` para impedir indexação em buscadores. Você pode reverter a qualquer momento para o avatar padrão do Aresta, apagando o arquivo do R2.
-- **Publicação e Backup de Laudos (`.epub` / PDF):** Quando você publica ou sincroniza um laudo técnico, o pacote assinado `.epub` e seus metadados criptográficos são armazenados na infraestrutura de borda da **Cloudflare** (R2 e D1) para verificação pública de integridade e consulta técnica.
+- **Acesso Sem Senha com Vínculo Criptográfico:** O login é realizado exclusivamente via **Google** ou **Apple** (sem senhas), vinculando a assinatura digital gerada no seu aparelho à sua identidade autenticada para garantir a autenticidade dos laudos.
+- **Perfil Público Unificado:** O seu perfil é compartilhado entre o **Fixalog**, o **Aresta Climb** e o **Editor Aresta Climb**, contendo apenas as informações confirmadas por você ao criar ou editar sua conta:
+  - **Identificador Público:** Código aleatório gerado automaticamente para identificar suas contribuições públicas sem expor os dados internos da sua conta.
+  - **Nome de Exibição:** Nome ou apelido exibido nos seus relatórios técnicos assinados e nas demais ferramentas do ecossistema Aresta (visível para outros usuários).
+  - **Clube ou Associação (opcional):** Federação, associação de escalada ou clube informado opcionalmente por você.
+  - **Foto de Perfil (opcional):** Quando enviada (ou confirmada a partir da sua conta Google ou Apple), a imagem é redimensionada e otimizada para exibição no ecossistema, com medidas para impedir sua indexação por mecanismos de busca. Você pode remover sua foto e voltar ao avatar padrão do Aresta a qualquer momento, apagando a imagem enviada dos nossos servidores.
+- **Publicação e Backup de Laudos (EPUB / PDF):** Quando você publica ou sincroniza um laudo técnico, o pacote assinado e seus dados de verificação de integridade são armazenados em nossos servidores em nuvem para consulta técnica e conferência pública de autenticidade.
 
 ---
 
@@ -44,7 +44,7 @@ Para viabilizar a auditoria técnica de vias, o Fixalog solicita as seguintes pe
 
 ## 4. Criptografia e Custódia da Chave Privada
 
-Os laudos técnicos gerados pelo Fixalog utilizam chaves criptográficas locais ECDSA (`secp256r1`) para assinatura digital. A chave privada permanece protegida exclusivamente no armazenamento seguro do seu celular (Keychain / Keystore) e **jamais** é enviada para qualquer servidor externo.
+Os laudos técnicos gerados pelo Fixalog utilizam chaves criptográficas locais para assinatura digital. A chave privada permanece protegida exclusivamente no armazenamento seguro do seu celular e **jamais** é enviada para qualquer servidor externo.
 
 ---
 
@@ -78,8 +78,8 @@ O aplicativo utiliza os seguintes provedores de infraestrutura, autenticação e
 ## 7. Seus Direitos e Exclusão de Dados (LGPD)
 
 Em conformidade com a LGPD, você pode a qualquer momento:
-- Editar seu nome público de exibição, clube/associação e foto de perfil (ou voltar ao avatar padrão, removendo a imagem do Cloudflare R2) diretamente na tela de Identidade/Perfil;
-- Desconectar sua sessão ou solicitar a exclusão definitiva da sua conta e mídia de perfil no ecossistema Aresta;
+- Editar seu nome de exibição, clube ou associação e foto de perfil (ou voltar ao avatar padrão, removendo sua foto personalizada dos nossos servidores) diretamente na tela de Identidade/Perfil;
+- Desconectar sua sessão ou solicitar a exclusão definitiva da sua conta e foto de perfil no ecossistema Aresta;
 - Excluir laudos locais em rascunho e revogar permissões de Câmera e Localização nas configurações do Android ou iOS.
 
 ---
@@ -88,4 +88,4 @@ Em conformidade com a LGPD, você pode a qualquer momento:
 
 Para dúvidas ou solicitações relativas a esta política, visite [arestaclimb.com](https://arestaclimb.com) ou entre em contato pelo e-mail oficial **contato@arestaclimb.com**.
 
-Esta política entra em vigor a partir de 09 de Dezembro de 2026.
+Esta política entra em vigor a partir de 13 de Dezembro de 2026.
