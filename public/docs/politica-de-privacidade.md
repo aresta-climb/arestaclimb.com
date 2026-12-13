@@ -34,41 +34,35 @@ comunitárias, coletamos apenas os dados descritos abaixo:
   para estimar a sua localização aproximada (como país e cidade), sem acessar o
   GPS do seu dispositivo e sem qualquer vínculo com sua identidade.
 
-## Conta Opcional Sem Senha, Perfil Público Unificado e Caderneta Pessoal
+## Conta Opcional, Perfil Unificado e Caderneta Pessoal
 
-Quando o recurso de perfil e sincronização está ativo e você decide entrar na
-sua conta:
+Quando o recurso de perfil e sincronização está disponível e você decide entrar
+na sua conta:
 
-- **Autenticação Estritamente Sem Senha:** O acesso ocorre via login social
-  nativo (**Google** ou **Apple**, no iOS) ou por código numérico descartável
-  de **6 a 8 dígitos** enviado ao seu **endereço de e-mail** via **Supabase
-  Auth**. O Aresta Climb nunca solicita, trafega ou armazena senhas.
-- **Perfil Público Unificado (`public.perfis`):** A sua identidade esportiva é
-  compartilhada entre os aplicativos do ecossistema (**Aresta Climb**,
-  **Fixalog** e **Editor Aresta Climb**) e contém apenas os campos que você
-  confirma explicitamente ao completar ou editar seu perfil:
-  - **Identificador Público (`autor_id_publico`):** Um código aleatório de 14
-    caracteres (NanoID) gerado exclusivamente para desacoplar o seu `UUID`
-    privado de autenticação e o seu e-mail das suas contribuições públicas.
-  - **Nome Público de Exibição (`autor_nome_publico`):** Nome ou apelido
-    escolhido livremente por você (visível para outros usuários em votos de
-    grau, comentários de beta, alertas de segurança e colaborações em croquis).
-  - **Clube ou Associação (`clube_associacao`, opcional):** Federação,
-    associação de acesso ou clube de escalada informado opcionalmente por você.
-  - **Foto de Perfil (`avatar_url`, opcional):** Quando você envia uma foto
-    (ou confirma a foto sugerida pelo provedor social), a imagem é recortada e
-    convertida para formato WebP (`512x512` pixels, até `512 KB`) e armazenada
-    no **Cloudflare R2** em
-    `https://serving.arestaclimb.com/perfil/{autor_id_publico}/avatar.webp`.
-    Embora acessível por link direto onde suas contribuições públicas são
-    exibidas, a pasta `/perfil/` possui bloqueio explícito para robôs de busca
-    (`Disallow: /perfil/` em `robots.txt` e diretivas `noindex`/`noimageindex`).
-    Você pode optar a qualquer momento pelo avatar padrão do Aresta, removendo
-    sua foto personalizada do armazenamento remoto.
-- **Caderneta Esportiva Privada (`cadenas`):** Seus registros pessoais de
-  ascensões, tentativas e notas técnicas privadas permanecem protegidos por
-  controle estrito de acesso por linha (_Row Level Security_ no Supabase),
-  sendo visíveis exclusivamente para você.
+- **Acesso Sem Senha:** Você pode entrar usando sua conta **Google** ou
+  **Apple** (no iOS), ou recebendo um código numérico temporário no seu
+  **endereço de e-mail**. O Aresta Climb nunca solicita nem armazena senhas.
+- **Perfil Público Unificado:** O seu perfil de escalador é compartilhado entre
+  os aplicativos do ecossistema (**Aresta Climb**, **Fixalog** e **Editor Aresta
+  Climb**) e contém apenas as informações que você confirmar ao criar ou editar
+  sua conta:
+  - **Identificador Público:** Um código aleatório gerado automaticamente para
+    identificar suas contribuições públicas sem expor o seu endereço de e-mail
+    nem os dados internos da sua conta.
+  - **Nome de Exibição:** Nome ou apelido escolhido livremente por você, visível
+    para outros usuários em votos de grau, comentários de beta, alertas de
+    segurança e colaborações em croquis.
+  - **Clube ou Associação (opcional):** Federação, associação de acesso ou clube
+    de escalada informado por você, caso deseje exibir essa informação.
+  - **Foto de Perfil (opcional):** Quando você escolhe uma foto (ou confirma a
+    foto sugerida pela sua conta Google ou Apple), a imagem é redimensionada e
+    otimizada para exibição nos aplicativos junto às suas contribuições
+    públicas, com medidas para impedir sua indexação por mecanismos de busca.
+    Você pode remover sua foto e voltar ao avatar padrão do Aresta a qualquer
+    momento, apagando a imagem enviada dos nossos servidores.
+- **Caderneta Esportiva Privada:** Seus registros pessoais de ascensões,
+  tentativas e anotações técnicas sincronizados na nuvem são estritamente
+  privados e protegidos para que fiquem visíveis apenas para você.
 
 ## Log Data e Monitoramento de Falhas (Crashlytics e Sentry)
 
@@ -101,9 +95,9 @@ Ao submeter um feedback:
   nem desenhe informações confidenciais sobre a captura de tela.
 - **Diagnósticos Técnicos e Telemetria Restrita:** Metadados técnicos do
   dispositivo (como modelo do aparelho, versão do sistema operacional, resolução de
-  tela e ip) são armazenados de forma restrita e segura em nosso banco de dados no
-  Supabase, sendo acessíveis apenas aos mantenedores autorizados para fins exclusivos
-  de diagnóstico e correção de bugs, sem qualquer divulgação pública.
+  tela e endereço IP) são armazenados de forma restrita e segura em nossos
+  servidores, sendo acessíveis apenas aos mantenedores autorizados para fins
+  exclusivos de diagnóstico e correção de bugs, sem qualquer divulgação pública.
 
 ## Serviços de Terceiros
 
@@ -151,15 +145,16 @@ de Privacidade nesta página.
 ## Retenção e Exclusão de Conta
 
 Nós reteremos os dados coletados apenas pelo tempo necessário para cumprir os
-propósitos para os quais foram coletados. Caso tenha vinculado uma conta, você
+propósitos para os quais foram coletados. Caso tenha criado uma conta, você
 pode acionar a qualquer momento a opção **Excluir minha conta** diretamente no
-aplicativo: essa ação apaga irreversivelmente sua mídia de perfil no Cloudflare
-R2 (`perfil/{autor_id_publico}/*`), sua credencial em `auth.users`, seu registro
-em `public.perfis` e sua caderneta privada em `public.cadenas`, mantendo
-eventuais contribuições comunitárias anteriores desidentificadas sob a licença
-aberta do acervo (ODbL 1.0). Os dados analíticos e relatórios técnicos de falhas
-são retidos pelas ferramentas de diagnóstico (Firebase e Sentry) conforme seus
-prazos padrão (90 dias a 14 meses) e excluídos após esse período.
+aplicativo: essa ação apaga permanentemente sua conta de acesso, os dados do
+seu perfil (nome de exibição, clube ou associação e foto de perfil) e toda a sua
+caderneta privada de ascensões. Eventuais contribuições comunitárias anteriores
+permanecem no acervo de forma desidentificada, sem vínculo com seus dados
+pessoais, sob a licença aberta do projeto (ODbL 1.0). Os dados analíticos e
+relatórios técnicos de falhas são retidos pelas ferramentas de diagnóstico
+(Firebase e Sentry) conforme seus prazos padrão (90 dias a 14 meses) e excluídos
+após esse período.
 
 ## Seus Direitos (LGPD)
 
@@ -180,4 +175,4 @@ para: **contato@arestaclimb.com**.
 
 ## Vigência
 
-Esta política entra em vigor a partir de 09 de Dezembro de 2026.
+Esta política entra em vigor a partir de 13 de Dezembro de 2026.
