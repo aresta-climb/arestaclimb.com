@@ -29,14 +29,15 @@ Toda funcionalidade nova ou mudança em contratos compartilhados nasce como um d
 
 1. **Camada 1 — Visão de Produto e Experiência (Leitura e escrita universal):**
    Explica em linguagem simples o resumo da ideia, o problema resolvido, como funciona na prática (incluindo o comportamento sem internet) e o que fica **fora de escopo**.
-   > **Qualquer pessoa pode abrir uma PEA preenchendo apenas a Camada 1!** Você para exatamente na linha de corte do documento e os mantenedores ajudam a desenhar a parte técnica durante a revisão do Pull Request.
+   > **Qualquer pessoa pode abrir uma PEA preenchendo apenas a Camada 1!** Basta adicionar `- **Status**: Rascunho` no cabeçalho e parar exatamente na linha de corte do documento — os mantenedores ajudam a desenhar a parte técnica durante a revisão do Pull Request.
 2. **Camada 2 — Arquitetura de Alto Nível (Engenharia):**
-   Detalha quais repositórios e contratos (`.proto`, `.sql`, OpenAPI) mudam, o fluxo de dados e as alternativas descartadas antes de a proposta receber `Status: Aprovada`.
+   Detalha quais repositórios e contratos (`.proto`, `.sql`, OpenAPI) mudam, o fluxo de dados e as alternativas descartadas (detalhes de baixo nível podem ficar em um anexo técnico opcional em `peas/anexos/PEA-NNNN-anexo-tecnico.md`).
+   > **Sem campo `Status` redundante:** enquanto a PEA está em Pull Request aberto ela é um rascunho em revisão; assim que é integrada na branch `main` de `aresta_api`, está oficialmente aprovada. Só incluímos `- **Status**:` em exceções (`Rascunho` só até a Camada 1, `Rejeitada` quando desistimos da proposta ou `Substituída por PEA-NNNN`).
 
 **Como numerar sua PEA sem conflito:**
 - Enquanto escreve o rascunho na sua branch, chame o arquivo de `peas/PEA-0000-nome-curto.md`.
 - Ao abrir o Pull Request em `aresta-climb/aresta_api`, use os 4 dígitos do próprio número do seu PR (por exemplo, se o GitHub criar o PR `#42`, renomeie para `PEA-0042-nome-curto.md`).
-- **Usa agentes de IA (Antigravity, Claude Code, Cursor)?** Nossos repositórios já trazem as skills prontas: rode `/explorar-pea` para investigar a ideia cruzando todos os repositórios, `/grill-me` para estressar casos de borda e `/propor-pea` para gerar e abrir o Pull Request automaticamente.
+- **Usa agentes de IA (Antigravity, Claude Code, Cursor)?** Nossos repositórios já trazem as skills prontas: rode `/explorar-pea` para investigar a ideia cruzando todos os repositórios, `/grill-me` para estressar casos de borda, `/propor-pea` para gerar e abrir o Pull Request no `aresta_api` e `/implementar-pea` depois da aprovação na `main`.
 
 ---
 
