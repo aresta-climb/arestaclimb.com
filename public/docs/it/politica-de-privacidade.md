@@ -1,0 +1,178 @@
+# Informativa sulla Privacy - Aresta Climb
+
+L'applicazione **Aresta Climb** è stata sviluppata come app gratuita. Questo
+SERVIZIO è fornito senza costi ed è destinato all'uso così com'è.
+
+Questa pagina informa i visitatori sulle nostre politiche relative alla
+raccolta, all'uso e alla divulgazione delle Informazioni Personali qualora
+decidano di utilizzare il nostro Servizio.
+
+Scegliendo di utilizzare il nostro Servizio, accetti la raccolta e l'uso delle
+informazioni in conformità con la presente informativa. Le Informazioni
+Personali eventualmente raccolte vengono utilizzate per fornire e migliorare il
+Servizio. Non utilizzeremo né condivideremo le tue informazioni con nessuno,
+salvo quanto descritto nella presente Informativa sulla Privacy.
+
+## Raccolta e Uso delle Informazioni
+
+Aresta Climb è progettato per funzionare principalmente **offline**. Puoi
+consultare le guide e registrare il tuo diario personale localmente senza creare
+un account. Se scegli di collegare un account per la sincronizzazione e le
+interazioni comunitarie, raccogliamo solo i dati descritti di seguito:
+
+- **Raccolta Dati, Statistiche e Pubblicità:** L'app raccoglie dati di
+  interazione e metriche di utilizzo in modo **completamente anonimo**. Questi
+  dati ci aiutano a comprendere come viene utilizzata l'app per migliorarla
+  costantemente e possono essere utilizzati o condivisi con partner a fini di
+  **pubblicità** (come ottimizzare campagne, mostrare annunci pertinenti o
+  analizzare il coinvolgimento). Ciò può includere le schermate visitate e i
+  tocchi nell'interfaccia. **Nessuno di questi dati è collegato alla tua
+  identità**: non associamo mai le metriche analitiche al tuo nome o al tuo
+  indirizzo e-mail. Inoltre, il tuo indirizzo IP viene registrato
+  temporaneamente dai server (normale funzionamento di internet) e può essere
+  utilizzato dagli strumenti analitici per stimare la tua posizione
+  approssimativa (paese e città), senza accedere al GPS del dispositivo e senza
+  alcun legame con la tua identità.
+
+## Account Opzionale, Profilo Unificato e Diario Personale
+
+Quando la funzione di profilo e sincronizzazione è disponibile e scegli di
+accedere al tuo account:
+
+- **Accesso Senza Password:** Puoi accedere tramite il tuo account **Google** o
+  **Apple** (su iOS), oppure ricevendo un codice numerico temporaneo al tuo
+  **indirizzo e-mail**. Aresta Climb non richiede né memorizza mai password.
+- **Profilo Pubblico Unificato:** Il tuo profilo di arrampicatore è condiviso
+  tra le app dell'ecosistema (**Aresta Climb**, **Fixalog** e **Aresta Climb
+  Editor**) e contiene solo le informazioni confermate da te al momento della
+  creazione o modifica dell'account:
+  - **Identificatore Pubblico:** Un codice casuale generato automaticamente per
+    identificare i tuoi contributi pubblici senza esporre il tuo indirizzo e-mail
+    né i dati interni del tuo account.
+  - **Nome Visualizzato:** Nome o soprannome scelto liberamente da te, visibile
+    agli altri utenti in voti di grado, commenti beta, avvisi di sicurezza e
+    collaborazioni alle guide.
+  - **Club o Associazione (facoltativo):** Federazione, associazione locale o
+    club di arrampicata che scegli di mostrare.
+  - **Foto Profilo (facoltativa):** Quando scegli una foto (o confermi quella
+    suggerita dal tuo account Google o Apple), l'immagine viene ridimensionata e
+    ottimizzata per la visualizzazione nelle app accanto ai tuoi contributi
+    pubblici, con misure volte a impedirne l'indicizzazione da parte dei motori
+    di ricerca. Puoi rimuovere la tua foto e tornare all'avatar predefinito di
+    Aresta in qualsiasi momento, eliminando l'immagine caricata dai nostri
+    server.
+- **Diario Sportivo Privato:** Le tue registrazioni personali di salite,
+  tentativi e note tecniche sincronizzate nel cloud sono strettamente private e
+  protette in modo da essere visibili solo a te.
+
+## Dati di Registro e Monitoraggio degli Errori (Crashlytics e Sentry)
+
+Ogni volta che utilizzi il nostro Servizio e si verifica un errore o arresto
+anomalo imprevisto nell'app o sul portale web, raccogliamo dati tecnici di
+diagnostica (_Log Data_) tramite **Firebase Crashlytics** e **Sentry**. Questi
+dati comprendono informazioni strettamente tecniche come tracce di esecuzione
+(_stack traces_), sequenze contestuali di azioni precedenti all'errore
+(_breadcrumbs_ di navigazione e operazione), modello del dispositivo, versione
+del sistema operativo, versione dell'app, data e ora dell'evento e l'indirizzo
+IP temporaneo della connessione (utilizzato solo per il trasporto della
+richiesta, senza associazione alla tua identità personale).
+
+Quando il dispositivo non ha segnale in montagna, i rapporti di errore vengono
+archiviati temporaneamente in coda locale sul dispositivo e trasmessi
+automaticamente al ripristino della connessione, al solo scopo di diagnosticare
+e correggere rapidamente i bug.
+
+## Invio di Feedback e Suggerimenti
+
+L'app offre una funzione integrata per inviare segnalazioni di problemi,
+correzioni alle guide e suggerimenti di miglioramento.
+
+Quando invii un feedback:
+- **Visibilità Pubblica su GitHub:** Il testo descrittivo della segnalazione e
+  lo screenshot (inclusi eventuali disegni o annotazioni aggiunti da te) saranno
+  pubblicati come segnalazione pubblica nel repository comunitario open source
+  del progetto su GitHub, consentendo ai manutentori e ai collaboratori di
+  intervenire. Ti consigliamo di non inserire dati personali o sensibili nel
+  testo e di non disegnare informazioni riservate sullo screenshot.
+- **Diagnostica Tecnica e Telemetria Riservata:** I metadati tecnici del
+  dispositivo (modello, versione del sistema operativo, risoluzione dello
+  schermo e indirizzo IP) sono archiviati in modo sicuro e riservato sui nostri
+  server, accessibili solo ai manutentori autorizzati esclusivamente per
+  diagnosticare e correggere bug, senza alcuna divulgazione pubblica.
+
+## Servizi di Terze Parti
+
+L'app utilizza fornitori di terze parti per infrastruttura, autenticazione
+opzionale e diagnostica anonima di stabilità. Link alle informative sulla
+privacy dei fornitori utilizzati:
+
+- [Apple](https://www.apple.com/legal/privacy/)
+- [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Play Services](https://policies.google.com/privacy)
+- [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
+- [Firebase Crashlytics](https://firebase.google.com/support/privacy)
+- [Firebase Remote Config](https://firebase.google.com/support/privacy)
+- [Firebase App Check](https://firebase.google.com/support/privacy)
+- [Sentry](https://sentry.io/privacy/)
+- [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+- [Supabase](https://supabase.com/privacy)
+
+## Link ad Altri Siti
+
+Questo Servizio può contenere link ad altri siti. Cliccando su un link di terze
+parti verrai indirizzato a quel sito esterno, che non è gestito da noi. Ti
+consigliamo vivamente di consultare l'Informativa sulla Privacy di tali siti.
+Non abbiamo alcun controllo e non ci assumiamo alcuna responsabilità per
+contenuti, politiche sulla privacy o pratiche di siti o servizi di terze parti.
+
+## Privacy dei Minori
+
+Questi Servizi non sono rivolti a minori di 13 anni. Non raccogliamo
+consapevolmente informazioni di identificazione personale da bambini di età
+inferiore ai 13 anni. Qualora scoprissimo che un minore di 13 anni ci ha fornito
+dati personali, li elimineremo immediatamente dai nostri server. Se sei un
+genitore o tutore e sai che tuo figlio ci ha fornito dati personali, contattaci
+affinché possiamo adottare le misure necessarie.
+
+## Modifiche alla Presente Informativa sulla Privacy
+
+Possiamo aggiornare periodicamente la nostra Informativa sulla Privacy. Ti
+consigliamo pertanto di controllare regolarmente questa pagina per eventuali
+modifiche. Ti informeremo di eventuali aggiornamenti pubblicando la nuova
+Informativa sulla Privacy su questa pagina.
+
+## Conservazione ed Eliminazione dell'Account
+
+Conserviamo i dati raccolti solo per il tempo necessario a soddisfare le
+finalità per cui sono stati raccolti. Se hai creato un account, puoi attivare in
+qualsiasi momento l'opzione **Elimina il mio account** direttamente nell'app:
+questa azione elimina definitivamente il tuo account di accesso, i dati del
+profilo (nome visualizzato, club o associazione e foto profilo) e l'intero
+diario privato delle salite. Eventuali contributi comunitari precedenti restano
+nell'archivio in forma anonimizzata, senza alcun collegamento ai tuoi dati
+personali, sotto la licenza aperta del progetto (ODbL 1.0). I dati analitici e i
+rapporti tecnici di errore sono conservati dagli strumenti di diagnostica
+(Firebase e Sentry) secondo i loro tempi standard (da 90 giorni a 14 mesi) e
+successivamente eliminati.
+
+## I Tuoi Diritti (LGPD e Protezione dei Dati)
+
+In conformità con le leggi applicabili sulla protezione dei dati (inclusa la
+LGPD brasiliana), hai il diritto di:
+
+- Richiedere conferma dell'esistenza del trattamento e accedere ai tuoi dati;
+- Modificare il tuo nome pubblico, foto profilo e club/associazione oppure
+  eliminare definitivamente il tuo account e gli avatar direttamente
+  dall'interfaccia dell'app;
+- Reimpostare gli identificatori pubblicitari nelle impostazioni del sistema
+  operativo e revocare il consenso in qualsiasi momento.
+
+## Contatti
+
+Per domande, suggerimenti o per esercitare i tuoi diritti relativi alla nostra
+Informativa sulla Privacy, contattaci via e-mail all'indirizzo:
+**contato@arestaclimb.com**.
+
+## Decorrenza
+
+Questa informativa entra in vigore a partire dal 13 dicembre 2026.

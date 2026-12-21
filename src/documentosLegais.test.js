@@ -9,7 +9,7 @@ import path from 'path';
  */
 function removerSecaoServicosTerceiros(conteudo) {
   const cabecalhoTerceiros =
-    /^(?:\d+\.\s+)?(?:Compartilhamento e\s+)?(?:Serviços de Terceiros|Third-Party Services|Servicios de Terceros|Services Tiers|Drittanbieterdienste|خدمات الطرف الثالث|第三者サービス)$/i;
+    /^(?:\d+\.\s+)?(?:Compartilhamento e\s+)?(?:Serviços de Terceiros|Third-Party Services|Servicios de Terceros|Services Tiers|Drittanbieterdienste|Servizi di Terze Parti|Diensten van Derden|خدمات الطرف الثالث|第三者サービス)$/i;
 
   return conteudo
     .split(/\r?\n(?=##\s+)/)
@@ -20,11 +20,26 @@ function removerSecaoServicosTerceiros(conteudo) {
     .join('\n');
 }
 
+function normalizarEol(texto) {
+  return texto.replace(/\r\n/g, '\n');
+}
+
+const IDIOMAS_OFICIAIS_ARESTA = ['pt', 'en', 'es', 'fr', 'de', 'it', 'nl', 'ja', 'ar'];
+
 describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
+  const politicasArestaLocalizadas = IDIOMAS_OFICIAIS_ARESTA.map(
+    (locale) => `public/docs/${locale}/politica-de-privacidade.md`,
+  );
+
+  const termosArestaLocalizados = IDIOMAS_OFICIAIS_ARESTA.map(
+    (locale) => `public/docs/${locale}/termos-de-uso.md`,
+  );
+
   const politicasPrivacidade = [
     'public/docs/politica-de-privacidade.md',
     'public/docs/politica-de-privacidade-editor.md',
     'public/docs/politica-de-privacidade-fixalog.md',
+    ...politicasArestaLocalizadas,
     'public/docs/pt/politica-de-privacidade-fixalog.md',
     'public/docs/en/politica-de-privacidade-fixalog.md',
     'public/docs/es/politica-de-privacidade-fixalog.md',
@@ -111,5 +126,111 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
   it('termos-de-uso.md deve preservar o link para a Política de Privacidade', () => {
     const conteudo = fs.readFileSync(path.resolve('public/docs/termos-de-uso.md'), 'utf8');
     expect(conteudo).toContain('[Política de Privacidade](/politica-de-privacidade)');
+  });
+
+  it('todos os 9 termos de uso localizados do Aresta Climb devem existir e usar a âncora canônica (#privacy-policy)', () => {
+    for (const caminhoRelativo of termosArestaLocalizados) {
+      const caminhoAbsoluto = path.resolve(caminhoRelativo);
+      expect(fs.existsSync(caminhoAbsoluto), `Arquivo ausente: ${caminhoRelativo}`).toBe(true);
+      const conteudo = fs.readFileSync(caminhoAbsoluto, 'utf8');
+      expect(conteudo.trim().length, `Arquivo vazio: ${caminhoRelativo}`).toBeGreaterThan(200);
+      expect(
+        conteudo,
+        `${caminhoRelativo} deve vincular a Política de Privacidade via âncora (#privacy-policy)`,
+      ).toContain('(#privacy-policy)');
+      expect(
+        conteudo,
+        `${caminhoRelativo} não deve manter o link web (/politica-de-privacidade)`,
+      ).not.toContain('(/politica-de-privacidade)');
+    }
+  });
+
+  it('todos os 9 termos de uso localizados do Aresta Climb devem preservar as 6 cláusulas e a vigência de Outubro de 2026', () => {
+    for (const caminhoRelativo of termosArestaLocalizados) {
+      const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
+      for (const numero of ['1.', '2.', '3.', '4.', '5.', '6.']) {
+        expect(
+          conteudo,
+          `${caminhoRelativo} deve conter a cláusula ${numero}`,
+        ).toContain(`**${numero}`);
+      }
+      expect(
+        /25(?:\.\s*|\s+)(?:de\s+Outubro|de\s+octubre|octobre|Oktober|ottobre|oktober|أكتوبر)|October\s+25|2026年10月25日/i.test(
+          conteudo,
+        ),
+        `${caminhoRelativo} deve registrar a vigência de 25 de Outubro de 2026`,
+      ).toBe(true);
+    }
+  });
+
+  it('todas as 9 políticas de privacidade localizadas do Aresta Climb devem manter paridade estrutural, provedores de terceiros e vigência de Dezembro de 2026', () => {
+    const urlsTerceirosObrigatorias = [
+      'https://www.apple.com/legal/privacy/',
+      'https://www.cloudflare.com/privacypolicy/',
+      'https://policies.google.com/privacy',
+      'https://firebase.google.com/policies/analytics',
+      'https://firebase.google.com/support/privacy',
+      'https://sentry.io/privacy/',
+      'https://supabase.com/privacy',
+    ];
+    const totalSecoesCanonicas = (
+      normalizarEol(fs.readFileSync(path.resolve('public/docs/politica-de-privacidade.md'), 'utf8')).match(
+        /^##\s+/gm,
+      ) || []
+    ).length;
+
+    for (const caminhoRelativo of politicasArestaLocalizadas) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminhoRelativo), 'utf8'));
+      const secoes = (conteudo.match(/^##\s+/gm) || []).length;
+      expect(
+        secoes,
+        `${caminhoRelativo} deve possuir exatamente ${totalSecoesCanonicas} seções (##)`,
+      ).toBe(totalSecoesCanonicas);
+      expect(conteudo, `${caminhoRelativo} deve conter contato@arestaclimb.com`).toContain(
+        'contato@arestaclimb.com',
+      );
+      expect(conteudo, `${caminhoRelativo} deve mencionar a licença ODbL 1.0`).toContain('ODbL 1.0');
+      for (const url of urlsTerceirosObrigatorias) {
+        expect(conteudo, `${caminhoRelativo} deve listar ${url}`).toContain(url);
+      }
+      expect(
+        /https:\/\/docs\.github\.com\/[a-z]{2}\/site-policy\/privacy-policies\/github-general-privacy-statement/.test(
+          conteudo,
+        ),
+        `${caminhoRelativo} deve listar a política de privacidade oficial do GitHub`,
+      ).toBe(true);
+      expect(
+        /13(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+13|2026年12月13日/i.test(
+          conteudo,
+        ),
+        `${caminhoRelativo} deve registrar vigência de 13 de Dezembro de 2026`,
+      ).toBe(true);
+      expect(
+        /25(?:\.\s*|\s+)(?:de\s+Outubro|de\s+octubre|octobre|Oktober|ottobre|oktober|أكتوبر)|October\s+25|2026年10月25日/i.test(
+          conteudo,
+        ),
+        `${caminhoRelativo} não deve conter data antiga de Outubro de 2026`,
+      ).toBe(false);
+    }
+  });
+
+  it('os documentos localizados em pt/ devem permanecer sincronizados com os arquivos canônicos da raiz', () => {
+    const politicaRaiz = normalizarEol(
+      fs.readFileSync(path.resolve('public/docs/politica-de-privacidade.md'), 'utf8'),
+    );
+    const politicaPt = normalizarEol(
+      fs.readFileSync(path.resolve('public/docs/pt/politica-de-privacidade.md'), 'utf8'),
+    );
+    expect(politicaPt).toBe(politicaRaiz);
+
+    const termosRaiz = normalizarEol(
+      fs.readFileSync(path.resolve('public/docs/termos-de-uso.md'), 'utf8'),
+    );
+    const termosPt = normalizarEol(
+      fs.readFileSync(path.resolve('public/docs/pt/termos-de-uso.md'), 'utf8'),
+    );
+    expect(termosPt).toBe(
+      termosRaiz.replace('(/politica-de-privacidade)', '(#privacy-policy)'),
+    );
   });
 });
