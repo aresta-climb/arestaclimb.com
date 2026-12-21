@@ -4,15 +4,9 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { plugin404 } from './src/vitePlugin404.js';
 import { pluginMarkdownSsg } from './src/vitePluginMarkdownSsg.js';
 import { pluginSitemap } from './src/vitePluginSitemap.js';
+import { validarTokenSentryNoBuild } from './src/validacaoBuildSentry.js';
 
-if (
-  process.env.CI &&
-  process.env.GITHUB_EVENT_NAME !== 'pull_request' &&
-  !process.env.SENTRY_AUTH_TOKEN &&
-  process.env.NODE_ENV !== 'test'
-) {
-  throw new Error('[SENTRY] SENTRY_AUTH_TOKEN não configurado no CI! O build de produção não pode ser publicado sem Source Maps no Sentry.');
-}
+validarTokenSentryNoBuild(process.env);
 
 export default defineConfig({
   appType: 'mpa',
