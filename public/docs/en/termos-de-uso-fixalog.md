@@ -1,5 +1,7 @@
 ### TERMS OF USE AND TECHNICAL AUDIT - FIXALOG
 
+> **Legal Notice:** This translation is provided for reference purposes only. The official and legally binding version is the Brazilian Portuguese (pt-BR) original.
+
 Welcome to **Fixalog**, a technical tool developed within the Aresta Climb ecosystem for cataloging, inspecting, and conducting forensic audits of fixed climbing hardware (bolts, hangers, expansion anchors, and glue-in anchors) during route opening or maintenance.
 
 Before using the application, you must read and fully agree to the following conditions:

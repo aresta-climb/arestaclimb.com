@@ -1,5 +1,7 @@
 # Datenschutzerklärung - Fixalog
 
+> **Rechtlicher Hinweis:** Diese Übersetzung dient ausschließlich zu Referenzzwecken. Die offizielle und rechtsverbindliche Fassung ist das Original in brasilianischem Portugiesisch (pt-BR).
+
 Die Anwendung **Fixalog** wurde vom Aresta-Climb-Ökosystem als technisches Werkzeug für Sicherheit, Dokumentation und Prüfung von Sicherungspunkten in Kletterrouten entwickelt.
 
 Diese Richtlinie beschreibt klar und transparent, welche Berechtigungen verwendet werden, wie Ihre lokalen Daten und Ihr einheitliches öffentliches Profil verarbeitet werden und wie Ihre Informationen geschützt sind.

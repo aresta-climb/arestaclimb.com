@@ -1,5 +1,7 @@
 ### CONDITIONS D'UTILISATION ET D'AUDIT TECHNIQUE - FIXALOG
 
+> **Avis Légal :** Cette traduction est fournie uniquement à titre de référence. La version officielle et juridiquement contraignante est l'original en portugais brésilien (pt-BR).
+
 Bienvenue sur **Fixalog**, un outil technique développé au sein de l'écosystème Aresta Climb pour le catalogage, l'inspection et l'audit d'expertise des équipements fixes d'escalade (goujons, plaquettes, relais et scellements chimiques) lors de l'ouverture ou de la maintenance de voies.
 
 Avant d'utiliser l'application, il est obligatoire de lire et d'accepter intégralement les conditions suivantes :

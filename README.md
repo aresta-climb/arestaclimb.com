@@ -32,7 +32,7 @@ Este projeto usa a arquitetura de Múltiplas Páginas (MPA) configurada no Vite.
 - `/comunidade` ➔ Redirecionamento para a comunidade oficial no WhatsApp (`noindex`)
 - `/404` ➔ Página de erro e redirecionamento de rotas inexistentes (`404.html`, `noindex`)
 
-Os documentos legais de origem ficam na pasta `/public/docs/`. O arquivo JavaScript `src/main.js` intercepta as requisições e busca o markdown de forma assíncrona para montar o documento renderizado na tela. A landing page principal e todas as páginas utilizam o Design System unificado com suporte nativo a Dark/Light mode (`src/landing.css`, `src/landing.js`, `src/style.css` e `src/editor.css`).
+Os documentos legais de origem ficam na pasta `/public/docs/`. Além dos arquivos canônicos da raiz usados no portal web (`/public/docs/termos-de-uso.md` e `/public/docs/politica-de-privacidade.md`), mantemos versões localizadas do aplicativo Aresta Climb em `/public/docs/<locale>/{termos-de-uso,politica-de-privacidade}.md` para todos os 9 idiomas oficiais (`pt`, `en`, `es`, `fr`, `de`, `it`, `nl`, `ja`, `ar`), utilizando a âncora canônica `(#privacy-policy)` para navegação interna no aplicativo móvel. O arquivo JavaScript `src/main.js` intercepta as requisições e busca o markdown de forma assíncrona para montar o documento renderizado na tela. A landing page principal e todas as páginas utilizam o Design System unificado com suporte nativo a Dark/Light mode (`src/landing.css`, `src/landing.js`, `src/style.css` e `src/editor.css`).
 
 ## 🔍 SEO, Sitemap Automatizado e Subdomínios
 
