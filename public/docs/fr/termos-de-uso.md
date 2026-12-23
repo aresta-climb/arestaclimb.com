@@ -1,5 +1,7 @@
 ### CONDITIONS D'UTILISATION ET ACCEPTATION DES RISQUES
 
+> **Avis Légal :** Cette traduction est fournie uniquement à titre de référence. La version officielle et juridiquement contraignante est l'original en portugais brésilien (pt-BR).
+
 Bienvenue sur Aresta Climb. Aresta Climb est une application collaborative qui
 répertorie des sites d'escalade afin de faciliter l'accès à l'information en
 centralisant des topos et des données utiles pour la communauté.

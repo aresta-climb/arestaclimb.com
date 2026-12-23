@@ -1,5 +1,7 @@
 # Privacy Policy - Aresta Climb
 
+> **Legal Notice:** This translation is provided for reference purposes only. The official and legally binding version is the Brazilian Portuguese (pt-BR) original.
+
 The **Aresta Climb** application was built as a Free app. This SERVICE is
 provided at no cost and is intended for use as is.
 

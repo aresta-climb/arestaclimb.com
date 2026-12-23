@@ -1,5 +1,7 @@
 # Politique de Confidentialité - Fixalog
 
+> **Avis Légal :** Cette traduction est fournie uniquement à titre de référence. La version officielle et juridiquement contraignante est l'original en portugais brésilien (pt-BR).
+
 L'application **Fixalog** a été développée par l'écosystème Aresta Climb comme un outil technique dédié à la sécurité, à la documentation et à l'audit des ancrages sur les voies d'escalade.
 
 Cette politique décrit de manière claire et transparente quelles autorisations sont utilisées, comment vos données locales et votre profil public unifié sont traités, et comment vos informations sont protégées.

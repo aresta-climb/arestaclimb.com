@@ -1,5 +1,7 @@
 ### GEBRUIKSVOORWAARDEN EN RISICOAANVAARDING
 
+> **Juridische Kennisgeving:** Deze vertaling wordt uitsluitend ter referentie verstrekt. De officiële en juridisch bindende versie is het origineel in Braziliaans Portugees (pt-BR).
+
 Welkom bij Aresta Climb. Aresta Climb is een gezamenlijke app die
 klimgebieden catalogiseert om toegang tot informatie te vergemakkelijken door
 topo's en nuttige gegevens voor de klimgemeenschap te bundelen.

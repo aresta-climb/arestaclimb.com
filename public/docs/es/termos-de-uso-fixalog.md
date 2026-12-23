@@ -1,5 +1,7 @@
 ### TÉRMINOS DE USO Y AUDITORÍA TÉCNICA - FIXALOG
 
+> **Aviso Legal:** Esta traducción se proporciona únicamente con fines de referencia. La versión oficial y jurídicamente vinculante es el original en portugués de Brasil (pt-BR).
+
 Bienvenido a **Fixalog**, una herramienta técnica desarrollada en el ecosistema Aresta Climb para la catalogación, inspección y auditoría pericial de anclajes fijos (chapas, parabolts, tensores y anclajes químicos) durante la apertura o el mantenimiento de vías de escalada.
 
 Antes de utilizar la aplicación, es obligatorio leer y aceptar íntegramente las siguientes condiciones:

@@ -1,5 +1,7 @@
 # Politique de Confidentialité - Aresta Climb
 
+> **Avis Légal :** Cette traduction est fournie uniquement à titre de référence. La version officielle et juridiquement contraignante est l'original en portugais brésilien (pt-BR).
+
 L'application **Aresta Climb** a été conçue comme une application gratuite. Ce
 SERVICE est fourni sans frais et est destiné à être utilisé tel quel.
 

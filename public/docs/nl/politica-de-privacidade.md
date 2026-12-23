@@ -1,5 +1,7 @@
 # Privacybeleid - Aresta Climb
 
+> **Juridische Kennisgeving:** Deze vertaling wordt uitsluitend ter referentie verstrekt. De officiële en juridisch bindende versie is het origineel in Braziliaans Portugees (pt-BR).
+
 De applicatie **Aresta Climb** is ontwikkeld als een gratis app. Deze DIENST
 wordt kosteloos aangeboden en is bedoeld voor gebruik in de huidige staat.
 

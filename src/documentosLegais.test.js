@@ -24,14 +24,26 @@ function normalizarEol(texto) {
   return texto.replace(/\r\n/g, '\n');
 }
 
-const IDIOMAS_OFICIAIS_ARESTA = ['pt', 'en', 'es', 'fr', 'de', 'it', 'nl', 'ja', 'ar'];
+const IDIOMAS_TRADUZIDOS_ARESTA = ['en', 'es', 'fr', 'de', 'it', 'nl', 'ja', 'ar'];
+const IDIOMAS_TRADUZIDOS_FIXALOG = ['en', 'es', 'fr', 'de', 'ar', 'ja'];
+
+const AVISOS_PREVALENCIA_PT_BR = {
+  en: 'This translation is provided for reference purposes only. The official and legally binding version is the Brazilian Portuguese (pt-BR) original.',
+  es: 'Esta traducción se proporciona únicamente con fines de referencia. La versión oficial y jurídicamente vinculante es el original en portugués de Brasil (pt-BR).',
+  fr: "Cette traduction est fournie uniquement à titre de référence. La version officielle et juridiquement contraignante est l'original en portugais brésilien (pt-BR).",
+  de: 'Diese Übersetzung dient ausschließlich zu Referenzzwecken. Die offizielle und rechtsverbindliche Fassung ist das Original in brasilianischem Portugiesisch (pt-BR).',
+  it: "Questa traduzione è fornita esclusivamente a scopo di riferimento. La versione ufficiale e giuridicamente vincolante è l'originale in portoghese brasiliano (pt-BR).",
+  nl: 'Deze vertaling wordt uitsluitend ter referentie verstrekt. De officiële en juridisch bindende versie is het origineel in Braziliaans Portugees (pt-BR).',
+  ja: '本翻訳は参考目的でのみ提供されています。公式かつ法的拘束力のある原本は、ブラジルポルトガル語（pt-BR）版です。',
+  ar: 'تُقدَّم هذه الترجمة لأغراض مرجعية فقط. النسخة الرسمية والملزمة قانونيًا هي النص الأصلي باللغة البرتغالية البرازيلية (pt-BR).',
+};
 
 describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
-  const politicasArestaLocalizadas = IDIOMAS_OFICIAIS_ARESTA.map(
+  const politicasArestaLocalizadas = IDIOMAS_TRADUZIDOS_ARESTA.map(
     (locale) => `public/docs/${locale}/politica-de-privacidade.md`,
   );
 
-  const termosArestaLocalizados = IDIOMAS_OFICIAIS_ARESTA.map(
+  const termosArestaLocalizados = IDIOMAS_TRADUZIDOS_ARESTA.map(
     (locale) => `public/docs/${locale}/termos-de-uso.md`,
   );
 
@@ -40,13 +52,9 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     'public/docs/politica-de-privacidade-editor.md',
     'public/docs/politica-de-privacidade-fixalog.md',
     ...politicasArestaLocalizadas,
-    'public/docs/pt/politica-de-privacidade-fixalog.md',
-    'public/docs/en/politica-de-privacidade-fixalog.md',
-    'public/docs/es/politica-de-privacidade-fixalog.md',
-    'public/docs/fr/politica-de-privacidade-fixalog.md',
-    'public/docs/de/politica-de-privacidade-fixalog.md',
-    'public/docs/ar/politica-de-privacidade-fixalog.md',
-    'public/docs/ja/politica-de-privacidade-fixalog.md',
+    ...IDIOMAS_TRADUZIDOS_FIXALOG.map(
+      (locale) => `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
+    ),
   ];
 
   const padroesTecnicosProibidos = [
@@ -102,15 +110,9 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
   });
 
   it('as versões traduzidas da política do Fixalog devem estar sincronizadas e não desatualizadas em Outubro de 2026', () => {
-    const traducoesFixalog = [
-      'public/docs/pt/politica-de-privacidade-fixalog.md',
-      'public/docs/en/politica-de-privacidade-fixalog.md',
-      'public/docs/es/politica-de-privacidade-fixalog.md',
-      'public/docs/fr/politica-de-privacidade-fixalog.md',
-      'public/docs/de/politica-de-privacidade-fixalog.md',
-      'public/docs/ar/politica-de-privacidade-fixalog.md',
-      'public/docs/ja/politica-de-privacidade-fixalog.md',
-    ];
+    const traducoesFixalog = IDIOMAS_TRADUZIDOS_FIXALOG.map(
+      (locale) => `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
+    );
 
     for (const caminhoRelativo of traducoesFixalog) {
       const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
@@ -123,12 +125,41 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('termos-de-uso.md deve preservar o link para a Política de Privacidade', () => {
+  it('termos-de-uso.md canônico (pt-BR na raiz) deve preservar o link para a Política de Privacidade e não duplicar pasta pt/', () => {
     const conteudo = fs.readFileSync(path.resolve('public/docs/termos-de-uso.md'), 'utf8');
     expect(conteudo).toContain('[Política de Privacidade](/politica-de-privacidade)');
+    expect(
+      fs.existsSync(path.resolve('public/docs/pt')),
+      'Pasta duplicada public/docs/pt não deve existir; a raiz é o pt-BR canônico',
+    ).toBe(false);
   });
 
-  it('todos os 9 termos de uso localizados do Aresta Climb devem existir e usar a âncora canônica (#privacy-policy)', () => {
+  it('todos os documentos legais não-português (Aresta e Fixalog) devem conter o aviso de prevalência da versão original em pt-BR', () => {
+    for (const locale of IDIOMAS_TRADUZIDOS_ARESTA) {
+      const avisoEsperado = AVISOS_PREVALENCIA_PT_BR[locale];
+      for (const arquivo of ['termos-de-uso.md', 'politica-de-privacidade.md']) {
+        const caminhoRelativo = `public/docs/${locale}/${arquivo}`;
+        const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
+        expect(
+          conteudo,
+          `${caminhoRelativo} deve conter o aviso de prevalência da versão original em pt-BR`,
+        ).toContain(avisoEsperado);
+      }
+    }
+    for (const locale of IDIOMAS_TRADUZIDOS_FIXALOG) {
+      const avisoEsperado = AVISOS_PREVALENCIA_PT_BR[locale];
+      for (const arquivo of ['termos-de-uso-fixalog.md', 'politica-de-privacidade-fixalog.md']) {
+        const caminhoRelativo = `public/docs/${locale}/${arquivo}`;
+        const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
+        expect(
+          conteudo,
+          `${caminhoRelativo} deve conter o aviso de prevalência da versão original em pt-BR`,
+        ).toContain(avisoEsperado);
+      }
+    }
+  });
+
+  it('todos os 8 termos de uso traduzidos do Aresta Climb devem existir e usar a âncora canônica (#privacy-policy)', () => {
     for (const caminhoRelativo of termosArestaLocalizados) {
       const caminhoAbsoluto = path.resolve(caminhoRelativo);
       expect(fs.existsSync(caminhoAbsoluto), `Arquivo ausente: ${caminhoRelativo}`).toBe(true);
@@ -212,25 +243,5 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
         `${caminhoRelativo} não deve conter data antiga de Outubro de 2026`,
       ).toBe(false);
     }
-  });
-
-  it('os documentos localizados em pt/ devem permanecer sincronizados com os arquivos canônicos da raiz', () => {
-    const politicaRaiz = normalizarEol(
-      fs.readFileSync(path.resolve('public/docs/politica-de-privacidade.md'), 'utf8'),
-    );
-    const politicaPt = normalizarEol(
-      fs.readFileSync(path.resolve('public/docs/pt/politica-de-privacidade.md'), 'utf8'),
-    );
-    expect(politicaPt).toBe(politicaRaiz);
-
-    const termosRaiz = normalizarEol(
-      fs.readFileSync(path.resolve('public/docs/termos-de-uso.md'), 'utf8'),
-    );
-    const termosPt = normalizarEol(
-      fs.readFileSync(path.resolve('public/docs/pt/termos-de-uso.md'), 'utf8'),
-    );
-    expect(termosPt).toBe(
-      termosRaiz.replace('(/politica-de-privacidade)', '(#privacy-policy)'),
-    );
   });
 });

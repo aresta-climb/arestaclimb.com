@@ -1,5 +1,7 @@
 ### NUTZUNGSBEDINGUNGEN UND TECHNISCHE PRÜFUNG - FIXALOG
 
+> **Rechtlicher Hinweis:** Diese Übersetzung dient ausschließlich zu Referenzzwecken. Die offizielle und rechtsverbindliche Fassung ist das Original in brasilianischem Portugiesisch (pt-BR).
+
 Willkommen bei **Fixalog**, einem technischen Werkzeug des Aresta-Climb-Ökosystems zur Katalogisierung, Inspektion und sachverständigen Prüfung fixer Sicherungspunkte (Bohrhaken, Laschen, Umlenkungen und Verbundanker) bei der Erschließung oder Sanierung von Kletterrouten.
 
 Vor der Nutzung der Anwendung müssen Sie die folgenden Bedingungen vollständig lesen und ihnen zustimmen:

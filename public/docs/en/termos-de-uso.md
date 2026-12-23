@@ -1,5 +1,7 @@
 ### TERMS OF USE AND ASSUMPTION OF RISK
 
+> **Legal Notice:** This translation is provided for reference purposes only. The official and legally binding version is the Brazilian Portuguese (pt-BR) original.
+
 Welcome to Aresta Climb. Aresta Climb is a collaborative application that
 catalogs climbing crags to facilitate access to information, centralizing
 topos and useful data for the climbing community.

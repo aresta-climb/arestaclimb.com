@@ -1,5 +1,7 @@
 # Datenschutzerklärung - Aresta Climb
 
+> **Rechtlicher Hinweis:** Diese Übersetzung dient ausschließlich zu Referenzzwecken. Die offizielle und rechtsverbindliche Fassung ist das Original in brasilianischem Portugiesisch (pt-BR).
+
 Die Anwendung **Aresta Climb** wurde als kostenlose App entwickelt. Dieser
 DIENST wird kostenlos bereitgestellt und ist zur Nutzung im gegenwärtigen
 Zustand vorgesehen.

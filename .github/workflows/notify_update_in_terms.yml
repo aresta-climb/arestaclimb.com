@@ -9,6 +9,10 @@ on:
       - 'public/docs/politica-de-privacidade.md'
       - 'public/docs/termos-de-uso-fixalog.md'
       - 'public/docs/politica-de-privacidade-fixalog.md'
+      - 'public/docs/*/termos-de-uso.md'
+      - 'public/docs/*/politica-de-privacidade.md'
+      - 'public/docs/*/termos-de-uso-fixalog.md'
+      - 'public/docs/*/politica-de-privacidade-fixalog.md'
   workflow_dispatch:
 
 jobs:
@@ -38,13 +42,13 @@ jobs:
           echo "Arquivos alterados no push:"
           echo "$ARQUIVOS"
 
-          if echo "$ARQUIVOS" | grep -Eq '^public/docs/(termos-de-uso|politica-de-privacidade)\.md$'; then
+          if echo "$ARQUIVOS" | grep -Eq '^public/docs/([a-z]{2}(-[A-Za-z]{2,4})?/)?(termos-de-uso|politica-de-privacidade)\.md$'; then
             echo "aresta_app=true" >> "$GITHUB_OUTPUT"
           else
             echo "aresta_app=false" >> "$GITHUB_OUTPUT"
           fi
 
-          if echo "$ARQUIVOS" | grep -Eq '^public/docs/(termos-de-uso-fixalog|politica-de-privacidade-fixalog)\.md$'; then
+          if echo "$ARQUIVOS" | grep -Eq '^public/docs/([a-z]{2}(-[A-Za-z]{2,4})?/)?(termos-de-uso-fixalog|politica-de-privacidade-fixalog)\.md$'; then
             echo "fixalog=true" >> "$GITHUB_OUTPUT"
           else
             echo "fixalog=false" >> "$GITHUB_OUTPUT"

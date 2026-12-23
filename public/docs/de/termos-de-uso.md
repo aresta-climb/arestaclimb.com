@@ -1,5 +1,7 @@
 ### NUTZUNGSBEDINGUNGEN UND RISIKOÜBERNAHME
 
+> **Rechtlicher Hinweis:** Diese Übersetzung dient ausschließlich zu Referenzzwecken. Die offizielle und rechtsverbindliche Fassung ist das Original in brasilianischem Portugiesisch (pt-BR).
+
 Willkommen bei Aresta Climb. Aresta Climb ist eine gemeinschaftliche Anwendung,
 die Klettergebiete katalogisiert, um den Zugang zu Informationen zu erleichtern
 und Topos sowie nützliche Daten für die Klettergemeinschaft zu bündeln.

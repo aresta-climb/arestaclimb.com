@@ -1,5 +1,7 @@
 # Privacy Policy - Fixalog
 
+> **Legal Notice:** This translation is provided for reference purposes only. The official and legally binding version is the Brazilian Portuguese (pt-BR) original.
+
 The **Fixalog** application was developed by the Aresta Climb ecosystem as a technical tool focused on safety, documentation, and auditing of fixed anchors on climbing routes.
 
 This policy clearly and transparently describes which permissions are used, how your local data and unified public profile are handled, and how your information is protected.

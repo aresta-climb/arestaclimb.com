@@ -1,5 +1,7 @@
 ### TERMINI DI UTILIZZO E ASSUNZIONE DI RESPONSABILITÀ
 
+> **Avviso Legale:** Questa traduzione è fornita esclusivamente a scopo di riferimento. La versione ufficiale e giuridicamente vincolante è l'originale in portoghese brasiliano (pt-BR).
+
 Benvenuto in Aresta Climb. Aresta Climb è un'applicazione collaborativa che
 cataloga falesie e aree di arrampicata per facilitare l'accesso alle
 informazioni, centralizzando relazioni, schizzi e dati utili per la comunità.
