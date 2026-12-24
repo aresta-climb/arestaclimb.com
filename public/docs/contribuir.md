@@ -43,7 +43,7 @@ Toda funcionalidade nova ou mudança em contratos compartilhados nasce como um d
 
 ## 3. Contribuir com Código, Bugfixes e Engenharia
 
-Nosso código-fonte é distribuído sob a licença **[Mozilla Public License 2.0 (MPL 2.0)](https://www.mozilla.org/en-US/MPL/2.0/)** e os metadados estruturados sob **Open Database License 1.0 (ODbL 1.0)**.
+Nosso código-fonte é distribuído sob a licença **[Mozilla Public License 2.0 (MPL 2.0)](https://www.mozilla.org/en-US/MPL/2.0/)** e os metadados estruturados de croquis e dados comunitários sob **[Open Database License 1.0 (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/)**.
 
 ### Quando preciso de uma PEA antes de programar?
 
@@ -60,6 +60,19 @@ Antes de abrir um Pull Request de código em qualquer repositório (`aresta_app`
 2. **TDD (*Red-Green-Refactor*) e 100% de Cobertura 1:1:** escreva o teste falhando antes da implementação; todo arquivo de produção possui seu arquivo de teste espelhado exercitando comportamentos públicos reais (sem mocks para código interno).
 3. **Zero Dados Simulados em Produção:** é proibido incluir placeholders inventados ou estimativas fabricadas no código de produção; exiba estados reais de indisponibilidade quando não houver medição.
 4. **Tudo via Pull Request + Assinatura DCO (`-s`) + Cabeçalho SPDX:** não fazemos pushes diretos na branch `main`. Assine todos os commits com `git commit -s -m "..."` (Developer Certificate of Origin v1.1) e mantenha o cabeçalho SPDX `MPL-2.0` nos arquivos de código.
+
+---
+
+## Dados Abertos e Licenciamento
+
+O ecossistema Aresta Climb separa expressamente as licenças de código, dados comunitários abertos e camadas meteorológicas de terceiros (veja o documento público oficial em **[https://dinamico.arestaclimb.com/LICENCA.txt](https://dinamico.arestaclimb.com/LICENCA.txt)** e o **[Resumo de Licenças e Direitos Autorais no `aresta_db`](https://github.com/aresta-climb/aresta_db/blob/main/LICENCAS_RESUMO.md)**):
+
+- **Código-fonte:** licenciado sob **[Mozilla Public License 2.0 (MPL 2.0)](https://www.mozilla.org/en-US/MPL/2.0/)**.
+- **Metadados estruturados de croquis (`aresta_db`) e Dados Comunitários Dinâmicos (`dinamico.arestaclimb.com`):** licenciados sob **[Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/)**.
+  - **Onde consumir dados comunitários abertos por pico:** os votos de grau, comentários de beta e alertas ativos de segurança de cada pico são publicados periodicamente em formato binário compacto (`https://dinamico.arestaclimb.com/v1/picos/{pico_id}/comunidade.binarypb`) e em **espelho legível 1:1 em YAML** (`https://dinamico.arestaclimb.com/v1/picos/{pico_id}/comunidade.yaml`).
+  - **Atribuição requerida:** *"Contém dados comunitários do Aresta Climb (arestaclimb.com), disponibilizados sob licença ODbL 1.0."*
+  - **Nota de privacidade:** os pacotes comunitários refletem o estado público vigente e não são exportados para o histórico Git do `aresta_db`; contribuições de contas com exclusão de conta agendada ou concluída são removidas nas republicações periódicas.
+- **Dados Meteorológicos e Índice Dinâmico Global (`v1/picos/{pico_id}/previsao.*` e `v1/indice.*`):** **não** são cobertos por ODbL 1.0. Seguem integralmente as licenças e atribuições das fontes meteorológicas originais (**ECMWF/Open-Meteo**, **MET Norway CC BY 4.0**, **CEMADEN**, **INMET**, **RainViewer**, **NASA FIRMS/INPE** e **Google DeepMind PARDIG**), conforme detalhado em **[https://dinamico.arestaclimb.com/LICENCA.txt](https://dinamico.arestaclimb.com/LICENCA.txt)**.
 
 ---
 

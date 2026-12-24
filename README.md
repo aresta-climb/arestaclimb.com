@@ -28,7 +28,7 @@ Este projeto usa a arquitetura de Múltiplas Páginas (MPA) configurada no Vite.
 - `/politica-de-privacidade-fixalog` ➔ Renderiza `politica-de-privacidade-fixalog.md`
 - `/privacidade-contribuidores` ➔ Renderiza `privacidade-contribuidores.md`
 - `/contato` ➔ Renderiza `contato.md`
-- `/contribuir` ➔ Guia unificado de contribuição aberta e PEAs (`contribuir.md`, pré-renderizado via SSG)
+- `/contribuir` ➔ Guia unificado de contribuição aberta, PEAs, dados abertos (`ODbL 1.0` em `dinamico.arestaclimb.com`) e licenças (`contribuir.md`, pré-renderizado via SSG)
 - `/comunidade` ➔ Redirecionamento para a comunidade oficial no WhatsApp (`noindex`)
 - `/404` ➔ Página de erro e redirecionamento de rotas inexistentes (`404.html`, `noindex`)
 
