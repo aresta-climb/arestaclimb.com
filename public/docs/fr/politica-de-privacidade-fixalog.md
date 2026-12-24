@@ -26,6 +26,7 @@ Pour signer numériquement des rapports techniques avec vérification d'identit�
   - **Nom d'Affichage :** Nom ou pseudonyme affiché sur vos rapports techniques signés et dans les autres outils Aresta (visible par les autres utilisateurs).
   - **Club ou Association (facultatif) :** Fédération, association d'escalade ou club renseigné facultativement.
   - **Photo de Profil (facultative) :** Lorsqu'elle est importée (ou confirmée depuis votre compte Google ou Apple), l'image est redimensionnée et optimisée pour l'affichage dans l'écosystème, avec des mesures empêchant son indexation par les moteurs de recherche. Vous pouvez supprimer votre photo et revenir à l'avatar par défaut d'Aresta à tout moment, ce qui supprime l'image de nos serveurs.
+  - **Langue Préférée :** La langue choisie dans l'application est enregistrée dans votre profil afin que les communications liées au compte (comme l'e-mail de confirmation de suppression définitive) soient envoyées dans votre langue.
 - **Publication et Sauvegarde des Rapports (EPUB / PDF) :** Lorsque vous publiez ou synchronisez un rapport technique, le fichier signé et ses données de vérification d'intégrité sont stockés sur nos serveurs cloud pour consultation technique et vérification publique d'authenticité.
 
 ---
@@ -70,14 +71,16 @@ L'application utilise les fournisseurs d'infrastructure, d'authentification et d
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (envoi ponctuel d'e-mails transactionnels liés au compte, comme la confirmation de suppression terminée)
 
 ---
 
 ## 7. Vos Droits et Suppression des Données (RGPD / LGPD)
 
 Conformément au RGPD et à la LGPD, vous pouvez à tout moment :
-- Modifier votre nom d'affichage, club ou association et photo de profil (ou revenir à l'avatar par défaut, supprimant votre photo personnalisée de nos serveurs) depuis l'écran Identité/Profil ;
-- Vous déconnecter ou demander la suppression définitive de votre compte et de votre photo de profil dans l'écosystème Aresta ;
+- Modifier votre nom d'affichage, club ou association, langue préférée et photo de profil (ou revenir à l'avatar par défaut, supprimant votre photo personnalisée de nos serveurs) directement dans l'application ;
+- Vous déconnecter tout en conservant les rapports enregistrés localement sur votre appareil ;
+- Demander la suppression de votre compte partagé de l'écosystème Aresta via l'application **Aresta Climb** (ou par e-mail à **contato@arestaclimb.com**), selon un délai de grâce réversible de **7 jours** : si vous vous reconnectez à Fixalog durant cette période, l'accès authentifié reste retenu sur un écran dédié vous permettant de confirmer l'annulation de la suppression ou de vous déconnecter sans perdre les rapports locaux de l'appareil. Après 7 jours sans annulation, votre compte d'accès, profil, langue préférée et photo de profil sont supprimés définitivement et un seul e-mail de confirmation est envoyé dans la langue choisie, sans conserver l'adresse après l'envoi ;
 - Supprimer les brouillons locaux et révoquer les autorisations de Caméra et de Localisation dans les réglages Android ou iOS.
 
 ---
@@ -86,4 +89,4 @@ Conformément au RGPD et à la LGPD, vous pouvez à tout moment :
 
 Pour toute question ou demande concernant cette politique, visitez [arestaclimb.com](https://arestaclimb.com) ou contactez **contato@arestaclimb.com**.
 
-Cette politique entre en vigueur le 13 décembre 2026.
+Cette politique entre en vigueur le 24 décembre 2026.

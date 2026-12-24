@@ -24,6 +24,7 @@ Para assinar digitalmente relatórios periciais com confirmação de identidade 
   - **Nome de Exibição:** Nome ou apelido exibido nos seus relatórios técnicos assinados e nas demais ferramentas do ecossistema Aresta (visível para outros usuários).
   - **Clube ou Associação (opcional):** Federação, associação de escalada ou clube informado opcionalmente por você.
   - **Foto de Perfil (opcional):** Quando enviada (ou confirmada a partir da sua conta Google ou Apple), a imagem é redimensionada e otimizada para exibição no ecossistema, com medidas para impedir sua indexação por mecanismos de busca. Você pode remover sua foto e voltar ao avatar padrão do Aresta a qualquer momento, apagando a imagem enviada dos nossos servidores.
+  - **Idioma Preferido:** O idioma escolhido por você no aplicativo é salvo no seu perfil para que comunicações da conta (como o e-mail de confirmação de exclusão concluída) sejam enviadas no seu idioma.
 - **Publicação e Backup de Laudos (EPUB / PDF):** Quando você publica ou sincroniza um laudo técnico, o pacote assinado e seus dados de verificação de integridade são armazenados em nossos servidores em nuvem para consulta técnica e conferência pública de autenticidade.
 
 ---
@@ -72,14 +73,16 @@ O aplicativo utiliza os seguintes provedores de infraestrutura, autenticação e
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (envio pontual de e-mails transacionais da conta, como a confirmação da exclusão concluída)
 
 ---
 
 ## 7. Seus Direitos e Exclusão de Dados (LGPD)
 
 Em conformidade com a LGPD, você pode a qualquer momento:
-- Editar seu nome de exibição, clube ou associação e foto de perfil (ou voltar ao avatar padrão, removendo sua foto personalizada dos nossos servidores) diretamente na tela de Identidade/Perfil;
-- Desconectar sua sessão ou solicitar a exclusão definitiva da sua conta e foto de perfil no ecossistema Aresta;
+- Editar seu nome de exibição, clube ou associação, idioma preferido e foto de perfil (ou voltar ao avatar padrão, removendo sua foto personalizada dos nossos servidores) diretamente no aplicativo;
+- Desconectar sua sessão preservando os laudos salvos localmente no aparelho;
+- Solicitar a exclusão da sua conta compartilhada do ecossistema Aresta pelo aplicativo **Aresta Climb** (ou pelo e-mail **contato@arestaclimb.com**), seguindo um período de carência reversível de **7 dias**: ao entrar novamente na conta no Fixalog durante esse prazo, o acesso autenticado fica retido em uma tela dedicada na qual você pode confirmar o cancelamento da exclusão ou sair da conta sem perder os laudos locais do aparelho. Após os 7 dias sem cancelamento, sua conta de acesso, perfil, idioma preferido e foto de perfil são removidos definitivamente e um único e-mail de confirmação é enviado no idioma escolhido, sem guardar o endereço após o envio;
 - Excluir laudos locais em rascunho e revogar permissões de Câmera e Localização nas configurações do Android ou iOS.
 
 ---
@@ -88,4 +91,4 @@ Em conformidade com a LGPD, você pode a qualquer momento:
 
 Para dúvidas ou solicitações relativas a esta política, visite [arestaclimb.com](https://arestaclimb.com) ou entre em contato pelo e-mail oficial **contato@arestaclimb.com**.
 
-Esta política entra em vigor a partir de 13 de Dezembro de 2026.
+Esta política entra em vigor a partir de 24 de Dezembro de 2026.

@@ -64,6 +64,9 @@ loggen op je account:
     maatregelen om indexering door zoekmachines te voorkomen. Je kunt je foto op
     elk moment verwijderen en terugkeren naar de standaard Aresta-avatar, waarbij
     de geüploade afbeelding van onze servers wordt gewist.
+  - **Voorkeurstaal:** De taal die je in de app kiest wordt opgeslagen in je
+    profiel zodat accountberichten (zoals de bevestigingsmail van voltooide
+    accountverwijdering) in jouw taal worden verzonden.
 - **Privé-klimlogboek:** Je persoonlijke registraties van beklimmingen, pogingen
   en technische notities die in de cloud worden gesynchroniseerd, zijn strikt
   privé en beschermd zodat ze uitsluitend voor jou zichtbaar zijn.
@@ -120,6 +123,7 @@ van de gebruikte aanbieders:
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (eenmalige verzending van transactionele accountmails, zoals de bevestiging van voltooide verwijdering)
 
 ## Links naar Andere Websites
 
@@ -151,14 +155,36 @@ plaatsen.
 
 Wij bewaren verzamelde gegevens niet langer dan nodig is voor de doeleinden
 waarvoor ze zijn verzameld. Als je een account hebt aangemaakt, kun je op elk
-moment rechtstreeks in de app de optie **Mijn account verwijderen** gebruiken:
-deze actie verwijdert permanent je toegangsaccount, je profielgegevens
-(weergavenaam, club of vereniging en profielfoto) en je volledige
-privé-klimlogboek. Eerdere community-bijdragen blijven geanonimiseerd en zonder
-koppeling aan jouw persoonlijke gegevens beschikbaar onder de open licentie van
-het project (ODbL 1.0). Analytische gegevens en technische foutrapporten worden
-door de diagnosehulpmiddelen (Firebase en Sentry) bewaard volgens hun
-standaardtermijnen (90 dagen tot 14 maanden) en daarna verwijderd.
+moment rechtstreeks in de app de optie **Mijn account verwijderen** gebruiken
+(of dit aanvragen via **contato@arestaclimb.com**, met dezelfde bedenktijd van
+7 dagen):
+
+- **Omkeerbare Bedenktijd van 7 Dagen:** Zodra je verwijdering aanvraagt, wordt
+  je sessie afgemeld bij alle apps van het Aresta-ecosysteem en worden je
+  openbare interacties in de app (graadstemmen, bèta-opmerkingen,
+  veiligheidswaarschuwingen en `+1`-bevestigingen) binnen 30 minuten verborgen.
+  Als je tijdens deze **7 dagen** opnieuw inlogt in Aresta Climb,
+  Fixalog of Aresta Climb Editor, verschijnt een blokkeringsscherm waarop je het
+  annuleren van de verwijdering kunt bevestigen (waarmee je toegang en verborgen
+  bijdragen worden hersteld) of kunt uitloggen zonder lokale gegevens op je
+  apparaat te verliezen (zoals offline topo's of lokale concepten).
+- **Definitieve Verwijdering na 7 Dagen:** Als je het verzoek niet binnen 7
+  dagen annuleert, verwijderen wij definitief en onomkeerbaar je
+  toegangsaccount, profielgegevens (weergavenaam, club of vereniging,
+  voorkeurstaal en profielfoto), je volledige privé-klimlogboek en al je
+  community-bijdragen in de app (graadstemmen, bèta-opmerkingen,
+  veiligheidswaarschuwingen en `+1`-bevestigingen). Na voltooiing sturen wij
+  eenmalig één bevestigingsmail in de gekozen taal, zonder je e-mailadres daarna
+  te bewaren.
+- **Openbare Bijdragen op GitHub:** Eventuele openbare bijdragen die rechtstreeks
+  via GitHub zijn ingediend (zoals topo-Pull Requests onder de open licentie
+  **ODbL 1.0**, broncodebijdragen onder de licentie **MPL 2.0** en openbare
+  feedback-issues) blijven onderworpen aan de geschiedenis en voorwaarden van
+  GitHub en worden niet automatisch verwijderd wanneer je app-account wordt
+  gewist.
+- **Anonieme Diagnostiek en Analyse:** Analytische gegevens en technische
+  foutrapporten worden door de diagnosehulpmiddelen (Firebase en Sentry) bewaard
+  volgens hun standaardtermijnen (90 dagen tot 14 maanden) en daarna verwijderd.
 
 ## Jouw Rechten (LGPD en Gegevensbescherming)
 
@@ -167,8 +193,10 @@ In overeenstemming met de toepasselijke wetgeving inzake gegevensbescherming
 
 - Bevestiging te vragen van het bestaan van verwerking en inzage te krijgen in
   je gegevens;
-- Je openbare naam, profielfoto en club/vereniging te bewerken of je account en
-  avatars permanent rechtstreeks via de app-interface te verwijderen;
+- Je openbare naam, club/vereniging, voorkeurstaal en profielfoto te bewerken
+  (of je eigen foto te verwijderen), en accountverwijdering binnen de
+  bedenktijd van 7 dagen in te plannen of te annuleren rechtstreeks via de
+  app-interface;
 - Advertentie-identificatoren te resetten in de instellingen van je
   besturingssysteem en je toestemming op elk moment in te trekken.
 
@@ -180,4 +208,4 @@ Privacybeleid wilt uitoefenen, neem dan gerust contact met ons op via e-mail:
 
 ## Inwerkingtreding
 
-Dit beleid treedt in werking op 13 december 2026.
+Dit beleid treedt in werking op 24 december 2026.

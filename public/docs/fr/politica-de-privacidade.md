@@ -65,6 +65,10 @@ vous décidez de vous connecter à votre compte :
     les moteurs de recherche. Vous pouvez supprimer votre photo et revenir à
     l'avatar par défaut d'Aresta à tout moment, ce qui efface l'image de nos
     serveurs.
+  - **Langue Préférée :** La langue choisie dans les applications de
+    l'écosystème est enregistrée dans votre profil afin que les communications
+    liées au compte (comme l'e-mail de confirmation de suppression définitive)
+    soient envoyées dans votre langue.
 - **Carnet Sportif Privé :** Vos enregistrements personnels d'ascensions, essais
   et notes techniques synchronisés dans le cloud sont strictement privés et
   protégés pour n'être visibles que par vous.
@@ -122,6 +126,7 @@ les politiques de confidentialité des fournisseurs utilisés :
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (envoi ponctuel d'e-mails transactionnels liés au compte, comme la confirmation de suppression achevée)
 
 ## Liens vers d'Autres Sites
 
@@ -153,15 +158,39 @@ Confidentialité sur cette page.
 
 Nous conservons les données collectées uniquement pendant la durée nécessaire
 aux finalités pour lesquelles elles ont été recueillies. Si vous avez créé un
-compte, vous pouvez déclencher à tout moment l'option **Supprimer mon compte**
-directement dans l'application : cette action efface définitivement votre compte
-d'accès, vos données de profil (nom affiché, club ou association et photo de
-profil) ainsi que l'intégralité de votre carnet privé d'ascensions. Les
-contributions communautaires antérieures restent dans le catalogue de manière
-anonymisée, sans lien avec vos données personnelles, sous la licence ouverte du
-projet (ODbL 1.0). Les données analytiques et rapports techniques d'erreur sont
-conservés par les outils de diagnostic (Firebase et Sentry) selon leurs durées
-standard (90 jours à 14 mois), puis supprimés.
+compte, vous pouvez demander sa suppression à tout moment via **Supprimer mon
+compte** dans *Données et Confidentialité* sur l'application Aresta Climb (ou
+par e-mail à **contato@arestaclimb.com**, selon le même délai de rétractation de
+7 jours) :
+
+- **Délai Réversible de 7 jours et Masquage Rapide :** Une fois la demande
+  confirmée, votre compte entre dans une période de grâce de **7 jours** et
+  toutes les sessions actives sont déconnectées sur vos appareils (tout en
+  conservant les topos déjà téléchargés sur l'appareil). Vos contributions
+  communautaires dans l'application sont masquées sous 30 minutes. Si vous
+  changez d'avis avant la fin des 7 jours, reconnectez-vous
+  dans n'importe quelle application de l'écosystème et confirmez l'annulation
+  sur l'écran affiché (rétablissant votre accès et vos contributions), ou
+  déconnectez-vous sans perdre les données locales de votre appareil.
+- **Suppression Définitive et E-mail de Confirmation :** Passé le délai de 7
+  jours sans annulation, nous supprimons définitivement votre compte d'accès,
+  vos données de profil (nom affiché, club ou association, langue préférée et
+  photo de profil), l'intégralité de votre carnet privé d'ascensions ainsi que
+  toutes les interactions communautaires effectuées dans l'application
+  (**commentaires, votes de cotation, alertes de sécurité et confirmations
+  `+1`**). Une fois la suppression achevée, un unique e-mail de confirmation est
+  envoyé dans la langue choisie, sans conserver votre adresse e-mail après
+  l'envoi.
+- **Éléments Exclus de la Suppression :** Les collaborations publiques déjà
+  enregistrées sur GitHub — en particulier les Pull Requests de topos intégrés
+  au dépôt ouvert du projet sous licence **ODbL 1.0**, les contributions de code
+  source sous licence **MPL 2.0** et les **tickets publics de retour** — font
+  partie de l'historique public communautaire et ne sont pas supprimées par la
+  suppression du compte.
+
+Les données analytiques et rapports techniques d'erreur sont conservés par les
+outils de diagnostic (Firebase et Sentry) selon leurs durées standard (90 jours
+à 14 mois), puis supprimés.
 
 ## Vos Droits (LGPD et Protection des Données)
 
@@ -170,9 +199,10 @@ LGPD), vous disposez du droit de :
 
 - Demander la confirmation de l'existence d'un traitement et accéder à vos
   données ;
-- Modifier votre nom public, votre photo de profil et votre club/association ou
-  supprimer définitivement votre compte et vos avatars directement depuis
-  l'interface de l'application ;
+- Modifier votre nom public, votre photo de profil, votre langue préférée et
+  votre club/association, ou programmer la suppression de votre compte (avec
+  délai réversible de 7 jours) et supprimer votre photo de profil directement
+  depuis l'interface de l'application ;
 - Réinitialiser les identifiants publicitaires dans les réglages de votre
   système d'exploitation et retirer votre consentement à tout moment.
 
@@ -184,4 +214,4 @@ l'adresse suivante : **contato@arestaclimb.com**.
 
 ## Entrée en Vigueur
 
-Cette politique entre en vigueur à compter du 13 décembre 2026.
+Cette politique entre en vigueur à compter du 24 décembre 2026.

@@ -26,6 +26,7 @@ Para firmar digitalmente informes técnicos con verificación de identidad y sin
   - **Nombre Visible:** Nombre o apodo mostrado en sus informes técnicos firmados y en las demás herramientas de Aresta (visible para otros usuarios).
   - **Club o Asociación (opcional):** Federación, asociación de escalada o club indicado opcionalmente por usted.
   - **Foto de Perfil (opcional):** Cuando sube una foto (o confirma la sugerida por su cuenta de Google o Apple), la imagen se redimensiona y optimiza para mostrarse en el ecosistema, con medidas para evitar su indexación en buscadores. Puede eliminar su foto y volver al avatar predeterminado de Aresta en cualquier momento, borrando la imagen de nuestros servidores.
+  - **Idioma Preferido:** El idioma elegido por usted en la aplicación se guarda en su perfil para que las comunicaciones de la cuenta (como el correo de confirmación de eliminación completada) se envíen en su idioma.
 - **Publicación y Respaldo de Informes (EPUB / PDF):** Cuando publica o sincroniza un informe técnico, el paquete firmado y sus datos de verificación de integridad se almacenan en nuestros servidores en la nube para consulta técnica y verificación pública de autenticidad.
 
 ---
@@ -70,14 +71,16 @@ La aplicación utiliza los siguientes proveedores de infraestructura, autenticac
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (envío puntual de correos transaccionales de la cuenta, como la confirmación de eliminación completada)
 
 ---
 
 ## 7. Sus Derechos y Eliminación de Datos (RGPD / LGPD)
 
 Conforme al RGPD y la LGPD, usted puede en cualquier momento:
-- Editar su nombre visible, club o asociación y foto de perfil (o volver al avatar predeterminado, eliminando su foto personalizada de nuestros servidores) desde la pantalla de Identidad/Perfil;
-- Cerrar sesión o solicitar la eliminación definitiva de su cuenta y foto de perfil en el ecosistema Aresta;
+- Editar su nombre visible, club o asociación, idioma preferido y foto de perfil (o volver al avatar predeterminado, eliminando su foto personalizada de nuestros servidores) directamente en la aplicación;
+- Cerrar su sesión preservando los informes guardados localmente en el dispositivo;
+- Solicitar la eliminación de su cuenta compartida del ecosistema Aresta a través de la aplicación **Aresta Climb** (o por correo electrónico a **contato@arestaclimb.com**), siguiendo un período de gracia reversible de **7 días**: si vuelve a iniciar sesión en Fixalog durante ese plazo, el acceso autenticado queda retenido en una pantalla dedicada en la que puede confirmar la cancelación de la eliminación o cerrar sesión sin perder los informes locales del dispositivo. Transcurridos 7 días sin cancelación, su cuenta de acceso, perfil, idioma preferido y foto de perfil se eliminan definitivamente y se envía un único correo de confirmación en el idioma elegido, sin conservar la dirección después del envío;
 - Eliminar informes locales en borrador y revocar los permisos de Cámara y Ubicación en los ajustes de Android o iOS.
 
 ---
@@ -86,4 +89,4 @@ Conforme al RGPD y la LGPD, usted puede en cualquier momento:
 
 Para consultas o solicitudes sobre esta política, visite [arestaclimb.com](https://arestaclimb.com) o escriba a **contato@arestaclimb.com**.
 
-Esta política entra en vigor el 13 de diciembre de 2026.
+Esta política entra en vigor el 24 de diciembre de 2026.

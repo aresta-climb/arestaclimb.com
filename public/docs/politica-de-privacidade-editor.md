@@ -1,6 +1,6 @@
 # Política de Privacidade do Editor Aresta Climb
 
-**Última atualização:** 13 de Dezembro de 2026
+**Última atualização:** 24 de Dezembro de 2026
 
 O **Editor Aresta Climb** é um aplicativo de código aberto voltado para a
 criação, edição e contribuição colaborativa de croquis de escalada e dados
@@ -42,6 +42,9 @@ trata os seguintes dados:
   para impedir sua indexação por mecanismos de busca. Você pode remover sua
   foto e voltar ao avatar padrão do Aresta a qualquer momento, apagando a
   imagem enviada dos nossos servidores.
+- **Idioma Preferido:** O idioma escolhido por você nos aplicativos do
+  ecossistema é salvo no seu perfil para que comunicações da conta (como o
+  e-mail de confirmação de exclusão concluída) sejam enviadas no seu idioma.
 
 **Finalidade do tratamento:**
 
@@ -83,6 +86,10 @@ infraestrutura estritamente necessários:
 - **Monitoramento de Estabilidade:** Utilizado para recepção e agregação
   automática de relatórios de erros não tratados e exceções críticas. Consulte
   a [Política de Privacidade do Sentry](https://sentry.io/privacy/).
+- **Comunicações Transacionais da Conta:** Utilizado exclusivamente para o
+  envio pontual de e-mails da conta, como a confirmação da conclusão definitiva
+  da exclusão. Consulte a
+  [Política de Privacidade do Resend](https://resend.com/legal/privacy-policy).
 - **Comunicação Local (Rede Wi-Fi):** O aplicativo permite sincronização direta
   com o app móvel Aresta Climb na sua rede local privada, sem trânsito por
   servidores externos.
@@ -134,18 +141,25 @@ no seu celular para prévia interativa e _Live Reload_ dos croquis em edição:
 
 ## 5. Retenção, Edição de Perfil e Exclusão de Dados (LGPD)
 
-- Você pode editar a qualquer momento seu nome de exibição, clube ou associação
-  e foto de perfil (incluindo voltar ao avatar padrão do Aresta, o que remove
-  sua foto personalizada dos nossos servidores), bem como desconectar sua conta
-  para apagar imediatamente sua sessão local no computador.
-- Você pode solicitar a exclusão definitiva da sua conta Aresta (pela opção de
-  exclusão de conta nos aplicativos do ecossistema ou pelo e-mail de contato
-  abaixo), o que remove permanentemente suas credenciais de acesso, os dados do
-  seu perfil e sua foto de perfil dos nossos servidores.
-- Como as sugestões de croquis aprovadas passam a compor a base de dados pública
-  aberta do projeto (ODbL 1.0), o registro histórico de autoria nas
-  contribuições públicas do GitHub permanece associado à contribuição nos
-  termos da licença aberta.
+- Você pode editar a qualquer momento seu nome de exibição, clube ou associação,
+  idioma preferido e foto de perfil (incluindo voltar ao avatar padrão do
+  Aresta, o que remove sua foto personalizada dos nossos servidores), bem como
+  desconectar sua conta para apagar imediatamente sua sessão local preservando
+  seus arquivos locais de edição no computador.
+- Você pode solicitar a exclusão da sua conta compartilhada Aresta diretamente
+  pelo aplicativo **Aresta Climb** ou pelo e-mail **contato@arestaclimb.com**,
+  seguindo um período de carência reversível de **7 dias**: ao entrar novamente
+  na conta no Editor durante esse prazo, o acesso autenticado fica retido em uma
+  tela dedicada na qual você pode confirmar o cancelamento da exclusão ou sair
+  da conta sem perder os arquivos locais no computador. Passados os 7 dias sem
+  cancelamento, removemos definitivamente suas credenciais de acesso, os dados
+  do seu perfil (nome, clube, idioma preferido e foto de perfil) e enviamos um
+  único e-mail de confirmação no idioma escolhido, sem guardar o endereço após
+  o envio.
+- Permanecem fora da exclusão da conta apenas as colaborações públicas já
+  registradas no GitHub — especificamente Pull Requests de croquis integrados
+  ao acervo público aberto do projeto sob a licença **ODbL 1.0**, contribuições
+  de código-fonte sob a licença **MPL 2.0** e **issues públicas de feedback**.
 
 ---
 

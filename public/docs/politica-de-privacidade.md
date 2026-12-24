@@ -60,6 +60,9 @@ na sua conta:
     públicas, com medidas para impedir sua indexação por mecanismos de busca.
     Você pode remover sua foto e voltar ao avatar padrão do Aresta a qualquer
     momento, apagando a imagem enviada dos nossos servidores.
+  - **Idioma Preferido:** O idioma escolhido por você nos aplicativos do
+    ecossistema é salvo no seu perfil para que comunicações da conta (como o
+    e-mail de confirmação de exclusão concluída) sejam enviadas no seu idioma.
 - **Caderneta Esportiva Privada:** Seus registros pessoais de ascensões,
   tentativas e anotações técnicas sincronizados na nuvem são estritamente
   privados e protegidos para que fiquem visíveis apenas para você.
@@ -115,6 +118,7 @@ privacidade dos provedores utilizados pelo aplicativo:
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (envio pontual de e-mails transacionais da conta, como a confirmação da exclusão concluída)
 
 ## Links para Outros Sites
 
@@ -146,15 +150,36 @@ de Privacidade nesta página.
 
 Nós reteremos os dados coletados apenas pelo tempo necessário para cumprir os
 propósitos para os quais foram coletados. Caso tenha criado uma conta, você
-pode acionar a qualquer momento a opção **Excluir minha conta** diretamente no
-aplicativo: essa ação apaga permanentemente sua conta de acesso, os dados do
-seu perfil (nome de exibição, clube ou associação e foto de perfil) e toda a sua
-caderneta privada de ascensões. Eventuais contribuições comunitárias anteriores
-permanecem no acervo de forma desidentificada, sem vínculo com seus dados
-pessoais, sob a licença aberta do projeto (ODbL 1.0). Os dados analíticos e
-relatórios técnicos de falhas são retidos pelas ferramentas de diagnóstico
-(Firebase e Sentry) conforme seus prazos padrão (90 dias a 14 meses) e excluídos
-após esse período.
+pode solicitar a exclusão a qualquer momento pela opção **Excluir minha conta**
+em *Dados e Privacidade* no aplicativo Aresta Climb (ou pelo e-mail
+**contato@arestaclimb.com**, seguindo o mesmo prazo de carência de 7 dias):
+
+- **Carência Reversível de 7 Dias e Ocultação Rápida:** Ao confirmar o pedido,
+  sua conta entra em período de carência de **7 dias** e todas as sessões
+  ativas são encerradas nos seus aparelhos (preservando os guias já baixados
+  no dispositivo). Suas contribuições comunitárias no aplicativo ficam ocultas
+  em até 30 minutos. Caso mude de ideia antes do término
+  dos 7 dias, basta entrar novamente na conta em qualquer aplicativo do
+  ecossistema e confirmar o cancelamento na tela exibida (restabelecendo seu
+  acesso e suas contribuições), ou sair da conta sem perder os dados salvos no
+  aparelho.
+- **Remoção Definitiva e E-mail de Confirmação:** Passado o prazo de 7 dias sem
+  cancelamento, removemos definitivamente sua conta de acesso, os dados do seu
+  perfil (nome de exibição, clube ou associação, idioma preferido e foto de
+  perfil), toda a sua caderneta privada de ascensões e todas as interações
+  comunitárias feitas no aplicativo (**comentários, votos de grau, alertas de
+  segurança e confirmações `+1`**). Ao concluir a remoção, enviamos um único
+  e-mail de confirmação no idioma escolhido por você, sem guardar o seu
+  endereço de e-mail após o envio.
+- **O que Permanece Fora da Exclusão:** Colaborações públicas já registradas no
+  GitHub — especificamente Pull Requests de croquis integrados ao acervo aberto
+  do projeto sob a licença **ODbL 1.0**, contribuições de código-fonte sob a
+  licença **MPL 2.0** e **issues públicas de feedback** — fazem parte do
+  histórico público da comunidade e não são removidas pela exclusão da conta.
+
+Os dados analíticos e relatórios técnicos de falhas são retidos pelas
+ferramentas de diagnóstico (Firebase e Sentry) conforme seus prazos padrão (90
+dias a 14 meses) e excluídos após esse período.
 
 ## Seus Direitos (LGPD)
 
@@ -162,8 +187,9 @@ Em conformidade com a Lei Geral de Proteção de Dados (LGPD), você tem o direi
 de:
 
 - Solicitar a confirmação da existência de tratamento e acessar seus dados;
-- Editar seu nome público, foto de perfil e clube/associação ou excluir
-  permanentemente sua conta e avatares diretamente pela interface do aplicativo;
+- Editar seu nome público, foto de perfil, idioma preferido e clube/associação
+  ou agendar a exclusão da sua conta (com carência reversível de 7 dias) e
+  remover sua foto de perfil diretamente pela interface do aplicativo;
 - Redefinir identificadores de publicidade nas configurações do sistema
   operacional e revogar o consentimento a qualquer momento.
 
@@ -175,4 +201,4 @@ para: **contato@arestaclimb.com**.
 
 ## Vigência
 
-Esta política entra em vigor a partir de 13 de Dezembro de 2026.
+Esta política entra em vigor a partir de 24 de Dezembro de 2026.

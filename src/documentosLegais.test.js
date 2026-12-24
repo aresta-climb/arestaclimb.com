@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
+import { IDIOMAS_OFICIAIS_ARESTA } from '../aresta_api/openapi/generated/ts/idiomas_oficiais.ts';
 
 /**
  * Remove a seção de Serviços de Terceiros (onde constam apenas os links obrigatórios
@@ -24,7 +25,7 @@ function normalizarEol(texto) {
   return texto.replace(/\r\n/g, '\n');
 }
 
-const IDIOMAS_TRADUZIDOS_ARESTA = ['en', 'es', 'fr', 'de', 'it', 'nl', 'ja', 'ar'];
+const IDIOMAS_TRADUZIDOS_ARESTA = IDIOMAS_OFICIAIS_ARESTA.filter((locale) => locale !== 'pt');
 const IDIOMAS_TRADUZIDOS_FIXALOG = ['en', 'es', 'fr', 'de', 'ar', 'ja'];
 
 const AVISOS_PREVALENCIA_PT_BR = {
@@ -75,7 +76,28 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     { descricao: 'jargão de autenticação (JWT/OAuth/OTP)', regex: /\bJWT\b|\bOAuth\b|\bOTP\b/i },
     { descricao: 'formato/dimensões técnicas de mídia (WebP/512x512/512 KB)', regex: /\bWebP\b|512x512|512\s*KB/i },
     { descricao: 'referência técnica a Supabase Auth ou banco no Supabase', regex: /Supabase\s+Auth|no\s+Supabase|Backend de Autenticação/i },
+    { descricao: 'identificadores internos da PEA-0036 (colunas, RPCs, funções ou rotas)', regex: /\bexclusao_agendada_em\b|\bidioma_preferido\b|\bagendar_exclusao_minha_conta\b|\bcancelar_exclusao_minha_conta\b|\bpurgar_conta_agendada\b|processar-exclusoes-agendadas|\bpg_cron\b|\/rest\/v1\/|\/functions\/v1\//i },
   ];
+
+  it('idiomas dos documentos legais do Aresta Climb devem manter paridade exata 1:1 com IDIOMAS_OFICIAIS_ARESTA de aresta_api', () => {
+    expect(IDIOMAS_OFICIAIS_ARESTA[0]).toBe('pt');
+    const pastasLocalizadasComPolitica = fs
+      .readdirSync(path.resolve('public/docs'), { withFileTypes: true })
+      .filter(
+        (entrada) =>
+          entrada.isDirectory() &&
+          fs.existsSync(path.resolve('public/docs', entrada.name, 'politica-de-privacidade.md')),
+      )
+      .map((entrada) => entrada.name)
+      .sort();
+    expect(pastasLocalizadasComPolitica).toEqual([...IDIOMAS_TRADUZIDOS_ARESTA].sort());
+    expect(Object.keys(AVISOS_PREVALENCIA_PT_BR).sort()).toEqual(
+      [...IDIOMAS_TRADUZIDOS_ARESTA].sort(),
+    );
+    expect(Object.keys(regexPrazo7DiasPorLocale).sort()).toEqual(
+      [...IDIOMAS_OFICIAIS_ARESTA].sort(),
+    );
+  });
 
   it('todas as políticas de privacidade públicas devem existir', () => {
     for (const caminhoRelativo of politicasPrivacidade) {
@@ -194,53 +216,173 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('todas as 9 políticas de privacidade localizadas do Aresta Climb devem manter paridade estrutural, provedores de terceiros e vigência de Dezembro de 2026', () => {
-    const urlsTerceirosObrigatorias = [
-      'https://www.apple.com/legal/privacy/',
-      'https://www.cloudflare.com/privacypolicy/',
-      'https://policies.google.com/privacy',
-      'https://firebase.google.com/policies/analytics',
-      'https://firebase.google.com/support/privacy',
-      'https://sentry.io/privacy/',
-      'https://supabase.com/privacy',
-    ];
-    const totalSecoesCanonicas = (
+  const regexVigenciaAtual =
+    /24(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+24|2026年12月24日/i;
+  const regexDatasAntigas =
+    /(?:13(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+13|2026年12月13日|25(?:\.\s*|\s+)(?:de\s+Outubro|de\s+octubre|octobre|Oktober|ottobre|oktober|أكتوبر)|October\s+25|2026年10月25日)/i;
+  const regexPrazo7DiasPorLocale = {
+    pt: /7\s+dias/i,
+    en: /7(?:\s+days|-day)/i,
+    es: /7\s+días/i,
+    fr: /7\s+jours/i,
+    de: /7\s+Tagen?/i,
+    it: /7\s+giorni/i,
+    nl: /7\s+dagen/i,
+    ja: /7日間/,
+    ar: /7\s+أيام/,
+  };
+  const regexPrazoOcultacao30MinutosPorLocale = {
+    pt: /em até 30 minutos/i,
+    en: /within 30 minutes/i,
+    es: /en hasta 30 minutos/i,
+    fr: /sous 30 minutes/i,
+    de: /innerhalb von bis zu 30 Minuten/i,
+    it: /entro 30 minuti/i,
+    nl: /binnen 30 minuten/i,
+    ja: /最大\s*30\s*分以内に/,
+    ar: /خلال مدة تصل إلى 30 دقيقة/,
+  };
+  const regexPrazoOcultacaoLegado10Minutos =
+    /10\s*(?:min|minutos|minutes|Minuten|minuti|minuten|分|دقائق)|em poucos minutos|within a few minutes|en pocos minutos|en quelques minutes|innerhalb weniger Minuten|in pochi minuti|binnen enkele minuten|数分以内|خلال دقائق قليلة/i;
+  const urlsTerceirosApps = [
+    'https://www.apple.com/legal/privacy/',
+    'https://www.cloudflare.com/privacypolicy/',
+    'https://policies.google.com/privacy',
+    'https://firebase.google.com/policies/analytics',
+    'https://firebase.google.com/support/privacy',
+    'https://sentry.io/privacy/',
+    'https://supabase.com/privacy',
+    'https://resend.com/legal/privacy-policy',
+  ];
+  const urlsTerceirosEditor = [
+    'https://www.cloudflare.com/privacypolicy/',
+    'https://sentry.io/privacy/',
+    'https://supabase.com/privacy',
+    'https://resend.com/legal/privacy-policy',
+  ];
+  const politicasArestaTodas = [
+    { locale: 'pt', caminho: 'public/docs/politica-de-privacidade.md' },
+    ...IDIOMAS_TRADUZIDOS_ARESTA.map((locale) => ({
+      locale,
+      caminho: `public/docs/${locale}/politica-de-privacidade.md`,
+    })),
+  ];
+  const politicasFixalogTodas = [
+    { locale: 'pt', caminho: 'public/docs/politica-de-privacidade-fixalog.md' },
+    ...IDIOMAS_TRADUZIDOS_FIXALOG.map((locale) => ({
+      locale,
+      caminho: `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
+    })),
+  ];
+  const politicasComLocale = [
+    ...politicasArestaTodas,
+    ...politicasFixalogTodas,
+    { locale: 'pt', caminho: 'public/docs/politica-de-privacidade-editor.md' },
+  ];
+
+  it('todas as 17 políticas de privacidade (incluindo raízes pt-BR) devem registrar vigência de 24 de Dezembro de 2026 sem datas antigas', () => {
+    for (const { caminho } of politicasComLocale) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
+      expect(
+        regexVigenciaAtual.test(conteudo),
+        `${caminho} deve registrar vigência de 24 de Dezembro de 2026`,
+      ).toBe(true);
+      expect(
+        regexDatasAntigas.test(conteudo),
+        `${caminho} não deve manter data antiga de 13/12/2026 ou Outubro/2026`,
+      ).toBe(false);
+    }
+  });
+
+  it('todas as 17 políticas de privacidade devem documentar o prazo de carência reversível de 7 dias no respectivo idioma', () => {
+    for (const { locale, caminho } of politicasComLocale) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
+      expect(
+        regexPrazo7DiasPorLocale[locale].test(conteudo),
+        `${caminho} deve citar o prazo de carência de 7 dias no idioma ${locale}`,
+      ).toBe(true);
+    }
+  });
+
+  it('todas as 17 políticas de privacidade devem manter contato oficial, lista de terceiros compatível por produto (incluindo Resend) e contagem de seções alinhada à raiz', () => {
+    const totalSecoesAresta = (
       normalizarEol(fs.readFileSync(path.resolve('public/docs/politica-de-privacidade.md'), 'utf8')).match(
         /^##\s+/gm,
       ) || []
     ).length;
+    const totalSecoesFixalog = (
+      normalizarEol(fs.readFileSync(path.resolve('public/docs/politica-de-privacidade-fixalog.md'), 'utf8')).match(
+        /^##\s+/gm,
+      ) || []
+    ).length;
 
-    for (const caminhoRelativo of politicasArestaLocalizadas) {
-      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminhoRelativo), 'utf8'));
+    for (const { locale, caminho } of politicasArestaTodas) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
       const secoes = (conteudo.match(/^##\s+/gm) || []).length;
+      expect(secoes, `${caminho} deve possuir exatamente ${totalSecoesAresta} seções (##)`).toBe(totalSecoesAresta);
+      expect(conteudo, `${caminho} deve conter contato@arestaclimb.com`).toContain('contato@arestaclimb.com');
+      expect(conteudo, `${caminho} deve mencionar a licença ODbL 1.0`).toContain('ODbL 1.0');
+      expect(conteudo, `${caminho} deve mencionar a licença MPL 2.0`).toMatch(/MPL\s+2\.0/);
       expect(
-        secoes,
-        `${caminhoRelativo} deve possuir exatamente ${totalSecoesCanonicas} seções (##)`,
-      ).toBe(totalSecoesCanonicas);
-      expect(conteudo, `${caminhoRelativo} deve conter contato@arestaclimb.com`).toContain(
-        'contato@arestaclimb.com',
-      );
-      expect(conteudo, `${caminhoRelativo} deve mencionar a licença ODbL 1.0`).toContain('ODbL 1.0');
-      for (const url of urlsTerceirosObrigatorias) {
-        expect(conteudo, `${caminhoRelativo} deve listar ${url}`).toContain(url);
+        regexPrazoOcultacao30MinutosPorLocale[locale].test(conteudo),
+        `${caminho} deve informar o prazo de ocultação de até 30 minutos no idioma ${locale}`,
+      ).toBe(true);
+      expect(
+        regexPrazoOcultacaoLegado10Minutos.test(conteudo),
+        `${caminho} não deve manter prazo legado de 10 minutos ou "em poucos minutos"`,
+      ).toBe(false);
+      for (const url of urlsTerceirosApps) {
+        expect(conteudo, `${caminho} deve listar ${url}`).toContain(url);
       }
       expect(
         /https:\/\/docs\.github\.com\/[a-z]{2}\/site-policy\/privacy-policies\/github-general-privacy-statement/.test(
           conteudo,
         ),
-        `${caminhoRelativo} deve listar a política de privacidade oficial do GitHub`,
+        `${caminho} deve listar a política de privacidade oficial do GitHub`,
       ).toBe(true);
+    }
+
+    for (const { caminho } of politicasFixalogTodas) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
+      const secoes = (conteudo.match(/^##\s+/gm) || []).length;
+      expect(secoes, `${caminho} deve possuir exatamente ${totalSecoesFixalog} seções (##)`).toBe(totalSecoesFixalog);
+      expect(conteudo, `${caminho} deve conter contato@arestaclimb.com`).toContain('contato@arestaclimb.com');
+      for (const url of urlsTerceirosApps) {
+        expect(conteudo, `${caminho} deve listar ${url}`).toContain(url);
+      }
       expect(
-        /13(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+13|2026年12月13日/i.test(
+        /https:\/\/docs\.github\.com\/[a-z]{2}\/site-policy\/privacy-policies\/github-general-privacy-statement/.test(
           conteudo,
         ),
-        `${caminhoRelativo} deve registrar vigência de 13 de Dezembro de 2026`,
+        `${caminho} deve listar a política de privacidade oficial do GitHub`,
       ).toBe(true);
+    }
+
+    const caminhoEditor = 'public/docs/politica-de-privacidade-editor.md';
+    const conteudoEditor = normalizarEol(fs.readFileSync(path.resolve(caminhoEditor), 'utf8'));
+    expect(conteudoEditor, `${caminhoEditor} deve conter contato@arestaclimb.com`).toContain('contato@arestaclimb.com');
+    expect(conteudoEditor, `${caminhoEditor} deve mencionar ODbL 1.0`).toContain('ODbL 1.0');
+    expect(conteudoEditor, `${caminhoEditor} deve mencionar MPL 2.0`).toMatch(/MPL\s+2\.0/);
+    for (const url of urlsTerceirosEditor) {
+      expect(conteudoEditor, `${caminhoEditor} deve listar ${url}`).toContain(url);
+    }
+    expect(
+      /https:\/\/docs\.github\.com\/[a-z]{2}\/site-policy\/privacy-policies\/github-general-privacy-statement/.test(
+        conteudoEditor,
+      ),
+      `${caminhoEditor} deve listar a política de privacidade oficial do GitHub`,
+    ).toBe(true);
+  });
+
+  it('nenhuma das 9 políticas do Aresta Climb deve manter a frase legada contraditória sobre contribuições desidentificadas no acervo', () => {
+    const regexFraseContraditoriaLegada =
+      /permanecem no acervo de forma desidentificada|remain in the (?:archive|catalog) in (?:a de-identified|anonymized) form|permanecen en el (?:archivo|acervo) de forma (?:desidentificada|anonimizada)|restent dans (?:l['’]archive|le catalogue) de manière anonymisée|verbleiben (?:in anonymisierter Form im Archiv|anonymisiert)|(?:rimangono|restano) nell['’]archivio in forma anonimizzata|blijven geanonimiseerd|(?:非識別化された形でアーカイブに残ります|匿名形式で[^。\n]*アーカイブに残ります)|في الأرشيف بشكل مجهول الهوية/i;
+
+    for (const { caminho } of politicasArestaTodas) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
       expect(
-        /25(?:\.\s*|\s+)(?:de\s+Outubro|de\s+octubre|octobre|Oktober|ottobre|oktober|أكتوبر)|October\s+25|2026年10月25日/i.test(
-          conteudo,
-        ),
-        `${caminhoRelativo} não deve conter data antiga de Outubro de 2026`,
+        regexFraseContraditoriaLegada.test(conteudo),
+        `${caminho} não deve manter a frase legada de contribuições desidentificadas`,
       ).toBe(false);
     }
   });
