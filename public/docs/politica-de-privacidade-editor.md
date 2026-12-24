@@ -158,8 +158,8 @@ no seu celular para prévia interativa e _Live Reload_ dos croquis em edição:
   o envio.
 - Permanecem fora da exclusão da conta apenas as colaborações públicas já
   registradas no GitHub — especificamente Pull Requests de croquis integrados
-  ao acervo público aberto do projeto sob a licença **ODbL 1.0** e **issues
-  públicas de feedback**.
+  ao acervo público aberto do projeto sob a licença **ODbL 1.0**, contribuições
+  de código-fonte sob a licença **MPL 2.0** e **issues públicas de feedback**.
 
 ---
 

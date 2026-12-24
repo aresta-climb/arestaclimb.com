@@ -151,8 +151,8 @@ Aresta Climb app (or by emailing **contato@arestaclimb.com**, following the same
 - **Reversible 7-Day Grace Period and Quick Hiding:** Once confirmed, your
   account enters a **7-day** grace period and all active sessions are signed
   out across your devices (preserving guides already downloaded to your device).
-  Your community contributions in the app are hidden within a few minutes (up to
-  10 minutes). If you change your mind before the 7 days end, sign in again in
+  Your community contributions in the app are hidden within 30 minutes. If you
+  change your mind before the 7 days end, sign in again in
   any ecosystem app and confirm cancellation on the displayed screen (restoring
   your access and contributions), or sign out without losing local device data.
 - **Permanent Removal and Confirmation Email:** Once the 7 days expire without
@@ -164,9 +164,10 @@ Aresta Climb app (or by emailing **contato@arestaclimb.com**, following the same
   without retaining your email address afterward.
 - **What Remains Outside Account Deletion:** Public collaborations already
   recorded on GitHub — specifically topo Pull Requests integrated into the
-  project's open archive under the **ODbL 1.0** license and **public feedback
-  issues** — are part of the public community history and are not removed by
-  account deletion.
+  project's open archive under the **ODbL 1.0** license, source-code
+  contributions under the **MPL 2.0** license, and **public feedback issues** —
+  are part of the public community history and are not removed by account
+  deletion.
 
 Analytics data and technical crash reports are retained by diagnostic tools
 (Firebase and Sentry) according to their standard schedules (90 days to 14

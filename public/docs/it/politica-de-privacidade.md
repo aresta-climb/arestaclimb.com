@@ -158,7 +158,7 @@ periodo di grazia di 7 giorni):
 - **Periodo di Grazia Reversibile di 7 Giorni:** Quando richiedi l'eliminazione,
   la tua sessione viene disconnessa dalle app dell'ecosistema Aresta e le tue
   interazioni pubbliche nell'app (voti di grado, commenti beta, avvisi di
-  sicurezza e conferme `+1`) vengono nascoste rapidamente (entro 10 minuti).
+  sicurezza e conferme `+1`) vengono nascoste entro 30 minuti.
   Durante questi **7 giorni**, accedendo nuovamente ad Aresta Climb, Fixalog o
   Aresta Climb Editor verrà mostrata una schermata di blocco dove potrai
   confermare l'annullamento dell'eliminazione (ripristinando l'accesso e i tuoi
@@ -174,9 +174,10 @@ periodo di grazia di 7 giorni):
   e-mail dopo l'invio.
 - **Contributi Pubblici su GitHub:** Eventuali collaborazioni pubbliche inviate
   direttamente tramite GitHub (come Pull Request di guide sotto la licenza
-  aperta **ODbL 1.0** e segnalazioni pubbliche di feedback) rimangono soggette
-  alla cronologia e ai termini di GitHub e non vengono eliminate automaticamente
-  con la cancellazione dell'account dell'app.
+  aperta **ODbL 1.0**, contributi di codice sorgente sotto la licenza **MPL
+  2.0** e segnalazioni pubbliche di feedback) rimangono soggette alla cronologia
+  e ai termini di GitHub e non vengono eliminate automaticamente con la
+  cancellazione dell'account dell'app.
 - **Diagnostica e Statistiche Anonime:** I dati analitici e i rapporti tecnici
   di errore sono conservati dagli strumenti di diagnostica (Firebase e Sentry)
   secondo i loro tempi standard (da 90 giorni a 14 mesi) e successivamente

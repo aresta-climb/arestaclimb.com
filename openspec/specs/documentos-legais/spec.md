@@ -15,7 +15,7 @@ O repositório MUST disponibilizar pares completos e fiéis ao texto canônico e
 
 #### Scenario: Políticas de privacidade refletem carência de 7 dias, purga de interações e Resend
 - **WHEN** a suíte `src/documentosLegais.test.js` verifica todas as 17 políticas de privacidade (Aresta Climb, Fixalog e Aresta Editor)
-- **THEN** todas as 17 políticas citam o prazo de **7 dias** e incluem o link oficial do Resend (`https://resend.com/legal/privacy-policy`) em Serviços de Terceiros, e nenhuma das 9 políticas do Aresta Climb mantém a frase legada contraditória de que contribuições comunitárias permaneceriam desidentificadas após a exclusão.
+- **THEN** todas as 17 políticas citam o prazo de **7 dias** e incluem o link oficial do Resend (`https://resend.com/legal/privacy-policy`) em Serviços de Terceiros; todas as 9 políticas do Aresta Climb documentam a ocultação das contribuições em até **30 minutos** (sem manter prazo legado de 10 minutos ou "em poucos minutos"), mencionam **ODbL 1.0** e **MPL 2.0** nas colaborações públicas no GitHub (assim como a política do Aresta Editor) e nenhuma mantém a frase legada contraditória de que contribuições comunitárias permaneceriam desidentificadas após a exclusão.
 
 ### Requirement: Âncora Canônica Agnóstica de Idioma para Política de Privacidade
 Cada versão localizada em `public/docs/<locale>/termos-de-uso.md` MUST vincular o texto traduzido de "Política de Privacidade" à âncora canônica `(#privacy-policy)`, enquanto o arquivo raiz web `public/docs/termos-de-uso.md` MUST manter inalterado o link `[Política de Privacidade](/politica-de-privacidade)`.

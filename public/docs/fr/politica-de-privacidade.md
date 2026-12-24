@@ -167,8 +167,8 @@ par e-mail à **contato@arestaclimb.com**, selon le même délai de rétractatio
   confirmée, votre compte entre dans une période de grâce de **7 jours** et
   toutes les sessions actives sont déconnectées sur vos appareils (tout en
   conservant les topos déjà téléchargés sur l'appareil). Vos contributions
-  communautaires dans l'application sont masquées en quelques minutes (jusqu'à
-  10 minutes). Si vous changez d'avis avant la fin des 7 jours, reconnectez-vous
+  communautaires dans l'application sont masquées sous 30 minutes. Si vous
+  changez d'avis avant la fin des 7 jours, reconnectez-vous
   dans n'importe quelle application de l'écosystème et confirmez l'annulation
   sur l'écran affiché (rétablissant votre accès et vos contributions), ou
   déconnectez-vous sans perdre les données locales de votre appareil.
@@ -183,9 +183,10 @@ par e-mail à **contato@arestaclimb.com**, selon le même délai de rétractatio
   l'envoi.
 - **Éléments Exclus de la Suppression :** Les collaborations publiques déjà
   enregistrées sur GitHub — en particulier les Pull Requests de topos intégrés
-  au dépôt ouvert du projet sous licence **ODbL 1.0** et les **tickets publics
-  de retour** — font partie de l'historique public communautaire et ne sont pas
-  supprimées par la suppression du compte.
+  au dépôt ouvert du projet sous licence **ODbL 1.0**, les contributions de code
+  source sous licence **MPL 2.0** et les **tickets publics de retour** — font
+  partie de l'historique public communautaire et ne sont pas supprimées par la
+  suppression du compte.
 
 Les données analytiques et rapports techniques d'erreur sont conservés par les
 outils de diagnostic (Firebase et Sentry) selon leurs durées standard (90 jours

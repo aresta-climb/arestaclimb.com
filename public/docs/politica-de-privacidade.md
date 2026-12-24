@@ -158,7 +158,7 @@ em *Dados e Privacidade* no aplicativo Aresta Climb (ou pelo e-mail
   sua conta entra em período de carência de **7 dias** e todas as sessões
   ativas são encerradas nos seus aparelhos (preservando os guias já baixados
   no dispositivo). Suas contribuições comunitárias no aplicativo ficam ocultas
-  em poucos minutos (em até 10 minutos). Caso mude de ideia antes do término
+  em até 30 minutos. Caso mude de ideia antes do término
   dos 7 dias, basta entrar novamente na conta em qualquer aplicativo do
   ecossistema e confirmar o cancelamento na tela exibida (restabelecendo seu
   acesso e suas contribuições), ou sair da conta sem perder os dados salvos no
@@ -173,9 +173,9 @@ em *Dados e Privacidade* no aplicativo Aresta Climb (ou pelo e-mail
   endereço de e-mail após o envio.
 - **O que Permanece Fora da Exclusão:** Colaborações públicas já registradas no
   GitHub — especificamente Pull Requests de croquis integrados ao acervo aberto
-  do projeto sob a licença **ODbL 1.0** e **issues públicas de feedback** —
-  fazem parte do histórico público da comunidade e não são removidas pela
-  exclusão da conta.
+  do projeto sob a licença **ODbL 1.0**, contribuições de código-fonte sob a
+  licença **MPL 2.0** e **issues públicas de feedback** — fazem parte do
+  histórico público da comunidade e não são removidas pela exclusão da conta.
 
 Os dados analíticos e relatórios técnicos de falhas são retidos pelas
 ferramentas de diagnóstico (Firebase e Sentry) conforme seus prazos padrão (90

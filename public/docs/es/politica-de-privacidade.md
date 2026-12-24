@@ -160,8 +160,8 @@ cuenta** en *Datos y Privacidad* dentro de la app Aresta Climb (o por correo a
 - **Plazo de Gracia Reversible de 7 días y Ocultación Rápida:** Al confirmar la
   solicitud, tu cuenta entra en un período de gracia de **7 días** y todas las
   sesiones activas se cierran en tus dispositivos (conservando las guías ya
-  descargadas en el dispositivo). Tus aportes comunitarios en la aplicación se
-  ocultan en pocos minutos (hasta 10 minutos). Si cambias de opinión antes de
+  descargadas en el dispositivo). Tus aportes comunitarios en la aplicación
+  quedan ocultos en hasta 30 minutos. Si cambias de opinión antes de
   que finalicen los 7 días, vuelve a iniciar sesión en cualquier aplicación del
   ecosistema y confirma la cancelación en la pantalla mostrada (restableciendo
   tu acceso y tus aportes), o cierra sesión sin perder los datos locales del
@@ -176,9 +176,10 @@ cuenta** en *Datos y Privacidad* dentro de la app Aresta Climb (o por correo a
   después del envío.
 - **Qué Permanece Fuera de la Eliminación:** Las colaboraciones públicas ya
   registradas en GitHub — específicamente Pull Requests de croquis integrados al
-  acervo abierto del proyecto bajo la licencia **ODbL 1.0** e **incidencias
-  públicas de comentarios y sugerencias** — forman parte del historial público
-  de la comunidad y no se eliminan con la cuenta.
+  acervo abierto del proyecto bajo la licencia **ODbL 1.0**, contribuciones de
+  código fuente bajo la licencia **MPL 2.0** e **incidencias públicas de
+  comentarios y sugerencias** — forman parte del historial público de la
+  comunidad y no se eliminan con la cuenta.
 
 Los datos analíticos e informes técnicos de fallos se conservan en las
 herramientas de diagnóstico (Firebase y Sentry) según sus plazos estándar (de 90

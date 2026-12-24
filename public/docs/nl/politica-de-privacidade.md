@@ -162,8 +162,8 @@ moment rechtstreeks in de app de optie **Mijn account verwijderen** gebruiken
 - **Omkeerbare Bedenktijd van 7 Dagen:** Zodra je verwijdering aanvraagt, wordt
   je sessie afgemeld bij alle apps van het Aresta-ecosysteem en worden je
   openbare interacties in de app (graadstemmen, bèta-opmerkingen,
-  veiligheidswaarschuwingen en `+1`-bevestigingen) snel verborgen (binnen 10
-  minuten). Als je tijdens deze **7 dagen** opnieuw inlogt in Aresta Climb,
+  veiligheidswaarschuwingen en `+1`-bevestigingen) binnen 30 minuten verborgen.
+  Als je tijdens deze **7 dagen** opnieuw inlogt in Aresta Climb,
   Fixalog of Aresta Climb Editor, verschijnt een blokkeringsscherm waarop je het
   annuleren van de verwijdering kunt bevestigen (waarmee je toegang en verborgen
   bijdragen worden hersteld) of kunt uitloggen zonder lokale gegevens op je
@@ -178,9 +178,10 @@ moment rechtstreeks in de app de optie **Mijn account verwijderen** gebruiken
   te bewaren.
 - **Openbare Bijdragen op GitHub:** Eventuele openbare bijdragen die rechtstreeks
   via GitHub zijn ingediend (zoals topo-Pull Requests onder de open licentie
-  **ODbL 1.0** en openbare feedback-issues) blijven onderworpen aan de
-  geschiedenis en voorwaarden van GitHub en worden niet automatisch verwijderd
-  wanneer je app-account wordt gewist.
+  **ODbL 1.0**, broncodebijdragen onder de licentie **MPL 2.0** en openbare
+  feedback-issues) blijven onderworpen aan de geschiedenis en voorwaarden van
+  GitHub en worden niet automatisch verwijderd wanneer je app-account wordt
+  gewist.
 - **Anonieme Diagnostiek en Analyse:** Analytische gegevens en technische
   foutrapporten worden door de diagnosehulpmiddelen (Firebase en Sentry) bewaard
   volgens hun standaardtermijnen (90 dagen tot 14 maanden) en daarna verwijderd.

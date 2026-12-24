@@ -231,6 +231,19 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     ja: /7日間/,
     ar: /7\s+أيام/,
   };
+  const regexPrazoOcultacao30MinutosPorLocale = {
+    pt: /em até 30 minutos/i,
+    en: /within 30 minutes/i,
+    es: /en hasta 30 minutos/i,
+    fr: /sous 30 minutes/i,
+    de: /innerhalb von bis zu 30 Minuten/i,
+    it: /entro 30 minuti/i,
+    nl: /binnen 30 minuten/i,
+    ja: /最大\s*30\s*分以内に/,
+    ar: /خلال مدة تصل إلى 30 دقيقة/,
+  };
+  const regexPrazoOcultacaoLegado10Minutos =
+    /10\s*(?:min|minutos|minutes|Minuten|minuti|minuten|分|دقائق)|em poucos minutos|within a few minutes|en pocos minutos|en quelques minutes|innerhalb weniger Minuten|in pochi minuti|binnen enkele minuten|数分以内|خلال دقائق قليلة/i;
   const urlsTerceirosApps = [
     'https://www.apple.com/legal/privacy/',
     'https://www.cloudflare.com/privacypolicy/',
@@ -303,12 +316,21 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       ) || []
     ).length;
 
-    for (const { caminho } of politicasArestaTodas) {
+    for (const { locale, caminho } of politicasArestaTodas) {
       const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
       const secoes = (conteudo.match(/^##\s+/gm) || []).length;
       expect(secoes, `${caminho} deve possuir exatamente ${totalSecoesAresta} seções (##)`).toBe(totalSecoesAresta);
       expect(conteudo, `${caminho} deve conter contato@arestaclimb.com`).toContain('contato@arestaclimb.com');
       expect(conteudo, `${caminho} deve mencionar a licença ODbL 1.0`).toContain('ODbL 1.0');
+      expect(conteudo, `${caminho} deve mencionar a licença MPL 2.0`).toMatch(/MPL\s+2\.0/);
+      expect(
+        regexPrazoOcultacao30MinutosPorLocale[locale].test(conteudo),
+        `${caminho} deve informar o prazo de ocultação de até 30 minutos no idioma ${locale}`,
+      ).toBe(true);
+      expect(
+        regexPrazoOcultacaoLegado10Minutos.test(conteudo),
+        `${caminho} não deve manter prazo legado de 10 minutos ou "em poucos minutos"`,
+      ).toBe(false);
       for (const url of urlsTerceirosApps) {
         expect(conteudo, `${caminho} deve listar ${url}`).toContain(url);
       }
@@ -340,6 +362,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     const conteudoEditor = normalizarEol(fs.readFileSync(path.resolve(caminhoEditor), 'utf8'));
     expect(conteudoEditor, `${caminhoEditor} deve conter contato@arestaclimb.com`).toContain('contato@arestaclimb.com');
     expect(conteudoEditor, `${caminhoEditor} deve mencionar ODbL 1.0`).toContain('ODbL 1.0');
+    expect(conteudoEditor, `${caminhoEditor} deve mencionar MPL 2.0`).toMatch(/MPL\s+2\.0/);
     for (const url of urlsTerceirosEditor) {
       expect(conteudoEditor, `${caminhoEditor} deve listar ${url}`).toContain(url);
     }

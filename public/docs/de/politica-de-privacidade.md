@@ -160,8 +160,8 @@ erforderlich ist. Wenn Sie ein Konto erstellt haben, können Sie jederzeit über
   Bestätigung tritt Ihr Konto in eine **7 Tage** dauernde Schonfrist ein und
   alle aktiven Sitzungen auf Ihren Geräten werden abgemeldet (bereits
   heruntergeladene Gebietsführer auf dem Gerät bleiben erhalten). Ihre
-  Community-Beiträge in der App werden innerhalb weniger Minuten (bis zu 10
-  Minuten) ausgeblendet. Wenn Sie es sich vor Ablauf der Frist anders überlegen,
+  Community-Beiträge in der App werden innerhalb von bis zu 30 Minuten
+  ausgeblendet. Wenn Sie es sich vor Ablauf der Frist anders überlegen,
   melden Sie sich erneut in einer App des Ökosystems an und bestätigen Sie die
   Stornierung auf dem angezeigten Bildschirm (Zugang und Beiträge werden
   wiederhergestellt), oder melden Sie sich ab, ohne lokale Gerätedaten zu
@@ -175,9 +175,10 @@ erforderlich ist. Wenn Sie ein Konto erstellt haben, können Sie jederzeit über
   von Ihnen gewählten Sprache, ohne Ihre E-Mail-Adresse anschließend zu speichern.
 - **Was von der Kontolöschung ausgenommen bleibt:** Bereits öffentlich auf
   GitHub eingetragene Beiträge — insbesondere Topo-Pull-Requests im offenen
-  Projektbestand unter der Lizenz **ODbL 1.0** sowie **öffentliche
-  Feedback-Issues** — sind Teil der öffentlichen Community-Historie und werden
-  durch die Kontolöschung nicht entfernt.
+  Projektbestand unter der Lizenz **ODbL 1.0**, Quellcode-Beiträge unter der
+  Lizenz **MPL 2.0** sowie **öffentliche Feedback-Issues** — sind Teil der
+  öffentlichen Community-Historie und werden durch die Kontolöschung nicht
+  entfernt.
 
 Analysedaten und technische Absturzberichte werden von den Diagnosediensten
 (Firebase und Sentry) gemäß deren Standardfristen (90 Tage bis 14 Monate)
