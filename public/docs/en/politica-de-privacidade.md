@@ -58,6 +58,9 @@ in to your account:
     measures to prevent search engine indexing. You may remove your photo and
     return to the default Aresta avatar at any time, permanently erasing the
     uploaded image from our servers.
+  - **Preferred Language:** The language you choose in the ecosystem apps is
+    saved in your profile so account communications (such as the final deletion
+    confirmation email) are sent in your chosen language.
 - **Private Climbing Logbook:** Your personal records of ascents, attempts, and
   technical notes synchronized to the cloud are strictly private and protected
   so they remain visible only to you.
@@ -111,6 +114,7 @@ policies of the providers used by the app:
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (one-off transactional account emails, such as completed deletion confirmation)
 
 ## Links to Other Sites
 
@@ -139,12 +143,31 @@ changes by posting the new Privacy Policy on this page.
 ## Retention and Account Deletion
 
 We retain collected data only for as long as necessary to fulfill the purposes
-for which it was collected. If you have created an account, you may trigger the
-**Delete my account** option directly inside the app at any time: this action
-permanently deletes your access account, your profile data (display name, club
-or association, and profile photo), and your entire private ascent logbook. Any
-prior community contributions remain in the catalog in anonymized form, with no
-link to your personal data, under the project's open license (ODbL 1.0).
+for which it was collected. If you have created an account, you may request
+deletion at any time via **Delete my account** under *Data & Privacy* in the
+Aresta Climb app (or by emailing **contato@arestaclimb.com**, following the same
+7-day grace period):
+
+- **Reversible 7-Day Grace Period and Quick Hiding:** Once confirmed, your
+  account enters a **7-day** grace period and all active sessions are signed
+  out across your devices (preserving guides already downloaded to your device).
+  Your community contributions in the app are hidden within a few minutes (up to
+  10 minutes). If you change your mind before the 7 days end, sign in again in
+  any ecosystem app and confirm cancellation on the displayed screen (restoring
+  your access and contributions), or sign out without losing local device data.
+- **Permanent Removal and Confirmation Email:** Once the 7 days expire without
+  cancellation, we permanently delete your access account, profile details
+  (display name, club or association, preferred language, and profile photo),
+  your entire private ascent logbook, and all community interactions made in the
+  app (**comments, grade votes, safety alerts, and `+1` confirmations**). Upon
+  completion, we send a single confirmation email in your chosen language
+  without retaining your email address afterward.
+- **What Remains Outside Account Deletion:** Public collaborations already
+  recorded on GitHub — specifically topo Pull Requests integrated into the
+  project's open archive under the **ODbL 1.0** license and **public feedback
+  issues** — are part of the public community history and are not removed by
+  account deletion.
+
 Analytics data and technical crash reports are retained by diagnostic tools
 (Firebase and Sentry) according to their standard schedules (90 days to 14
 months) and deleted thereafter.
@@ -155,9 +178,9 @@ In compliance with applicable data protection laws (including Brazil's LGPD),
 you have the right to:
 
 - Request confirmation of the existence of processing and access your data;
-- Edit your public display name, profile photo, and club/association, or
-  permanently delete your account and avatars directly through the app
-  interface;
+- Edit your public display name, profile photo, preferred language, and
+  club/association, or schedule account deletion (with a reversible 7-day grace
+  period) and remove your profile photo directly through the app interface;
 - Reset advertising identifiers in your operating system settings and withdraw
   consent at any time.
 
@@ -169,4 +192,4 @@ regarding our Privacy Policy, please contact us by email at:
 
 ## Effective Date
 
-This policy is effective as of December 13, 2026.
+This policy is effective as of December 24, 2026.

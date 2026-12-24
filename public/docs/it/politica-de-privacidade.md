@@ -63,6 +63,9 @@ accedere al tuo account:
     di ricerca. Puoi rimuovere la tua foto e tornare all'avatar predefinito di
     Aresta in qualsiasi momento, eliminando l'immagine caricata dai nostri
     server.
+  - **Lingua Preferita:** La lingua scelta nell'app viene salvata nel tuo
+    profilo affinché le comunicazioni relative all'account (come l'e-mail di
+    conferma dell'eliminazione completata) siano inviate nella tua lingua.
 - **Diario Sportivo Privato:** Le tue registrazioni personali di salite,
   tentativi e note tecniche sincronizzate nel cloud sono strettamente private e
   protette in modo da essere visibili solo a te.
@@ -118,6 +121,7 @@ privacy dei fornitori utilizzati:
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (invio puntuale di e-mail transazionali relative all'account, come la conferma dell'eliminazione completata)
 
 ## Link ad Altri Siti
 
@@ -147,15 +151,36 @@ Informativa sulla Privacy su questa pagina.
 
 Conserviamo i dati raccolti solo per il tempo necessario a soddisfare le
 finalità per cui sono stati raccolti. Se hai creato un account, puoi attivare in
-qualsiasi momento l'opzione **Elimina il mio account** direttamente nell'app:
-questa azione elimina definitivamente il tuo account di accesso, i dati del
-profilo (nome visualizzato, club o associazione e foto profilo) e l'intero
-diario privato delle salite. Eventuali contributi comunitari precedenti restano
-nell'archivio in forma anonimizzata, senza alcun collegamento ai tuoi dati
-personali, sotto la licenza aperta del progetto (ODbL 1.0). I dati analitici e i
-rapporti tecnici di errore sono conservati dagli strumenti di diagnostica
-(Firebase e Sentry) secondo i loro tempi standard (da 90 giorni a 14 mesi) e
-successivamente eliminati.
+qualsiasi momento l'opzione **Elimina il mio account** direttamente nell'app
+(oppure richiederla via e-mail a **contato@arestaclimb.com**, seguendo lo stesso
+periodo di grazia di 7 giorni):
+
+- **Periodo di Grazia Reversibile di 7 Giorni:** Quando richiedi l'eliminazione,
+  la tua sessione viene disconnessa dalle app dell'ecosistema Aresta e le tue
+  interazioni pubbliche nell'app (voti di grado, commenti beta, avvisi di
+  sicurezza e conferme `+1`) vengono nascoste rapidamente (entro 10 minuti).
+  Durante questi **7 giorni**, accedendo nuovamente ad Aresta Climb, Fixalog o
+  Aresta Climb Editor verrà mostrata una schermata di blocco dove potrai
+  confermare l'annullamento dell'eliminazione (ripristinando l'accesso e i tuoi
+  contributi nascosti) oppure disconnetterti senza perdere i dati locali del
+  dispositivo (come guide offline o bozze locali).
+- **Eliminazione Definitiva dopo 7 Giorni:** Se non annulli la richiesta entro
+  il termine di 7 giorni, eliminiamo in modo definitivo e irreversibile il tuo
+  account di accesso, i dati del profilo (nome visualizzato, club o
+  associazione, lingua preferita e foto profilo), l'intero diario privato delle
+  salite e tutti i tuoi contributi comunitari nell'app (voti di grado, commenti
+  beta, avvisi di sicurezza e conferme `+1`). Al completamento inviamo una sola
+  e-mail di conferma nella lingua scelta, senza conservare il tuo indirizzo
+  e-mail dopo l'invio.
+- **Contributi Pubblici su GitHub:** Eventuali collaborazioni pubbliche inviate
+  direttamente tramite GitHub (come Pull Request di guide sotto la licenza
+  aperta **ODbL 1.0** e segnalazioni pubbliche di feedback) rimangono soggette
+  alla cronologia e ai termini di GitHub e non vengono eliminate automaticamente
+  con la cancellazione dell'account dell'app.
+- **Diagnostica e Statistiche Anonime:** I dati analitici e i rapporti tecnici
+  di errore sono conservati dagli strumenti di diagnostica (Firebase e Sentry)
+  secondo i loro tempi standard (da 90 giorni a 14 mesi) e successivamente
+  eliminati.
 
 ## I Tuoi Diritti (LGPD e Protezione dei Dati)
 
@@ -163,9 +188,10 @@ In conformità con le leggi applicabili sulla protezione dei dati (inclusa la
 LGPD brasiliana), hai il diritto di:
 
 - Richiedere conferma dell'esistenza del trattamento e accedere ai tuoi dati;
-- Modificare il tuo nome pubblico, foto profilo e club/associazione oppure
-  eliminare definitivamente il tuo account e gli avatar direttamente
-  dall'interfaccia dell'app;
+- Modificare il tuo nome pubblico, club/associazione, lingua preferita e foto
+  profilo (o rimuovere la foto personalizzata), nonché programmare o annullare
+  l'eliminazione dell'account entro il periodo di grazia di 7 giorni
+  direttamente dall'interfaccia dell'app;
 - Reimpostare gli identificatori pubblicitari nelle impostazioni del sistema
   operativo e revocare il consenso in qualsiasi momento.
 
@@ -177,4 +203,4 @@ Informativa sulla Privacy, contattaci via e-mail all'indirizzo:
 
 ## Decorrenza
 
-Questa informativa entra in vigore a partire dal 13 dicembre 2026.
+Questa informativa entra in vigore a partire dal 24 dicembre 2026.

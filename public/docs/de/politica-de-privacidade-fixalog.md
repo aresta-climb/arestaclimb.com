@@ -26,6 +26,7 @@ Um technische Berichte mit Identitätsbestätigung digital zu signieren und auf 
   - **Anzeigename:** Name oder Spitzname, der in Ihren signierten technischen Berichten und anderen Aresta-Werkzeugen angezeigt wird (für andere Nutzer sichtbar).
   - **Verein oder Verband (optional):** Ein Kletterverband oder Verein, den Sie freiwillig angeben können.
   - **Profilbild (optional):** Wenn Sie ein Foto hochladen (oder das von Ihrem Google- oder Apple-Konto vorgeschlagene Bild bestätigen), wird es für die Anzeige im Ökosystem optimiert und mit Maßnahmen gegen die Indexierung durch Suchmaschinen versehen. Sie können Ihr Foto jederzeit entfernen und zum Standard-Avatar von Aresta zurückkehren, wodurch das Bild von unseren Servern gelöscht wird.
+  - **Bevorzugte Sprache:** Die in der App gewählte Sprache wird in Ihrem Profil gespeichert, damit Kontobenachrichtigungen (etwa die Bestätigungs-E-Mail nach abgeschlossener Kontolöschung) in Ihrer Sprache gesendet werden.
 - **Veröffentlichung und Sicherung von Berichten (EPUB / PDF):** Wenn Sie einen technischen Bericht veröffentlichen oder synchronisieren, werden das signierte Paket und die zugehörigen Integritätsprüfdaten auf unseren Cloud-Servern für technische Einsichtnahme und öffentliche Echtheitsprüfung gespeichert.
 
 ---
@@ -70,14 +71,16 @@ Die Anwendung nutzt folgende Anbieter für Infrastruktur, Authentifizierung und 
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (einmaliger Versand transaktionaler Konto-E-Mails, etwa zur Bestätigung der abgeschlossenen Löschung)
 
 ---
 
 ## 7. Ihre Rechte und Datenlöschung (DSGVO / LGPD)
 
 Gemäß DSGVO und LGPD können Sie jederzeit:
-- Ihren Anzeigenamen, Verein/Verband und Ihr Profilbild direkt im Bereich Identität/Profil bearbeiten (oder zum Standard-Avatar zurückkehren, wodurch Ihr eigenes Foto von unseren Servern gelöscht wird);
-- Sich abmelden oder die endgültige Löschung Ihres Kontos und Profilbilds im Aresta-Ökosystem anfordern;
+- Ihren Anzeigenamen, Verein/Verband, Ihre bevorzugte Sprache und Ihr Profilbild direkt in der App bearbeiten (oder zum Standard-Avatar zurückkehren, wodurch Ihr eigenes Foto von unseren Servern gelöscht wird);
+- Sich abmelden und dabei lokal auf dem Gerät gespeicherte Berichte behalten;
+- Die Löschung Ihres gemeinsamen Kontos im Aresta-Ökosystem über die App **Aresta Climb** (oder per E-Mail an **contato@arestaclimb.com**) mit einer widerrufbaren Übergangsfrist von **7 Tagen** beantragen: Wenn Sie sich während dieser Frist erneut bei Fixalog anmelden, bleibt der angemeldete Zugriff auf einem eigenen Bildschirm gesperrt, auf dem Sie die Stornierung der Löschung bestätigen oder sich abmelden können, ohne lokale Berichte auf Ihrem Gerät zu verlieren. Nach Ablauf der 7 Tage ohne Stornierung werden Ihr Zugangskonto, Ihr Profil, Ihre bevorzugte Sprache und Ihr Profilbild dauerhaft entfernt, und es wird eine einmalige Bestätigungs-E-Mail in der gewählten Sprache versendet, ohne Ihre Adresse anschließend zu speichern;
 - Lokale Berichtsentwürfe löschen sowie Kamera- und Standortberechtigungen in den Android- oder iOS-Einstellungen widerrufen.
 
 ---
@@ -86,4 +89,4 @@ Gemäß DSGVO und LGPD können Sie jederzeit:
 
 Bei Fragen oder Anliegen besuchen Sie [arestaclimb.com](https://arestaclimb.com) oder kontaktieren Sie **contato@arestaclimb.com**.
 
-Diese Richtlinie tritt am 13. Dezember 2026 in Kraft.
+Diese Richtlinie tritt am 24. Dezember 2026 in Kraft.

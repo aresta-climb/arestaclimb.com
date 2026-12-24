@@ -63,6 +63,9 @@ Ihrem Konto anmelden:
     Ihr Foto jederzeit entfernen und zum Standard-Avatar von Aresta
     zurückkehren, wodurch das hochgeladene Bild von unseren Servern gelöscht
     wird.
+  - **Bevorzugte Sprache:** Die von Ihnen in den Apps des Ökosystems gewählte
+    Sprache wird in Ihrem Profil gespeichert, damit Kontomitteilungen (wie die
+    abschließende Löschbestätigung per E-Mail) in Ihrer Sprache versendet werden.
 - **Privates Kletterlogbuch:** Ihre persönlichen Einträge zu Begehungen,
   Versuchen und technischen Notizen in der Cloud sind streng privat und so
   geschützt, dass sie ausschließlich für Sie sichtbar sind.
@@ -117,6 +120,7 @@ Anbieter:
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (einmaliger Versand transaktionaler Konto-E-Mails, wie der Bestätigung einer abgeschlossenen Kontolöschung)
 
 ## Links zu anderen Websites
 
@@ -147,12 +151,34 @@ Seite.
 ## Aufbewahrung und Kontolöschung
 
 Wir speichern erhobene Daten nur so lange, wie es für die jeweiligen Zwecke
-erforderlich ist. Wenn Sie ein Konto erstellt haben, können Sie jederzeit direkt
-in der App die Option **Mein Konto löschen** ausführen: Dadurch werden Ihr
-Zugangskonto, Ihre Profildaten (Anzeigename, Verein oder Verband und Profilbild)
-sowie Ihr gesamtes privates Begehungslogbuch dauerhaft gelöscht. Frühere
-Community-Beiträge verbleiben anonymisiert und ohne Verbindung zu Ihren
-personenbezogenen Daten unter der offenen Projektlizenz (ODbL 1.0) im Bestand.
+erforderlich ist. Wenn Sie ein Konto erstellt haben, können Sie jederzeit über
+**Mein Konto löschen** unter *Daten & Datenschutz* in der Aresta-Climb-App
+(oder per E-Mail an **contato@arestaclimb.com**, mit derselben Frist von
+7 Tagen) die Löschung beantragen:
+
+- **Widerrufbare Frist von 7 Tagen und Schnelles Ausblenden:** Nach
+  Bestätigung tritt Ihr Konto in eine **7 Tage** dauernde Schonfrist ein und
+  alle aktiven Sitzungen auf Ihren Geräten werden abgemeldet (bereits
+  heruntergeladene Gebietsführer auf dem Gerät bleiben erhalten). Ihre
+  Community-Beiträge in der App werden innerhalb weniger Minuten (bis zu 10
+  Minuten) ausgeblendet. Wenn Sie es sich vor Ablauf der Frist anders überlegen,
+  melden Sie sich erneut in einer App des Ökosystems an und bestätigen Sie die
+  Stornierung auf dem angezeigten Bildschirm (Zugang und Beiträge werden
+  wiederhergestellt), oder melden Sie sich ab, ohne lokale Gerätedaten zu
+  verlieren.
+- **Endgültige Löschung und Bestätigungs-E-Mail:** Nach Ablauf der 7 Tage ohne
+  Widerruf löschen wir Ihr Zugangskonto, Ihre Profildaten (Anzeigename, Verein
+  oder Verband, bevorzugte Sprache und Profilbild), Ihr gesamtes privates
+  Begehungslogbuch sowie sämtliche in der App getätigten Community-Interaktionen
+  (**Kommentare, Bewertungen, Sicherheitswarnungen und `+1`-Bestätigungen**)
+  endgültig. Nach Abschluss senden wir eine einmalige Bestätigungs-E-Mail in der
+  von Ihnen gewählten Sprache, ohne Ihre E-Mail-Adresse anschließend zu speichern.
+- **Was von der Kontolöschung ausgenommen bleibt:** Bereits öffentlich auf
+  GitHub eingetragene Beiträge — insbesondere Topo-Pull-Requests im offenen
+  Projektbestand unter der Lizenz **ODbL 1.0** sowie **öffentliche
+  Feedback-Issues** — sind Teil der öffentlichen Community-Historie und werden
+  durch die Kontolöschung nicht entfernt.
+
 Analysedaten und technische Absturzberichte werden von den Diagnosediensten
 (Firebase und Sentry) gemäß deren Standardfristen (90 Tage bis 14 Monate)
 aufbewahrt und danach gelöscht.
@@ -164,9 +190,10 @@ LGPD) haben Sie das Recht:
 
 - Bestätigung über das Bestehen einer Datenverarbeitung und Auskunft über Ihre
   Daten zu verlangen;
-- Ihren öffentlichen Namen, Ihr Profilbild und Ihren Verein/Verband zu
-  bearbeiten oder Ihr Konto und Avatare dauerhaft direkt über die App-Oberfläche
-  zu löschen;
+- Ihren öffentlichen Namen, Ihr Profilbild, Ihre bevorzugte Sprache und Ihren
+  Verein/Verband zu bearbeiten oder die Löschung Ihres Kontos (mit widerrufbarer
+  Frist von 7 Tagen) zu planen und Ihr Profilbild direkt über die App-Oberfläche
+  zu entfernen;
 - Werbekennungen in den Einstellungen Ihres Betriebssystems zurückzusetzen und
   Ihre Einwilligung jederzeit zu widerrufen.
 
@@ -178,4 +205,4 @@ Datenschutzerklärung ausüben möchten, kontaktieren Sie uns per E-Mail unter:
 
 ## Inkrafttreten
 
-Diese Datenschutzerklärung tritt am 13. Dezember 2026 in Kraft.
+Diese Datenschutzerklärung tritt am 24. Dezember 2026 in Kraft.

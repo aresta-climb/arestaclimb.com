@@ -26,6 +26,7 @@ To digitally sign technical reports with identity verification and sync reports 
   - **Display Name:** The name or nickname shown on your signed technical reports and across other Aresta tools (visible to other users).
   - **Club or Association (optional):** A climbing federation, access organization, or club that you optionally provide.
   - **Profile Photo (optional):** When uploaded (or confirmed from your Google or Apple account), the image is resized and optimized for display across the ecosystem, with safeguards to prevent indexing by search engines. You can remove your photo and revert to the default Aresta avatar at any time, deleting the uploaded image from our servers.
+  - **Preferred Language:** The language you choose in the app is saved in your profile so that account communications (such as the confirmation email once account deletion is completed) are sent in your language.
 - **Publishing and Backing Up Reports (EPUB / PDF):** When you publish or sync a technical report, the signed package and its integrity verification data are stored on our cloud servers for technical reference and public authenticity verification.
 
 ---
@@ -74,14 +75,16 @@ The application uses the following infrastructure, authentication, and diagnosti
 - [Sentry](https://sentry.io/privacy/)
 - [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [Supabase](https://supabase.com/privacy)
+- [Resend](https://resend.com/legal/privacy-policy) (one-time transactional account emails, such as deletion completion confirmation)
 
 ---
 
 ## 7. Your Rights and Data Deletion (GDPR / LGPD)
 
 Under GDPR and LGPD, you may at any time:
-- Edit your display name, club/association, and profile photo (or revert to the default avatar, deleting your custom photo from our servers) directly on the Identity/Profile screen;
-- Sign out or request permanent deletion of your account and profile photo across the Aresta ecosystem;
+- Edit your display name, club or association, preferred language, and profile photo (or revert to the default avatar, deleting your custom photo from our servers) directly in the app;
+- Sign out of your session while preserving reports stored locally on your device;
+- Request deletion of your shared Aresta ecosystem account through the **Aresta Climb** app (or by emailing **contato@arestaclimb.com**), subject to a reversible **7-day** grace period: if you sign back in to Fixalog during this period, authenticated access is held on a dedicated screen where you can confirm cancellation of the deletion request or sign out without losing local reports on your device. After 7 days without cancellation, your access account, profile, preferred language, and profile photo are permanently removed, and a single confirmation email is sent in your chosen language without retaining your address afterward;
 - Delete local draft reports and revoke Camera and Location permissions in your Android or iOS settings.
 
 ---
@@ -90,4 +93,4 @@ Under GDPR and LGPD, you may at any time:
 
 For questions or requests regarding this policy, visit [arestaclimb.com](https://arestaclimb.com) or contact **contato@arestaclimb.com**.
 
-This policy takes effect on December 13, 2026.
+This policy takes effect on December 24, 2026.
