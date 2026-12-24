@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
+import { IDIOMAS_OFICIAIS_ARESTA } from '../aresta_api/openapi/generated/ts/idiomas_oficiais.ts';
 
 /**
  * Remove a seção de Serviços de Terceiros (onde constam apenas os links obrigatórios
@@ -24,7 +25,7 @@ function normalizarEol(texto) {
   return texto.replace(/\r\n/g, '\n');
 }
 
-const IDIOMAS_TRADUZIDOS_ARESTA = ['en', 'es', 'fr', 'de', 'it', 'nl', 'ja', 'ar'];
+const IDIOMAS_TRADUZIDOS_ARESTA = IDIOMAS_OFICIAIS_ARESTA.filter((locale) => locale !== 'pt');
 const IDIOMAS_TRADUZIDOS_FIXALOG = ['en', 'es', 'fr', 'de', 'ar', 'ja'];
 
 const AVISOS_PREVALENCIA_PT_BR = {
@@ -77,6 +78,26 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     { descricao: 'referência técnica a Supabase Auth ou banco no Supabase', regex: /Supabase\s+Auth|no\s+Supabase|Backend de Autenticação/i },
     { descricao: 'identificadores internos da PEA-0036 (colunas, RPCs, funções ou rotas)', regex: /\bexclusao_agendada_em\b|\bidioma_preferido\b|\bagendar_exclusao_minha_conta\b|\bcancelar_exclusao_minha_conta\b|\bpurgar_conta_agendada\b|processar-exclusoes-agendadas|\bpg_cron\b|\/rest\/v1\/|\/functions\/v1\//i },
   ];
+
+  it('idiomas dos documentos legais do Aresta Climb devem manter paridade exata 1:1 com IDIOMAS_OFICIAIS_ARESTA de aresta_api', () => {
+    expect(IDIOMAS_OFICIAIS_ARESTA[0]).toBe('pt');
+    const pastasLocalizadasComPolitica = fs
+      .readdirSync(path.resolve('public/docs'), { withFileTypes: true })
+      .filter(
+        (entrada) =>
+          entrada.isDirectory() &&
+          fs.existsSync(path.resolve('public/docs', entrada.name, 'politica-de-privacidade.md')),
+      )
+      .map((entrada) => entrada.name)
+      .sort();
+    expect(pastasLocalizadasComPolitica).toEqual([...IDIOMAS_TRADUZIDOS_ARESTA].sort());
+    expect(Object.keys(AVISOS_PREVALENCIA_PT_BR).sort()).toEqual(
+      [...IDIOMAS_TRADUZIDOS_ARESTA].sort(),
+    );
+    expect(Object.keys(regexPrazo7DiasPorLocale).sort()).toEqual(
+      [...IDIOMAS_OFICIAIS_ARESTA].sort(),
+    );
+  });
 
   it('todas as políticas de privacidade públicas devem existir', () => {
     for (const caminhoRelativo of politicasPrivacidade) {
