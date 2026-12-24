@@ -386,4 +386,39 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       ).toBe(false);
     }
   });
+
+  it('guia /contribuir deve documentar pacotes comunitários abertos em dinamico.arestaclimb.com sob ODbL 1.0 com atribuição e nota de remoção', () => {
+    const conteudo = normalizarEol(fs.readFileSync(path.resolve('public/docs/contribuir.md'), 'utf8'));
+    expect(conteudo).toContain('https://dinamico.arestaclimb.com/v1/picos/{pico_id}/comunidade.binarypb');
+    expect(conteudo).toContain('comunidade.yaml');
+    expect(conteudo).toContain('https://opendatacommons.org/licenses/odbl/1-0/');
+    expect(conteudo).toContain(
+      'Contém dados comunitários do Aresta Climb (arestaclimb.com), disponibilizados sob licença ODbL 1.0.',
+    );
+    expect(conteudo).toMatch(/exclusão de conta/i);
+  });
+
+  it('guia /contribuir deve delimitar camadas meteorológicas (previsao.* e indice.*) fora da ODbL 1.0 citando as fontes originais', () => {
+    const conteudo = normalizarEol(fs.readFileSync(path.resolve('public/docs/contribuir.md'), 'utf8'));
+    expect(conteudo).toContain('previsao.*');
+    expect(conteudo).toContain('indice.*');
+    expect(conteudo).toMatch(/não\*\*?\s+(?:são|estão)\s+cobertos?\s+por\s+ODbL\s+1\.0/i);
+    for (const fonte of [
+      'ECMWF/Open-Meteo',
+      'MET Norway',
+      'CEMADEN',
+      'INMET',
+      'RainViewer',
+      'NASA FIRMS/INPE',
+      'Google DeepMind PARDIG',
+    ]) {
+      expect(conteudo, `contribuir.md deve citar fonte meteorológica ${fonte}`).toContain(fonte);
+    }
+  });
+
+  it('guia /contribuir deve linkar o aviso oficial dinamico.arestaclimb.com/LICENCA.txt e o LICENCAS_RESUMO.md do aresta_db', () => {
+    const conteudo = normalizarEol(fs.readFileSync(path.resolve('public/docs/contribuir.md'), 'utf8'));
+    expect(conteudo).toContain('https://dinamico.arestaclimb.com/LICENCA.txt');
+    expect(conteudo).toContain('https://github.com/aresta-climb/aresta_db/blob/main/LICENCAS_RESUMO.md');
+  });
 });
