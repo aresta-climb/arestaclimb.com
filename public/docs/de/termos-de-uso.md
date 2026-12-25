@@ -39,4 +39,4 @@ außerdem unserer Datenschutzerklärung zu, die erläutert, wie wir anonyme
 Nutzungsdaten und lokale Geräteberechtigungen handhaben. Sie können sie
 vollständig in unserer [Datenschutzerklärung](#privacy-policy) nachlesen.
 
-**6. Inkrafttreten:** Diese Bedingungen treten am 25. Oktober 2026 in Kraft.
+**6. Inkrafttreten:** Diese Bedingungen treten am 24. Dezember 2026 in Kraft.

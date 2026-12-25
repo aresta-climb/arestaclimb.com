@@ -40,4 +40,4 @@ Privacybeleid, waarin wordt uitgelegd hoe wij omgaan met anonieme
 gebruiksgegevens en lokale toestemmingen. Je kunt dit volledig nalezen in ons
 [Privacybeleid](#privacy-policy).
 
-**6. Inwerkingtreding:** Deze voorwaarden treden in werking op 25 oktober 2026.
+**6. Inwerkingtreding:** Deze voorwaarden treden in werking op 24 december 2026.

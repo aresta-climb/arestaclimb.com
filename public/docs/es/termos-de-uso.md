@@ -38,5 +38,5 @@ Política de Privacidad, que detalla cómo gestionamos la recopilación anónima
 datos de uso y los permisos locales. Puedes consultarla íntegramente leyendo
 nuestra [Política de Privacidad](#privacy-policy).
 
-**6. Vigencia:** Estos términos entran en vigor a partir del 25 de octubre de
+**6. Vigencia:** Estos términos entran en vigor a partir del 24 de diciembre de
 2026.

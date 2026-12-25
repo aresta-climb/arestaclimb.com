@@ -18,4 +18,4 @@ Vor der Nutzung der Anwendung müssen Sie die folgenden Bedingungen vollständig
 
 **6. Datenschutzerklärung und Drittanbieterdienste:** Der Umgang mit lokalen Berechtigungen und anonymen Stabilitätsdiagnosen richtet sich streng nach unserer [Datenschutzerklärung](#privacy-policy), in der auch die Richtlinien der Drittanbieter aufgeführt sind ([Apple](https://www.apple.com/legal/privacy/), [Google Play Services](https://policies.google.com/privacy), [Firebase](https://firebase.google.com/support/privacy), [Sentry](https://sentry.io/privacy/), [GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement) und [Supabase](https://supabase.com/privacy)).
 
-**7. Inkrafttreten:** Diese Bedingungen treten am 25. Oktober 2026 in Kraft.
+**7. Inkrafttreten:** Diese Bedingungen treten am 24. Dezember 2026 in Kraft.

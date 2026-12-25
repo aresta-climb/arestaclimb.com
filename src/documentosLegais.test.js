@@ -25,6 +25,96 @@ function normalizarEol(texto) {
   return texto.replace(/\r\n/g, '\n');
 }
 
+const MESES_POR_LOCALE = {
+  pt: {
+    janeiro: 1, fevereiro: 2, marco: 3, março: 3, abril: 4, maio: 5, junho: 6,
+    julho: 7, agosto: 8, setembro: 9, outubro: 10, novembro: 11, dezembro: 12,
+  },
+  en: {
+    january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+    july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+  },
+  es: {
+    enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6,
+    julio: 7, agosto: 8, septiembre: 9, octubre: 10, noviembre: 11, diciembre: 12,
+  },
+  fr: {
+    janvier: 1, fevrier: 2, février: 2, mars: 3, avril: 4, mai: 5, juin: 6,
+    juillet: 7, aout: 8, août: 8, septembre: 9, octobre: 10, novembre: 11,
+    decembre: 12, décembre: 12,
+  },
+  de: {
+    januar: 1, februar: 2, marz: 3, märz: 3, april: 4, mai: 5, juni: 6,
+    juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12,
+  },
+  it: {
+    gennaio: 1, febbraio: 2, marzo: 3, aprile: 4, maggio: 5, giugno: 6,
+    luglio: 7, agosto: 8, settembre: 9, ottobre: 10, novembre: 11, dicembre: 12,
+  },
+  nl: {
+    januari: 1, februari: 2, maart: 3, april: 4, mei: 5, juni: 6,
+    juli: 7, augustus: 8, september: 9, oktober: 10, november: 11, december: 12,
+  },
+  ar: {
+    يناير: 1, فبراير: 2, مارس: 3, أبريل: 4, ابريل: 4, مايو: 5, يونيو: 6,
+    يوليو: 7, أغسطس: 8, اغسطس: 8, سبتمبر: 9, أكتوبر: 10, اكتوبر: 10,
+    نوفمبر: 11, ديسمبر: 12,
+  },
+};
+
+const REGEX_DATA_POR_LOCALE = {
+  pt: /(\d{1,2})\s+de\s+([a-zç]+)\s+de\s+(\d{4})/i,
+  en: /([a-z]+)\s+(\d{1,2}),\s*(\d{4})/i,
+  es: /(\d{1,2})\s+de\s+([a-z]+)\s+de\s+(\d{4})/i,
+  fr: /(\d{1,2})\s+([a-zéû]+)\s+(\d{4})/i,
+  de: /(\d{1,2})\.\s*([a-zä]+)\s+(\d{4})/i,
+  it: /(\d{1,2})\s+([a-z]+)\s+(\d{4})/i,
+  nl: /(\d{1,2})\s+([a-z]+)\s+(\d{4})/i,
+  ja: /(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/,
+  ar: /(\d{1,2})\s+([\u0600-\u06FF]+)\s+(\d{4})/,
+};
+
+/**
+ * Extrai a data de vigência/atualização em formato ISO (`YYYY-MM-DD`) de um
+ * documento legal localizado, validando sua existência no calendário gregoriano.
+ */
+function extrairDataVigenciaIso(conteudo, locale) {
+  const regex = REGEX_DATA_POR_LOCALE[locale];
+  if (!regex) return null;
+
+  const correspondencia = normalizarEol(conteudo).match(regex);
+  if (!correspondencia) return null;
+
+  let ano;
+  let mes;
+  let dia;
+  if (locale === 'ja') {
+    ano = Number.parseInt(correspondencia[1], 10);
+    mes = Number.parseInt(correspondencia[2], 10);
+    dia = Number.parseInt(correspondencia[3], 10);
+  } else if (locale === 'en') {
+    mes = MESES_POR_LOCALE.en[correspondencia[1].toLowerCase()];
+    dia = Number.parseInt(correspondencia[2], 10);
+    ano = Number.parseInt(correspondencia[3], 10);
+  } else {
+    dia = Number.parseInt(correspondencia[1], 10);
+    mes = MESES_POR_LOCALE[locale][correspondencia[2].toLowerCase()];
+    ano = Number.parseInt(correspondencia[3], 10);
+  }
+
+  if (!ano || !mes || !dia) return null;
+  const data = new Date(Date.UTC(ano, mes - 1, dia));
+  if (
+    data.getUTCFullYear() !== ano ||
+    data.getUTCMonth() + 1 !== mes ||
+    data.getUTCDate() !== dia
+  ) {
+    return null;
+  }
+
+  return `${String(ano).padStart(4, '0')}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+}
+
 const IDIOMAS_TRADUZIDOS_ARESTA = IDIOMAS_OFICIAIS_ARESTA.filter((locale) => locale !== 'pt');
 const IDIOMAS_TRADUZIDOS_FIXALOG = ['en', 'es', 'fr', 'de', 'ar', 'ja'];
 
@@ -198,8 +288,12 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('todos os 9 termos de uso localizados do Aresta Climb devem preservar as 6 cláusulas e a vigência de Outubro de 2026', () => {
-    for (const caminhoRelativo of termosArestaLocalizados) {
+  it('todos os 9 termos de uso do Aresta Climb devem preservar as 6 cláusulas e todos os 7 do Fixalog as 7 cláusulas', () => {
+    const termosArestaTodos = [
+      'public/docs/termos-de-uso.md',
+      ...termosArestaLocalizados,
+    ];
+    for (const caminhoRelativo of termosArestaTodos) {
       const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
       for (const numero of ['1.', '2.', '3.', '4.', '5.', '6.']) {
         expect(
@@ -207,12 +301,98 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
           `${caminhoRelativo} deve conter a cláusula ${numero}`,
         ).toContain(`**${numero}`);
       }
-      expect(
-        /25(?:\.\s*|\s+)(?:de\s+Outubro|de\s+octubre|octobre|Oktober|ottobre|oktober|أكتوبر)|October\s+25|2026年10月25日/i.test(
+    }
+
+    const termosFixalogTodos = [
+      'public/docs/termos-de-uso-fixalog.md',
+      ...IDIOMAS_TRADUZIDOS_FIXALOG.map(
+        (locale) => `public/docs/${locale}/termos-de-uso-fixalog.md`,
+      ),
+    ];
+    for (const caminhoRelativo of termosFixalogTodos) {
+      const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
+      for (const numero of ['1.', '2.', '3.', '4.', '5.', '6.', '7.']) {
+        expect(
           conteudo,
-        ),
-        `${caminhoRelativo} deve registrar a vigência de 25 de Outubro de 2026`,
-      ).toBe(true);
+          `${caminhoRelativo} deve conter a cláusula ${numero}`,
+        ).toContain(`**${numero}`);
+      }
+    }
+  });
+
+  it('a data de vigência dos Termos de Uso deve coincidir exatamente com a da Política de Privacidade em todos os idiomas (Aresta Climb e Fixalog) e com a raiz pt-BR', () => {
+    const dataCanonicaAresta = extrairDataVigenciaIso(
+      fs.readFileSync(path.resolve('public/docs/politica-de-privacidade.md'), 'utf8'),
+      'pt',
+    );
+    expect(
+      dataCanonicaAresta,
+      'public/docs/politica-de-privacidade.md deve declarar data de vigência válida',
+    ).not.toBeNull();
+
+    for (const locale of IDIOMAS_OFICIAIS_ARESTA) {
+      const prefixo = locale === 'pt' ? 'public/docs' : `public/docs/${locale}`;
+      const caminhoTermos = `${prefixo}/termos-de-uso.md`;
+      const caminhoPolitica = `${prefixo}/politica-de-privacidade.md`;
+      const conteudoTermos = normalizarEol(fs.readFileSync(path.resolve(caminhoTermos), 'utf8'));
+      const conteudoPolitica = normalizarEol(fs.readFileSync(path.resolve(caminhoPolitica), 'utf8'));
+
+      const dataTermos = extrairDataVigenciaIso(conteudoTermos, locale);
+      const dataPolitica = extrairDataVigenciaIso(conteudoPolitica, locale);
+
+      expect(
+        dataTermos,
+        `${caminhoTermos} deve declarar data de vigência válida no idioma ${locale}`,
+      ).not.toBeNull();
+      expect(
+        dataTermos,
+        `${caminhoTermos} (${dataTermos}) deve ter a mesma data de vigência que ${caminhoPolitica} (${dataPolitica})`,
+      ).toBe(dataPolitica);
+      expect(
+        dataTermos,
+        `${caminhoTermos} (${dataTermos}) deve coincidir com a data canônica pt-BR (${dataCanonicaAresta})`,
+      ).toBe(dataCanonicaAresta);
+      expect(
+        regexDatasAntigas.test(conteudoTermos),
+        `${caminhoTermos} não deve manter datas antigas de Outubro ou 13/12/2026`,
+      ).toBe(false);
+    }
+
+    const dataCanonicaFixalog = extrairDataVigenciaIso(
+      fs.readFileSync(path.resolve('public/docs/politica-de-privacidade-fixalog.md'), 'utf8'),
+      'pt',
+    );
+    expect(
+      dataCanonicaFixalog,
+      'public/docs/politica-de-privacidade-fixalog.md deve declarar data de vigência válida',
+    ).not.toBeNull();
+
+    for (const locale of ['pt', ...IDIOMAS_TRADUZIDOS_FIXALOG]) {
+      const prefixo = locale === 'pt' ? 'public/docs' : `public/docs/${locale}`;
+      const caminhoTermos = `${prefixo}/termos-de-uso-fixalog.md`;
+      const caminhoPolitica = `${prefixo}/politica-de-privacidade-fixalog.md`;
+      const conteudoTermos = normalizarEol(fs.readFileSync(path.resolve(caminhoTermos), 'utf8'));
+      const conteudoPolitica = normalizarEol(fs.readFileSync(path.resolve(caminhoPolitica), 'utf8'));
+
+      const dataTermos = extrairDataVigenciaIso(conteudoTermos, locale);
+      const dataPolitica = extrairDataVigenciaIso(conteudoPolitica, locale);
+
+      expect(
+        dataTermos,
+        `${caminhoTermos} deve declarar data de vigência válida no idioma ${locale}`,
+      ).not.toBeNull();
+      expect(
+        dataTermos,
+        `${caminhoTermos} (${dataTermos}) deve ter a mesma data de vigência que ${caminhoPolitica} (${dataPolitica})`,
+      ).toBe(dataPolitica);
+      expect(
+        dataTermos,
+        `${caminhoTermos} (${dataTermos}) deve coincidir com a data canônica pt-BR (${dataCanonicaFixalog})`,
+      ).toBe(dataCanonicaFixalog);
+      expect(
+        regexDatasAntigas.test(conteudoTermos),
+        `${caminhoTermos} não deve manter datas antigas de Outubro ou 13/12/2026`,
+      ).toBe(false);
     }
   });
 
