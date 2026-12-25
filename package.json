@@ -13,14 +13,14 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "@sentry/vite-plugin": "^11.9.0",
-    "@vitest/coverage-v8": "^4.1.9",
-    "jsdom": "^29.1.1",
+    "@sentry/vite-plugin": "^11.29.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
     "jsqr": "^1.4.0",
-    "marked": "^18.0.5",
+    "marked": "^18.4.4",
     "qrcode": "^1.5.4",
-    "sharp": "^0.35.4",
-    "vite": "^8.1.0",
-    "vitest": "^4.1.9"
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }
