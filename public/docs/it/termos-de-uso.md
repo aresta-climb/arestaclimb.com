@@ -39,5 +39,5 @@ nostra Informativa sulla Privacy, che spiega come gestiamo la raccolta anonima
 dei dati di utilizzo e i permessi locali del dispositivo. Puoi consultarla
 integralmente leggendo la nostra [Informativa sulla Privacy](#privacy-policy).
 
-**6. Decorrenza:** Questi termini entrano in vigore a partire dal 25 ottobre
+**6. Decorrenza:** Questi termini entrano in vigore a partire dal 24 dicembre
 2026.

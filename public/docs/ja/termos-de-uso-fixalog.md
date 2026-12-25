@@ -18,4 +18,4 @@
 
 **6. プライバシーポリシーと第三者サービス：** ローカル権限および匿名の安定性診断データの取り扱いは、当社の [プライバシーポリシー](#privacy-policy) に厳密に従います。同ポリシーには利用する第三者サービス（[Apple](https://www.apple.com/legal/privacy/)、[Google Play Services](https://policies.google.com/privacy)、[Firebase](https://firebase.google.com/support/privacy)、[Sentry](https://sentry.io/privacy/)、[GitHub](https://docs.github.com/ja/site-policy/privacy-policies/github-general-privacy-statement)、[Supabase](https://supabase.com/privacy)）も記載されています。
 
-**7. 発効日：** 本規約は 2026年10月25日 より発効します。
+**7. 発効日：** 本規約は 2026年12月24日 より発効します。

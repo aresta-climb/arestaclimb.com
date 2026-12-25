@@ -18,4 +18,4 @@ Avant d'utiliser l'application, il est obligatoire de lire et d'accepter intégr
 
 **6. Politique de Confidentialité et Services Tiers :** Le traitement des autorisations locales et des diagnostics anonymes de stabilité suit strictement notre [Politique de Confidentialité](#privacy-policy), où figurent également les politiques des fournisseurs tiers ([Apple](https://www.apple.com/legal/privacy/), [Google Play Services](https://policies.google.com/privacy), [Firebase](https://firebase.google.com/support/privacy), [Sentry](https://sentry.io/privacy/), [GitHub](https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement) et [Supabase](https://supabase.com/privacy)).
 
-**7. Entrée en Vigueur :** Ces conditions entrent en vigueur le 25 octobre 2026.
+**7. Entrée en Vigueur :** Ces conditions entrent en vigueur le 24 décembre 2026.

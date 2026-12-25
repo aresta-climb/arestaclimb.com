@@ -37,4 +37,4 @@ Policy, which explains how we handle anonymous usage data collection and local
 device permissions. You can read it in full in our
 [Privacy Policy](#privacy-policy).
 
-**6. Effective Date:** These terms take effect as of October 25, 2026.
+**6. Effective Date:** These terms take effect as of December 24, 2026.

@@ -18,4 +18,4 @@ Antes de utilizar la aplicación, es obligatorio leer y aceptar íntegramente la
 
 **6. Política de Privacidad y Servicios de Terceros:** El tratamiento de permisos locales, datos del dispositivo y diagnósticos anónimos de estabilidad sigue estrictamente nuestra [Política de Privacidad](#privacy-policy), donde también se listan los proveedores de servicios de terceros ([Apple](https://www.apple.com/legal/privacy/), [Google Play Services](https://policies.google.com/privacy), [Firebase](https://firebase.google.com/support/privacy), [Sentry](https://sentry.io/privacy/), [GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement) y [Supabase](https://supabase.com/privacy)).
 
-**7. Vigencia:** Estos términos entran en vigor el 25 de octubre de 2026.
+**7. Vigencia:** Estos términos entran en vigor el 24 de diciembre de 2026.

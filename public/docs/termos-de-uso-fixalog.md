@@ -16,4 +16,4 @@ Antes de utilizar o aplicativo, é obrigatório ler e concordar integralmente co
 
 **6. Política de Privacidade e Serviços de Terceiros:** O tratamento das permissões locais, dados de dispositivo e diagnósticos anônimos de estabilidade (como Firebase Crashlytics e Sentry) segue estritamente a nossa [Política de Privacidade](/politica-de-privacidade-fixalog), onde também estão listadas as políticas de privacidade dos provedores de serviços de terceiros utilizados ([Apple](https://www.apple.com/legal/privacy/), [Google Play Services](https://policies.google.com/privacy), [Firebase](https://firebase.google.com/support/privacy), [Sentry](https://sentry.io/privacy/), [GitHub](https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement) e [Supabase](https://supabase.com/privacy)).
 
-**7. Vigência:** Estes termos entram em vigor a partir de 25 de Outubro de 2026.
+**7. Vigência:** Estes termos entram em vigor a partir de 24 de Dezembro de 2026.

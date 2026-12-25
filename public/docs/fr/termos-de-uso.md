@@ -41,5 +41,5 @@ gérons la collecte anonyme des données d'utilisation et les autorisations
 locales. Vous pouvez la consulter intégralement dans notre
 [Politique de confidentialité](#privacy-policy).
 
-**6. Entrée en vigueur :** Ces conditions entrent en vigueur à compter du 25
-octobre 2026.
+**6. Entrée en vigueur :** Ces conditions entrent en vigueur à compter du 24
+décembre 2026.

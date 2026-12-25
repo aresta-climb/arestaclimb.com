@@ -18,4 +18,4 @@
 
 **6. سياسة الخصوصية وخدمات الطرف الثالث:** تخضع معالجة الأذونات المحلية وتشخيصات الاستقرار المجهولة بشكل صارم لـ [سياسة الخصوصية](#privacy-policy) الخاصة بنا، والتي تتضمن أيضاً سياسات مزودي خدمات الطرف الثالث ([Apple](https://www.apple.com/legal/privacy/)، [Google Play Services](https://policies.google.com/privacy)، [Firebase](https://firebase.google.com/support/privacy)، [Sentry](https://sentry.io/privacy/)، [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) و [Supabase](https://supabase.com/privacy)).
 
-**7. تاريخ السريان:** تسري هذه الشروط اعتباراً من 25 أكتوبر 2026.
+**7. تاريخ السريان:** تسري هذه الشروط اعتباراً من 24 ديسمبر 2026.
