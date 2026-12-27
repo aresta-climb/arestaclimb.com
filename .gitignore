@@ -28,3 +28,5 @@ scratch
 coverage
 test-results
 playwright-report
+reports/
+.stryker-tmp/
