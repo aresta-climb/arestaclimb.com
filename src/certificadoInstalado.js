@@ -103,7 +103,7 @@ export function configurarCertificadoInstalado(opcoes = {}) {
  * @param {object} [opcoes]
  */
 export function iniciarCertificadoInstalado(documento = document, opcoes = {}) {
-  if (!documento) return;
+  if (!documento || !documento.getElementById('loading-state')) return;
   if (documento.readyState === 'loading') {
     documento.addEventListener('DOMContentLoaded', () =>
       configurarCertificadoInstalado({ ...opcoes, doc: documento }),

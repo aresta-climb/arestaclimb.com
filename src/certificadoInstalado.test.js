@@ -46,7 +46,11 @@ describe('certificadoInstalado.js — Validação de Instalação do Certificado
     expect(res2.estado).toBe('redirecionado');
     expect(nav2.substituicoes).toEqual([URL_REDIRECIONAMENTO_PADRAO]);
 
-    expect(processarParametrosCertificado().estado).toBe('redirecionado');
+    expect(
+      processarParametrosCertificado({
+        search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
+      }).estado,
+    ).toBe('sucesso');
     expect(THUMBPRINTS_VALIDOS.has(HASH_TESTE_VALIDA)).toBe(true);
   });
 
@@ -144,10 +148,20 @@ describe('certificadoInstalado.js — Validação de Instalação do Certificado
     expect(configurarCertificadoInstalado({ win: nav.janela }).estado).toBe('sucesso');
     expect(
       configurarCertificadoInstalado({
+        search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
+        alvoGlobalErros: alvoErros,
+      }).estado,
+    ).toBe('sucesso');
+    expect(
+      configurarCertificadoInstalado({
         win: nav.janela,
         search: '?origem=instalador&thumbprint=outro',
       }).estado,
     ).toBe('erro');
+    iniciarCertificadoInstalado(document, {
+      win: nav.janela,
+      alvoGlobalErros: alvoErros,
+    });
     iniciarCertificadoInstalado(null);
   });
 });
