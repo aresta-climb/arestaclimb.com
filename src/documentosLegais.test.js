@@ -116,7 +116,6 @@ function extrairDataVigenciaIso(conteudo, locale) {
 }
 
 const IDIOMAS_TRADUZIDOS_ARESTA = IDIOMAS_OFICIAIS_ARESTA.filter((locale) => locale !== 'pt');
-const IDIOMAS_TRADUZIDOS_FIXALOG = ['en', 'es', 'fr', 'de', 'ar', 'ja'];
 
 const AVISOS_PREVALENCIA_PT_BR = {
   en: 'This translation is provided for reference purposes only. The official and legally binding version is the Brazilian Portuguese (pt-BR) original.',
@@ -143,7 +142,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     'public/docs/politica-de-privacidade-editor.md',
     'public/docs/politica-de-privacidade-fixalog.md',
     ...politicasArestaLocalizadas,
-    ...IDIOMAS_TRADUZIDOS_FIXALOG.map(
+    ...IDIOMAS_TRADUZIDOS_ARESTA.map(
       (locale) => `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
     ),
   ];
@@ -169,10 +168,10 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     { descricao: 'identificadores internos da PEA-0036 (colunas, RPCs, funções ou rotas)', regex: /\bexclusao_agendada_em\b|\bidioma_preferido\b|\bagendar_exclusao_minha_conta\b|\bcancelar_exclusao_minha_conta\b|\bpurgar_conta_agendada\b|processar-exclusoes-agendadas|\bpg_cron\b|\/rest\/v1\/|\/functions\/v1\//i },
   ];
 
-  it('idiomas dos documentos legais do Aresta Climb devem manter paridade exata 1:1 com IDIOMAS_OFICIAIS_ARESTA de aresta_api', () => {
+  it('idiomas dos documentos legais do Aresta Climb e do Fixalog devem manter paridade exata 1:1 com IDIOMAS_OFICIAIS_ARESTA de aresta_api', () => {
     expect(IDIOMAS_OFICIAIS_ARESTA[0]).toBe('pt');
-    const pastasLocalizadasComPolitica = fs
-      .readdirSync(path.resolve('public/docs'), { withFileTypes: true })
+    const entradasDocs = fs.readdirSync(path.resolve('public/docs'), { withFileTypes: true });
+    const pastasLocalizadasComPoliticaAresta = entradasDocs
       .filter(
         (entrada) =>
           entrada.isDirectory() &&
@@ -180,7 +179,18 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       )
       .map((entrada) => entrada.name)
       .sort();
-    expect(pastasLocalizadasComPolitica).toEqual([...IDIOMAS_TRADUZIDOS_ARESTA].sort());
+    const pastasLocalizadasComPoliticaFixalog = entradasDocs
+      .filter(
+        (entrada) =>
+          entrada.isDirectory() &&
+          fs.existsSync(
+            path.resolve('public/docs', entrada.name, 'politica-de-privacidade-fixalog.md'),
+          ),
+      )
+      .map((entrada) => entrada.name)
+      .sort();
+    expect(pastasLocalizadasComPoliticaAresta).toEqual([...IDIOMAS_TRADUZIDOS_ARESTA].sort());
+    expect(pastasLocalizadasComPoliticaFixalog).toEqual([...IDIOMAS_TRADUZIDOS_ARESTA].sort());
     expect(Object.keys(AVISOS_PREVALENCIA_PT_BR).sort()).toEqual(
       [...IDIOMAS_TRADUZIDOS_ARESTA].sort(),
     );
@@ -221,25 +231,30 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('as versões traduzidas da política do Fixalog devem estar sincronizadas e não desatualizadas em Outubro de 2026', () => {
-    const traducoesFixalog = IDIOMAS_TRADUZIDOS_FIXALOG.map(
+  it('as versões traduzidas da política do Fixalog devem estar sincronizadas e sem datas antigas', () => {
+    const traducoesFixalog = IDIOMAS_TRADUZIDOS_ARESTA.map(
       (locale) => `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
     );
 
     for (const caminhoRelativo of traducoesFixalog) {
       const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
       expect(
-        /25\s+(?:de\s+Outubro|de\s+octubre|octobre|\.\s*Oktober|أكتوبر)|October\s+25|2026年10月25日/i.test(
-          conteudo,
-        ),
-        `${caminhoRelativo} ainda contém data antiga de Outubro de 2026`,
+        regexDatasAntigas.test(conteudo),
+        `${caminhoRelativo} ainda contém data antiga de Outubro ou 13/12/2026`,
       ).toBe(false);
     }
   });
 
-  it('termos-de-uso.md canônico (pt-BR na raiz) deve preservar o link para a Política de Privacidade e não duplicar pasta pt/', () => {
-    const conteudo = fs.readFileSync(path.resolve('public/docs/termos-de-uso.md'), 'utf8');
-    expect(conteudo).toContain('[Política de Privacidade](/politica-de-privacidade)');
+  it('termos canônicos (pt-BR na raiz) devem preservar os links web para as Políticas de Privacidade e não duplicar pasta pt/', () => {
+    const conteudoAresta = fs.readFileSync(path.resolve('public/docs/termos-de-uso.md'), 'utf8');
+    expect(conteudoAresta).toContain('[Política de Privacidade](/politica-de-privacidade)');
+    const conteudoFixalog = fs.readFileSync(
+      path.resolve('public/docs/termos-de-uso-fixalog.md'),
+      'utf8',
+    );
+    expect(conteudoFixalog).toContain(
+      '[Política de Privacidade](/politica-de-privacidade-fixalog)',
+    );
     expect(
       fs.existsSync(path.resolve('public/docs/pt')),
       'Pasta duplicada public/docs/pt não deve existir; a raiz é o pt-BR canônico',
@@ -249,18 +264,12 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
   it('todos os documentos legais não-português (Aresta e Fixalog) devem conter o aviso de prevalência da versão original em pt-BR', () => {
     for (const locale of IDIOMAS_TRADUZIDOS_ARESTA) {
       const avisoEsperado = AVISOS_PREVALENCIA_PT_BR[locale];
-      for (const arquivo of ['termos-de-uso.md', 'politica-de-privacidade.md']) {
-        const caminhoRelativo = `public/docs/${locale}/${arquivo}`;
-        const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
-        expect(
-          conteudo,
-          `${caminhoRelativo} deve conter o aviso de prevalência da versão original em pt-BR`,
-        ).toContain(avisoEsperado);
-      }
-    }
-    for (const locale of IDIOMAS_TRADUZIDOS_FIXALOG) {
-      const avisoEsperado = AVISOS_PREVALENCIA_PT_BR[locale];
-      for (const arquivo of ['termos-de-uso-fixalog.md', 'politica-de-privacidade-fixalog.md']) {
+      for (const arquivo of [
+        'termos-de-uso.md',
+        'politica-de-privacidade.md',
+        'termos-de-uso-fixalog.md',
+        'politica-de-privacidade-fixalog.md',
+      ]) {
         const caminhoRelativo = `public/docs/${locale}/${arquivo}`;
         const conteudo = fs.readFileSync(path.resolve(caminhoRelativo), 'utf8');
         expect(
@@ -271,8 +280,14 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('todos os 8 termos de uso traduzidos do Aresta Climb devem existir e usar a âncora canônica (#privacy-policy)', () => {
-    for (const caminhoRelativo of termosArestaLocalizados) {
+  it('todos os 8 termos de uso traduzidos do Aresta Climb e os 8 do Fixalog devem existir e usar a âncora canônica (#privacy-policy)', () => {
+    const termosTraduzidosTodos = [
+      ...termosArestaLocalizados,
+      ...IDIOMAS_TRADUZIDOS_ARESTA.map(
+        (locale) => `public/docs/${locale}/termos-de-uso-fixalog.md`,
+      ),
+    ];
+    for (const caminhoRelativo of termosTraduzidosTodos) {
       const caminhoAbsoluto = path.resolve(caminhoRelativo);
       expect(fs.existsSync(caminhoAbsoluto), `Arquivo ausente: ${caminhoRelativo}`).toBe(true);
       const conteudo = fs.readFileSync(caminhoAbsoluto, 'utf8');
@@ -283,12 +298,12 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       ).toContain('(#privacy-policy)');
       expect(
         conteudo,
-        `${caminhoRelativo} não deve manter o link web (/politica-de-privacidade)`,
-      ).not.toContain('(/politica-de-privacidade)');
+        `${caminhoRelativo} não deve manter link relativo web (/politica-de-privacidade*)`,
+      ).not.toContain('(/politica-de-privacidade');
     }
   });
 
-  it('todos os 9 termos de uso do Aresta Climb devem preservar as 6 cláusulas e todos os 7 do Fixalog as 7 cláusulas', () => {
+  it('todos os 9 termos de uso do Aresta Climb devem preservar as 6 cláusulas e todos os 9 do Fixalog as 7 cláusulas', () => {
     const termosArestaTodos = [
       'public/docs/termos-de-uso.md',
       ...termosArestaLocalizados,
@@ -305,7 +320,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
 
     const termosFixalogTodos = [
       'public/docs/termos-de-uso-fixalog.md',
-      ...IDIOMAS_TRADUZIDOS_FIXALOG.map(
+      ...IDIOMAS_TRADUZIDOS_ARESTA.map(
         (locale) => `public/docs/${locale}/termos-de-uso-fixalog.md`,
       ),
     ];
@@ -367,7 +382,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       'public/docs/politica-de-privacidade-fixalog.md deve declarar data de vigência válida',
     ).not.toBeNull();
 
-    for (const locale of ['pt', ...IDIOMAS_TRADUZIDOS_FIXALOG]) {
+    for (const locale of IDIOMAS_OFICIAIS_ARESTA) {
       const prefixo = locale === 'pt' ? 'public/docs' : `public/docs/${locale}`;
       const caminhoTermos = `${prefixo}/termos-de-uso-fixalog.md`;
       const caminhoPolitica = `${prefixo}/politica-de-privacidade-fixalog.md`;
@@ -449,7 +464,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
   ];
   const politicasFixalogTodas = [
     { locale: 'pt', caminho: 'public/docs/politica-de-privacidade-fixalog.md' },
-    ...IDIOMAS_TRADUZIDOS_FIXALOG.map((locale) => ({
+    ...IDIOMAS_TRADUZIDOS_ARESTA.map((locale) => ({
       locale,
       caminho: `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
     })),
@@ -460,7 +475,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     { locale: 'pt', caminho: 'public/docs/politica-de-privacidade-editor.md' },
   ];
 
-  it('todas as 17 políticas de privacidade (incluindo raízes pt-BR) devem registrar vigência de 24 de Dezembro de 2026 sem datas antigas', () => {
+  it('todas as 19 políticas de privacidade (incluindo raízes pt-BR) devem registrar vigência de 24 de Dezembro de 2026 sem datas antigas', () => {
     for (const { caminho } of politicasComLocale) {
       const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
       expect(
@@ -474,7 +489,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('todas as 17 políticas de privacidade devem documentar o prazo de carência reversível de 7 dias no respectivo idioma', () => {
+  it('todas as 19 políticas de privacidade devem documentar o prazo de carência reversível de 7 dias no respectivo idioma', () => {
     for (const { locale, caminho } of politicasComLocale) {
       const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
       expect(
@@ -484,7 +499,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('todas as 17 políticas de privacidade devem manter contato oficial, lista de terceiros compatível por produto (incluindo Resend) e contagem de seções alinhada à raiz', () => {
+  it('todas as 19 políticas de privacidade devem manter contato oficial, lista de terceiros compatível por produto (incluindo Resend) e contagem de seções alinhada à raiz', () => {
     const totalSecoesAresta = (
       normalizarEol(fs.readFileSync(path.resolve('public/docs/politica-de-privacidade.md'), 'utf8')).match(
         /^##\s+/gm,
