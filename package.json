@@ -10,9 +10,13 @@
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "test:coverage": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "validate:dist": "node scripts/validarDist.mjs",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@sentry/vite-plugin": "^11.29.0",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",

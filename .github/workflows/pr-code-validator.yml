@@ -40,3 +40,12 @@ jobs:
 
       - name: Validar Build Estático de Produção (Vite SSG + Sitemap)
         run: npx vite build
+
+      - name: Validar Integridade Pós-Build do Artefato dist/
+        run: npm run validate:dist
+
+      - name: Instalar Chromium para Smoke E2E (Playwright)
+        run: npx playwright install --with-deps chromium
+
+      - name: Executar Smoke E2E com CSP Real e Acessibilidade (Playwright)
+        run: npm run test:e2e

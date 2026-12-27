@@ -297,16 +297,21 @@ a {
   letter-spacing: 0.06em;
   padding: 2px 7px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent-deep);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   font-weight: 700;
   margin-left: 4px;
   transition: all 0.2s ease;
 }
 
+html[data-theme="dark"] .tab-badge-recomended {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  color: #ffd9d1;
+}
+
 .platform-tab-btn.active .tab-badge-recomended {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(0, 0, 0, 0.28);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.35);
 }

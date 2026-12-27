@@ -10,7 +10,7 @@
   --surface: #faf8f2;
   --surface-2: #e6e0d5;
   --text: #1d1c19;
-  --muted: #6c675f;
+  --muted: #59544d;
   --line: #d6cfc2;
   --accent: #b53e29;
   --accent-2: #9d2e1b;
@@ -221,14 +221,14 @@ img {
 }
 
 .btn-whatsapp {
-  background: #25D366;
+  background: #137c3b;
   color: #ffffff;
-  border-color: #25D366;
-  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.25);
+  border-color: #137c3b;
+  box-shadow: 0 4px 18px rgba(19, 124, 59, 0.25);
 }
 
 .btn-whatsapp:hover {
-  background: #20BA5A;
+  background: #0f6730;
 }
 
 .store-badge-group {
@@ -810,7 +810,7 @@ html[data-theme="dark"] .section-offline {
 }
 
 .gov-node.accent small {
-  color: #f8ded9;
+  color: #ffffff;
 }
 
 /* ==========================================================================
