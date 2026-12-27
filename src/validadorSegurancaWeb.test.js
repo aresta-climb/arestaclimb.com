@@ -96,8 +96,8 @@ describe('validadorSegurancaWeb.js — Auditoria de CSP, _headers, _redirects, .
       expect(erros.some((e) => e.includes('object-src'))).toBe(true);
       expect(erros.some((e) => e.includes('base-uri'))).toBe(true);
       expect(erros.some((e) => e.includes('frame-ancestors'))).toBe(true);
-      expect(erros.some((e) => e.includes('https://analytics.arestaclimb.com'))).toBe(true);
-      expect(erros.some((e) => e.includes('https://*.ingest.us.sentry.io'))).toBe(true);
+      expect(erros).toContain('CSP: connect-src deve incluir https://analytics.arestaclimb.com');
+      expect(erros).toContain('CSP: connect-src deve incluir https://*.ingest.us.sentry.io');
 
       const errosSemCsp = validarCabecalhosSeguranca('/*\n  X-Frame-Options: DENY\n', dir);
       expect(errosSemCsp.some((e) => e.includes('Content-Security-Policy ausente'))).toBe(true);
