@@ -2,23 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * Lista fechada e transitória dos arquivos de teste legados que ainda utilizam
- * mocks/spies/mutações globais e serão integralmente saneados no PR 2.
- * Qualquer arquivo novo ou fora desta lista falha imediatamente o CI; entradas
- * já limpas também falham para garantir redução monotônica até zero.
+ * Lista fechada de débito legado — mantida permanentemente vazia (`[]`) após o
+ * saneamento integral da suíte de testes de `arestaclimb.com`.
  */
-export const LISTA_DEBITO_LEGADO_TESTES = [
-  'appFallback.test.js',
-  'appRedirect.test.js',
-  'certificadoInstalado.test.js',
-  'editor.test.js',
-  'landing.test.js',
-  'main.test.js',
-  'markdownRenderer.test.js',
-  'notFound.test.js',
-  'telemetry.test.js',
-  'vitePlugin404.test.js',
-];
+export const LISTA_DEBITO_LEGADO_TESTES = [];
 
 const REGEX_IMPORT_FAKE =
   /(?:import|export)\s+[\s\S]*?from\s+['"]([^'"]*(?:fakes\/|Fake\.js))['"]/g;

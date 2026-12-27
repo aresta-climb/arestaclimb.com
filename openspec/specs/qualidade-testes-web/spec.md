@@ -7,11 +7,15 @@ Garantir conformidade executável dos testes de `arestaclimb.com` com o `AGENTS.
 ## Requirements
 
 ### Requirement: Thresholds Efetivos de Cobertura no Vitest
-O repositório SHALL declarar os limites de cobertura sob `coverage.thresholds` em um único arquivo de configuração (`vitest.config.js`), removendo a duplicação no `vite.config.js`, de modo que o Vitest falhe o build sempre que a cobertura cair abaixo do piso definido e exija 100% em todos os novos módulos de guardrail e Fakes.
+O repositório SHALL declarar os limites de cobertura sob `coverage.thresholds` em `vitest.config.js` exigindo 100% de linhas, funções, branches e statements em todos os módulos sob `src/**/*.js`, sem lista de exclusão (`exclude`) de módulos de entrada.
 
 #### Scenario: Falha automática quando cobertura de guardrail ou Fake cair abaixo de 100%
 - **WHEN** `vitest run --coverage` é executado sobre a suíte do repositório
-- **THEN** o Vitest aplica `coverage.thresholds` com 100% de linhas, funções, branches e statements em `src/validadorArquiteturaTestes.js` e `src/fakes/**/*.js`, além de piso anti-regressão global em `src/**/*.js`, falhando o comando com código de saída diferente de zero em caso de queda
+- **THEN** o Vitest aplica `coverage.thresholds` com 100% de linhas, funções, branches e statements em `src/validadorArquiteturaTestes.js` e `src/fakes/**/*.js`, falhando o comando com código de saída diferente de zero em caso de queda
+
+#### Scenario: Build de testes falha se qualquer métrica global cair abaixo de 100%
+- **WHEN** `vitest run --coverage` é executado sobre a suíte completa de `src/**/*.js`
+- **THEN** o Vitest exige 100% de linhas, funções, branches e statements globalmente (incluindo `src/principalDocumentos.js`), falhando o comando com código de saída diferente de zero se qualquer ramo ou linha ficar descoberto
 
 ### Requirement: Bloqueio Arquitetural de Imports Test-Only em Produção
 O repositório MUST executar um teste arquitetural automatizado que rejeite qualquer arquivo de produção em `src/` que importe módulos de `src/fakes/` ou arquivos `*Fake.js`.
@@ -32,15 +36,19 @@ O validador arquitetural SHALL verificar que todo arquivo `.js` em `src/` (produ
 - **THEN** o validador arquitetural reporta o arquivo ausente e falha o teste
 
 ### Requirement: Proibição de Mocks, Spies e Mutações Globais Ad-Hoc nos Testes
-O validador arquitetural MUST detectar e bloquear o uso de `vi.mock`, `vi.doMock`, `vi.spyOn`, `vi.fn`, `vi.stubGlobal`, atribuições a `global.fetch`/`globalThis.fetch` e `delete window.location` nos arquivos `*.test.js`, admitindo apenas uma lista explícita e fechada de débitos legados durante a transição entre PRs.
+O validador arquitetural MUST detectar e bloquear qualquer uso de `vi.mock`, `vi.doMock`, `vi.spyOn`, `vi.fn`, `vi.stubGlobal`, atribuições a `global.fetch`/`globalThis.fetch` e `delete window.location` em todos os arquivos `*.test.js` de `src/`, mantendo a lista de débito legado vazia (`[]`).
 
 #### Scenario: Novo teste com `vi.mock`, `vi.spyOn` ou `vi.fn` falha o CI
-- **WHEN** um arquivo `*.test.js` fora da lista fechada de débito legado utiliza `vi.mock`, `vi.doMock`, `vi.spyOn`, `vi.fn`, `vi.stubGlobal`, mutação global de `fetch` ou `delete window.location`
+- **WHEN** um arquivo `*.test.js` utiliza `vi.mock`, `vi.doMock`, `vi.spyOn`, `vi.fn`, `vi.stubGlobal`, mutação global de `fetch` ou `delete window.location`
 - **THEN** o validador arquitetural reporta o arquivo, a linha e o padrão proibido e falha a suíte de testes
 
 #### Scenario: Entrada obsoleta na lista de débito legado é denunciada
-- **WHEN** um arquivo listado na lista de débito legado não existe mais ou já eliminou todas as violações proibidas
-- **THEN** o validador arquitetural alerta para remoção da entrada, impedindo que a lista cresça ou permaneça estagnada
+- **WHEN** um arquivo listado na lista de débito legado não existe mais ou não possui violações proibidas
+- **THEN** o validador arquitetural alerta para remoção da entrada, mantendo `LISTA_DEBITO_LEGADO_TESTES` vazia (`[]`)
+
+#### Scenario: Qualquer teste com mock, spy ou mutação global falha o CI sem exceções
+- **WHEN** o validador arquitetural audita o diretório `src/` real do repositório
+- **THEN** nenhuma exceção legada é admitida e todas as violações de mock, spy ou mutação global são bloqueadas imediatamente
 
 ### Requirement: Bibliotecas Test-Only de Fakes Determinísticos na Borda do Navegador
 O repositório SHALL disponibilizar bibliotecas `test-only` em `src/fakes/` para fronteiras externas (`FetchFake`, `NavegacaoFake`, `UmamiFake` e `AmbienteNavegadorFake`), cada qual com contrato fiel à borda real, suporte a injeção determinística de falhas e seu próprio arquivo `*.test.js` espelhado com 100% de cobertura.

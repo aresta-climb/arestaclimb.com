@@ -1,17 +1,16 @@
-import { describe, it, expect, beforeEach, vi, afterEach } from "vitest";
+import { describe, it, expect, beforeEach } from 'vitest';
 import {
   THUMBPRINTS_VALIDOS,
   URL_REDIRECIONAMENTO_PADRAO,
   processarParametrosCertificado,
-  setupCertificadoInstalado,
-  initCertificadoInstalado,
-} from "./certificadoInstalado.js";
+  configurarCertificadoInstalado,
+  iniciarCertificadoInstalado,
+} from './certificadoInstalado.js';
+import { criarNavegacaoFake, criarDocumentoCicloVidaFake } from './fakes/navegacaoFake.js';
 
-const HASH_TESTE_VALIDA = "07cb2e37f8492a84ab3c62961635074c11053a6a075aad025da2ab6d76fad068";
+const HASH_TESTE_VALIDA = '07cb2e37f8492a84ab3c62961635074c11053a6a075aad025da2ab6d76fad068';
 
-describe("certificadoInstalado.js - Validação de Instalação do Certificado Beta", () => {
-  let mockLocation;
-
+describe('certificadoInstalado.js — Validação de Instalação do Certificado Beta', () => {
   beforeEach(() => {
     document.body.innerHTML = `
       <div id="loading-state" style="display: block;">Verificando...</div>
@@ -24,222 +23,131 @@ describe("certificadoInstalado.js - Validação de Instalação do Certificado B
         <a id="btn-voltar-instrucoes" href="#">Voltar</a>
       </div>
     `;
-
-    mockLocation = {
-      replace: vi.fn(),
-      href: "",
-      search: "",
-    };
   });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it("deve redirecionar para /editor/beta quando chamada sem parâmetros", () => {
-    const resultado = processarParametrosCertificado({
-      search: "",
+  it('redireciona via NavegacaoFake quando chamada sem parâmetros ou com origem inválida', () => {
+    const nav1 = criarNavegacaoFake();
+    const res1 = processarParametrosCertificado({
+      search: '',
       doc: document,
-      win: { location: mockLocation },
+      win: nav1.janela,
       thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
     });
+    expect(res1.estado).toBe('redirecionado');
+    expect(nav1.substituicoes).toEqual([URL_REDIRECIONAMENTO_PADRAO]);
 
-    expect(resultado.estado).toBe("redirecionado");
-    expect(mockLocation.replace).toHaveBeenCalledWith(URL_REDIRECIONAMENTO_PADRAO);
-    expect(document.getElementById("success-state").style.display).toBe("none");
-    expect(document.getElementById("error-state").style.display).toBe("none");
-  });
-
-  it("deve redirecionar para /editor/beta se o parâmetro origem for diferente de 'instalador'", () => {
-    const resultado = processarParametrosCertificado({
+    const nav2 = criarNavegacaoFake();
+    const res2 = processarParametrosCertificado({
       search: `?origem=manual&thumbprint=${HASH_TESTE_VALIDA}`,
       doc: document,
-      win: { location: mockLocation },
+      win: nav2.janela,
       thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
     });
+    expect(res2.estado).toBe('redirecionado');
+    expect(nav2.substituicoes).toEqual([URL_REDIRECIONAMENTO_PADRAO]);
 
-    expect(resultado.estado).toBe("redirecionado");
-    expect(mockLocation.replace).toHaveBeenCalledWith(URL_REDIRECIONAMENTO_PADRAO);
+    expect(processarParametrosCertificado().estado).toBe('redirecionado');
+    expect(THUMBPRINTS_VALIDOS.has(HASH_TESTE_VALIDA)).toBe(true);
   });
 
-  it("deve exibir o estado de sucesso quando origem=instalador e o thumbprint for válido (minúsculo)", () => {
-    const resultado = processarParametrosCertificado({
-      search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
+  it('exibe estado de sucesso para thumbprint válido (minúsculo e maiúsculo)', () => {
+    const nav = criarNavegacaoFake();
+    const res = processarParametrosCertificado({
+      search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA.toUpperCase()}`,
       doc: document,
-      win: { location: mockLocation },
+      win: nav.janela,
       thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
     });
 
-    expect(resultado.estado).toBe("sucesso");
-    expect(resultado.thumbprint).toBe(HASH_TESTE_VALIDA);
-    expect(mockLocation.replace).not.toHaveBeenCalled();
-
-    const successEl = document.getElementById("success-state");
-    const errorEl = document.getElementById("error-state");
-    const loadingEl = document.getElementById("loading-state");
-
-    expect(loadingEl.style.display).toBe("none");
-    expect(successEl.style.display).toBe("block");
-    expect(errorEl.style.display).toBe("none");
-
-    expect(document.getElementById("cert-thumbprint-display").textContent).toContain(HASH_TESTE_VALIDA);
+    expect(res).toEqual({ estado: 'sucesso', thumbprint: HASH_TESTE_VALIDA });
+    expect(nav.substituicoes).toEqual([]);
+    expect(document.getElementById('loading-state').style.display).toBe('none');
+    expect(document.getElementById('success-state').style.display).toBe('block');
+    expect(document.getElementById('error-state').style.display).toBe('none');
+    expect(document.getElementById('cert-thumbprint-display').textContent).toBe(HASH_TESTE_VALIDA);
   });
 
-  it("deve exibir o estado de sucesso de forma case-insensitive (maiúsculo)", () => {
-    const hashMaiuscula = HASH_TESTE_VALIDA.toUpperCase();
-    const resultado = processarParametrosCertificado({
-      search: `?origem=instalador&thumbprint=${hashMaiuscula}`,
-      doc: document,
-      win: { location: mockLocation },
-      thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
-    });
-
-    expect(resultado.estado).toBe("sucesso");
-    expect(resultado.thumbprint).toBe(HASH_TESTE_VALIDA);
-    expect(document.getElementById("success-state").style.display).toBe("block");
-  });
-
-  it("deve exibir o estado de erro quando origem=instalador e o thumbprint for inválido ou divergente", () => {
-    const hashInvalida = "deadbeef1234567890abcdefdeadbeef1234567890abcdefdeadbeef12345678";
-    const resultado = processarParametrosCertificado({
+  it('exibe estado de erro quando thumbprint é divergente ou ausente', () => {
+    const nav = criarNavegacaoFake();
+    const hashInvalida = 'deadbeef';
+    const res1 = processarParametrosCertificado({
       search: `?origem=instalador&thumbprint=${hashInvalida}`,
       doc: document,
-      win: { location: mockLocation },
+      win: nav.janela,
       thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
     });
+    expect(res1).toEqual({ estado: 'erro', thumbprint: hashInvalida });
+    expect(document.getElementById('error-state').style.display).toBe('block');
+    expect(document.getElementById('error-thumbprint-display').textContent).toBe(hashInvalida);
 
-    expect(resultado.estado).toBe("erro");
-    expect(resultado.thumbprint).toBe(hashInvalida);
-    expect(mockLocation.replace).not.toHaveBeenCalled();
-
-    const successEl = document.getElementById("success-state");
-    const errorEl = document.getElementById("error-state");
-    const loadingEl = document.getElementById("loading-state");
-
-    expect(loadingEl.style.display).toBe("none");
-    expect(successEl.style.display).toBe("none");
-    expect(errorEl.style.display).toBe("block");
-
-    expect(document.getElementById("error-thumbprint-display").textContent).toContain(hashInvalida);
-  });
-
-  it("deve exibir o estado de erro quando origem=instalador mas o thumbprint estiver ausente", () => {
-    const resultado = processarParametrosCertificado({
-      search: "?origem=instalador",
+    const res2 = processarParametrosCertificado({
+      search: '?origem=instalador',
       doc: document,
-      win: { location: mockLocation },
+      win: nav.janela,
       thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
     });
-
-    expect(resultado.estado).toBe("erro");
-    expect(resultado.thumbprint).toBe("");
-    expect(document.getElementById("error-state").style.display).toBe("block");
-    expect(document.getElementById("success-state").style.display).toBe("none");
+    expect(res2).toEqual({ estado: 'erro', thumbprint: '' });
+    expect(document.getElementById('error-thumbprint-display').textContent).toContain('nenhuma');
   });
 
-  it("deve inicializar o setupCertificadoInstalado com o ambiente global padrão", () => {
-    delete window.location;
-    window.location = {
+  it('lida com elementos opcionais ausentes, doc/win nulos e ciclo DOMContentLoaded', () => {
+    document.body.innerHTML = '<div>Sem elementos</div>';
+    const nav = criarNavegacaoFake({
       search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
-      replace: vi.fn(),
-      href: "",
-    };
-
-    const resultado = setupCertificadoInstalado({
-      thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
     });
-    expect(resultado.estado).toBe("sucesso");
-  });
+    expect(
+      processarParametrosCertificado({
+        search: nav.location.search,
+        doc: document,
+        win: nav.janela,
+      }).estado,
+    ).toBe('sucesso');
+    expect(
+      processarParametrosCertificado({
+        search: '?origem=instalador&thumbprint=invalido',
+        doc: document,
+        win: nav.janela,
+      }).estado,
+    ).toBe('erro');
+    expect(processarParametrosCertificado({ search: '', doc: null, win: null }).estado).toBe(
+      'redirecionado',
+    );
+    expect(
+      processarParametrosCertificado({
+        search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
+        doc: null,
+        win: null,
+      }).estado,
+    ).toBe('sucesso');
 
-  it("deve executar o setup ao disparar DOMContentLoaded", () => {
-    delete window.location;
-    window.location = {
-      search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
-      replace: vi.fn(),
-      href: "",
-    };
-
-    Object.defineProperty(document, "readyState", { value: "loading", configurable: true });
-    initCertificadoInstalado();
-
-    document.dispatchEvent(new Event("DOMContentLoaded"));
-    expect(document.getElementById("success-state").style.display).toBe("block");
-
-    Object.defineProperty(document, "readyState", { value: "complete", configurable: true });
-  });
-
-  it("deve lidar com ausência de elementos opcionais no documento sem lançar erro", () => {
-    document.body.innerHTML = `<div>Sem elementos esperados</div>`;
-    const resultado = processarParametrosCertificado({
-      search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
-      doc: document,
-      win: { location: mockLocation },
-      thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
-    });
-    expect(resultado.estado).toBe("sucesso");
-
-    const resultadoErro = processarParametrosCertificado({
-      search: `?origem=instalador&thumbprint=invalido`,
-      doc: document,
-      win: { location: mockLocation },
-      thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
-    });
-    expect(resultadoErro.estado).toBe("erro");
-  });
-
-  it("deve lidar com doc e win nulos de forma graciosa", () => {
-    const resultado = processarParametrosCertificado({
-      search: "",
-      doc: null,
-      win: null,
-    });
-    expect(resultado.estado).toBe("redirecionado");
-
-    const resultadoSucesso = processarParametrosCertificado({
-      search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
-      doc: null,
-      win: null,
-      thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
-    });
-    expect(resultadoSucesso.estado).toBe("sucesso");
-  });
-
-  it("deve executar com parâmetros padrão ao chamar processarParametrosCertificado sem argumentos", () => {
-    delete window.location;
-    window.location = {
-      search: "",
-      replace: vi.fn(),
-      href: "",
-    };
-
-    const resultado = processarParametrosCertificado();
-    expect(resultado.estado).toBe("redirecionado");
-    expect(window.location.replace).toHaveBeenCalledWith(URL_REDIRECIONAMENTO_PADRAO);
-  });
-
-  it("deve executar setup diretamente se document.readyState não for 'loading'", () => {
-    delete window.location;
-    window.location = {
-      search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
-      replace: vi.fn(),
-      href: "",
-    };
-
-    Object.defineProperty(document, "readyState", { value: "complete", configurable: true });
-    initCertificadoInstalado();
-
-    expect(document.getElementById("success-state").style.display).toBe("block");
-  });
-
-  it("deve inicializar o monitoramento de erros Sentry no alvo global", () => {
+    document.body.innerHTML = `
+      <div id="loading-state"></div>
+      <div id="success-state" style="display:none;"></div>
+      <div id="error-state" style="display:none;"></div>
+    `;
+    const docLoading = criarDocumentoCicloVidaFake(document, 'loading');
     const eventos = [];
-    const mockAlvo = {
+    const alvoErros = {
       addEventListener: (tipo) => eventos.push(tipo),
       removeEventListener: () => {},
     };
+    iniciarCertificadoInstalado(docLoading.documento, {
+      win: nav.janela,
+      alvoGlobalErros: alvoErros,
+    });
+    expect(docLoading.ouvintesRegistrados('DOMContentLoaded')).toBe(1);
+    docLoading.disparar('DOMContentLoaded');
+    expect(document.getElementById('success-state').style.display).toBe('block');
+    expect(eventos).toContain('error');
+    expect(eventos).toContain('unhandledrejection');
 
-    setupCertificadoInstalado({ alvoGlobalErros: mockAlvo });
-    expect(eventos).toContain("error");
-    expect(eventos).toContain("unhandledrejection");
+    expect(configurarCertificadoInstalado({ win: nav.janela }).estado).toBe('sucesso');
+    expect(
+      configurarCertificadoInstalado({
+        win: nav.janela,
+        search: '?origem=instalador&thumbprint=outro',
+      }).estado,
+    ).toBe('erro');
+    iniciarCertificadoInstalado(null);
   });
 });

@@ -1,463 +1,245 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { plugin404, existeArquivoOuRota, normalizarRotaSubdiretorio } from './vitePlugin404.js';
+import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  plugin404,
+  existeArquivoOuRota,
+  normalizarRotaSubdiretorio,
+} from './vitePlugin404.js';
 
-describe('plugin404 — Plugin do Vite para Tratamento de 404 em Dev e Preview', () => {
-  beforeEach(() => {
-    vi.restoreAllMocks();
+function criarProjetoTemporario(arquivos) {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'aresta-p404-'));
+  for (const [relativo, conteudo] of Object.entries(arquivos)) {
+    const destino = path.join(raiz, relativo);
+    fs.mkdirSync(path.dirname(destino), { recursive: true });
+    fs.writeFileSync(destino, conteudo, 'utf-8');
+  }
+  return raiz;
+}
+
+function criarRespostaHttpEmMemoria(headersSent = false) {
+  const cabecalhos = {};
+  let corpo = null;
+  return {
+    res: {
+      headersSent,
+      statusCode: 200,
+      setHeader(chave, valor) {
+        cabecalhos[chave] = valor;
+      },
+      end(conteudo) {
+        corpo = conteudo;
+      },
+    },
+    cabecalhos,
+    obterCorpo: () => corpo,
+  };
+}
+
+describe('vitePlugin404 — Tratamento de 404 com Filesystem Real (Zero Spies)', () => {
+  it('identifica arquivos, rotas HTML limpas, subdiretórios, pasta public e recursos internos do Vite', () => {
+    const raiz = criarProjetoTemporario({
+      'index.html': '<html>Inicio</html>',
+      'favicon.ico': 'ico',
+      'termos-de-uso.html': '<html>Termos</html>',
+      'editor/beta/index.html': '<html>Beta</html>',
+      'public/docs/termos-de-uso.md': '# Termos',
+      'dist/index.html': '<html>Dist Inicio</html>',
+      'dist/editor/beta/index.html': '<html>Dist Beta</html>',
+    });
+    try {
+      expect(existeArquivoOuRota(raiz, '/')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/', true)).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/@vite/client')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/__vite_ping')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/node_modules/vite/index.js')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/@vite/client', true)).toBe(false);
+      expect(existeArquivoOuRota(raiz, '/favicon.ico')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/termos-de-uso')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/editor/beta')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/docs/termos-de-uso.md')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/docs/termos-de-uso.md', true)).toBe(false);
+      expect(existeArquivoOuRota(raiz, '/rota-inexistente')).toBe(false);
+    } finally {
+      fs.rmSync(raiz, { recursive: true, force: true });
+    }
+
+    const raizVazia = criarProjetoTemporario({});
+    try {
+      expect(existeArquivoOuRota(raizVazia, '/')).toBe(false);
+    } finally {
+      fs.rmSync(raizVazia, { recursive: true, force: true });
+    }
   });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
+  it('normaliza subdiretórios com index.html preservando query string em dev e preview', () => {
+    const raiz = criarProjetoTemporario({
+      'editor/beta/index.html': '<html>Beta</html>',
+      'dist/editor/beta/index.html': '<html>Dist Beta</html>',
+    });
+    try {
+      expect(normalizarRotaSubdiretorio(raiz, '/editor/beta')).toBe('/editor/beta/');
+      expect(normalizarRotaSubdiretorio(raiz, '/editor/beta?origem=instalador')).toBe(
+        '/editor/beta/?origem=instalador',
+      );
+      expect(normalizarRotaSubdiretorio(raiz, '/editor/beta/')).toBe('/editor/beta/');
+      expect(normalizarRotaSubdiretorio(raiz, '/src/tema.js')).toBe('/src/tema.js');
+      expect(normalizarRotaSubdiretorio(raiz, '/editor/desconhecido')).toBe('/editor/desconhecido');
+      expect(normalizarRotaSubdiretorio(raiz, '/editor/beta', true)).toBe('/editor/beta/');
+      expect(normalizarRotaSubdiretorio(raiz, '')).toBe('');
+    } finally {
+      fs.rmSync(raiz, { recursive: true, force: true });
+    }
   });
 
-  describe('existeArquivoOuRota', () => {
-    it('deve retornar true para a raiz "/" se index.html existir', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('index.html'));
-      expect(existeArquivoOuRota('/mock/raiz', '/')).toBe(true);
+  it('intercepta rotas inexistentes no servidor dev, normaliza subdiretórios e propaga falhas', async () => {
+    expect(plugin404().name).toBe('plugin-aresta-404');
+
+    const raiz = criarProjetoTemporario({
+      'index.html': '<html>Inicio</html>',
+      '404.html': '<html>404 Original</html>',
+      'editor/beta/index.html': '<html>Beta</html>',
     });
-
-    it('deve retornar true para a raiz com ehPreview=true se dist/index.html existir', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('dist') && caminho.includes('index.html'));
-      expect(existeArquivoOuRota('/mock/raiz', '/', true)).toBe(true);
-    });
-
-    it('deve retornar false para a raiz se index.html não existir', () => {
-      vi.spyOn(fs, 'existsSync').mockReturnValue(false);
-      expect(existeArquivoOuRota('/mock/raiz', '/')).toBe(false);
-    });
-
-    it('deve retornar true para rotas internas do Vite (@vite, @fs, node_modules) apenas em dev', () => {
-      expect(existeArquivoOuRota('/mock/raiz', '/@vite/client')).toBe(true);
-      expect(existeArquivoOuRota('/mock/raiz', '/__vite_ping')).toBe(true);
-      expect(existeArquivoOuRota('/mock/raiz', '/node_modules/vite/dist/client.mjs')).toBe(true);
-
-      // Em preview não deve retornar true automaticamente
-      vi.spyOn(fs, 'existsSync').mockReturnValue(false);
-      expect(existeArquivoOuRota('/mock/raiz', '/@vite/client', true)).toBe(false);
-    });
-
-    it('deve retornar true para arquivo exato existente', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.endsWith('favicon.ico'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
-
-      expect(existeArquivoOuRota('/mock/raiz', '/favicon.ico')).toBe(true);
-    });
-
-    it('deve ignorar exceções ao verificar arquivo exato', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => !caminho.includes('public'));
-      vi.spyOn(fs, 'statSync').mockImplementation(() => {
-        throw new Error('Permissão negada');
+    try {
+      const middlewares = [];
+      const plugin = plugin404(raiz);
+      const posInit = plugin.configureServer({
+        middlewares: { use: (fn) => middlewares.push(fn) },
+        transformIndexHtml: async (_url, html) => html.replace('Original', 'Transformado'),
       });
+      posInit();
 
-      expect(existeArquivoOuRota('/mock/raiz', '/arquivo-com-erro')).toBe(false);
-    });
+      const [pre, pos] = middlewares;
 
-    it('deve retornar true para páginas html existentes sem extensão na URL', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('termos-de-uso.html'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
+      let chamadasNext = 0;
+      const reqSub = { method: 'GET', url: '/editor/beta' };
+      pre(reqSub, {}, () => { chamadasNext += 1; });
+      expect(reqSub.url).toBe('/editor/beta/');
+      expect(chamadasNext).toBe(1);
 
-      expect(existeArquivoOuRota('/mock/raiz', '/termos-de-uso')).toBe(true);
-    });
+      const reqPost = { method: 'POST', url: '/editor/beta' };
+      pre(reqPost, {}, () => { chamadasNext += 1; });
+      expect(reqPost.url).toBe('/editor/beta');
 
-    it('deve retornar true para subdiretórios que possuem index.html', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('editor') && caminho.includes('index.html'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
+      const respValida = criarRespostaHttpEmMemoria();
+      let passouValida = false;
+      await pos({ method: 'GET', url: '/', headers: { accept: 'text/html' } }, respValida.res, () => {
+        passouValida = true;
+      });
+      expect(passouValida).toBe(true);
+      expect(respValida.obterCorpo()).toBeNull();
 
-      expect(existeArquivoOuRota('/mock/raiz', '/editor/beta')).toBe(true);
-    });
+      const resp404 = criarRespostaHttpEmMemoria();
+      let chamouNext404 = false;
+      await pos({ method: 'GET', url: '/caca', headers: { accept: 'text/html' } }, resp404.res, () => {
+        chamouNext404 = true;
+      });
+      expect(resp404.res.statusCode).toBe(404);
+      expect(resp404.cabecalhos['Content-Type']).toBe('text/html; charset=utf-8');
+      expect(resp404.obterCorpo()).toBe('<html>404 Transformado</html>');
+      expect(chamouNext404).toBe(false);
 
-    it('deve retornar true para arquivos estáticos na pasta public em dev', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('public'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => false });
+      // Ignora headersSent, POST e assets não-HTML
+      for (const caso of [
+        { req: { method: 'GET', url: '/caca', headers: { accept: 'text/html' } }, sent: true },
+        { req: { method: 'POST', url: '/caca', headers: { accept: 'text/html' } }, sent: false },
+        { req: { method: 'GET', url: '/app.js', headers: { accept: '*/*' } }, sent: false },
+        { req: { method: 'GET', url: '', headers: {} }, sent: false },
+      ]) {
+        const resp = criarRespostaHttpEmMemoria(caso.sent);
+        let chamou = false;
+        await pos(caso.req, resp.res, () => { chamou = true; });
+        expect(chamou).toBe(true);
+      }
 
-      expect(existeArquivoOuRota('/mock/raiz', '/docs/termos-de-uso.md')).toBe(true);
-    });
+      // Sem transformIndexHtml e com erro real ao ler 404.html (404.html transformado em diretório)
+      const mwSemTransform = [];
+      const pluginSemT = plugin404(raiz);
+      pluginSemT.configureServer({ middlewares: { use: (fn) => mwSemTransform.push(fn) } })();
+      const respBruta = criarRespostaHttpEmMemoria();
+      await mwSemTransform[1]({ method: 'GET', url: '/x', headers: {} }, respBruta.res, () => {});
+      expect(respBruta.obterCorpo()).toBe('<html>404 Original</html>');
 
-    it('não deve checar pasta public se ehPreview for true', () => {
-      vi.spyOn(fs, 'existsSync').mockReturnValue(false);
-      expect(existeArquivoOuRota('/mock/raiz', '/docs/termos-de-uso.md', true)).toBe(false);
-    });
+      fs.rmSync(path.join(raiz, '404.html'));
+      let passouSem404 = false;
+      await mwSemTransform[1]({ method: 'GET', url: '/x', headers: {} }, criarRespostaHttpEmMemoria().res, () => {
+        passouSem404 = true;
+      });
+      expect(passouSem404).toBe(true);
 
-    it('deve retornar false para rotas que não existem', () => {
-      vi.spyOn(fs, 'existsSync').mockReturnValue(false);
-      expect(existeArquivoOuRota('/mock/raiz', '/caca')).toBe(false);
-    });
+      // Erro real de leitura (diretório no lugar de 404.html)
+      fs.mkdirSync(path.join(raiz, '404.html'));
+      let erroCapturado = null;
+      await mwSemTransform[1]({ method: 'GET', url: '/x', headers: {} }, criarRespostaHttpEmMemoria().res, (err) => {
+        erroCapturado = err;
+      });
+      expect(erroCapturado).toBeInstanceOf(Error);
+    } finally {
+      fs.rmSync(raiz, { recursive: true, force: true });
+    }
   });
 
-  describe('normalizarRotaSubdiretorio', () => {
-    it('deve adicionar barra final quando subdiretório com index.html for requisitado sem barra', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('beta') && caminho.includes('index.html'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
-
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '/editor/beta');
-      expect(resultado).toBe('/editor/beta/');
+  it('intercepta rotas inexistentes no servidor preview servindo dist/404.html e propagando falhas', () => {
+    const raiz = criarProjetoTemporario({
+      'dist/index.html': '<html>Dist Inicio</html>',
+      'dist/404.html': '<html>Preview 404</html>',
+      'dist/editor/beta/index.html': '<html>Dist Beta</html>',
     });
+    try {
+      const middlewares = [];
+      const plugin = plugin404(raiz);
+      plugin.configurePreviewServer({ middlewares: { use: (fn) => middlewares.push(fn) } })();
+      const [pre, pos] = middlewares;
 
-    it('deve preservar query string ao adicionar barra final', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('beta') && caminho.includes('index.html'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
+      const reqSub = { method: 'GET', url: '/editor/beta' };
+      pre(reqSub, {}, () => {});
+      expect(reqSub.url).toBe('/editor/beta/');
 
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '/editor/beta?origem=instalador&thumbprint=abc');
-      expect(resultado).toBe('/editor/beta/?origem=instalador&thumbprint=abc');
-    });
+      const reqPost = { method: 'POST', url: '/editor/beta' };
+      pre(reqPost, {}, () => {});
+      expect(reqPost.url).toBe('/editor/beta');
 
-    it('não deve alterar URL que já termina com barra', () => {
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '/editor/beta/');
-      expect(resultado).toBe('/editor/beta/');
-    });
-
-    it('não deve alterar URL que possui extensão de arquivo', () => {
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '/src/main.js');
-      expect(resultado).toBe('/src/main.js');
-    });
-
-    it('não deve alterar rota quando subdiretório não possui index.html', () => {
-      vi.spyOn(fs, 'existsSync').mockReturnValue(false);
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '/editor/desconhecido');
-      expect(resultado).toBe('/editor/desconhecido');
-    });
-
-    it('não deve alterar rota se fs.statSync lançar exceção', () => {
-      vi.spyOn(fs, 'existsSync').mockReturnValue(true);
-      vi.spyOn(fs, 'statSync').mockImplementation(() => {
-        throw new Error('EACCES');
+      const respValida = criarRespostaHttpEmMemoria();
+      let passou = false;
+      pos({ method: 'GET', url: '/', headers: { accept: 'text/html' } }, respValida.res, () => {
+        passou = true;
       });
+      expect(passou).toBe(true);
 
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '/editor/beta');
-      expect(resultado).toBe('/editor/beta');
-    });
-
-    it('deve verificar na pasta dist quando ehPreview for true', () => {
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('dist') && caminho.includes('index.html'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
-
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '/editor/beta', true);
-      expect(resultado).toBe('/editor/beta/');
-    });
-
-    it('deve lidar com urlRequisicao vazia ou ausente', () => {
-      const resultado = normalizarRotaSubdiretorio('/mock/raiz', '');
-      expect(resultado).toBe('');
-    });
-  });
-
-  describe('middleware dev (configureServer)', () => {
-    it('deve usar process.cwd() como raiz padrão se nenhum argumento for passado', () => {
-      const plugin = plugin404();
-      expect(plugin.name).toBe('plugin-aresta-404');
-    });
-
-    it('deve normalizar rota no pre-middleware se for GET', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      plugin.configureServer(serverMock);
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('beta') && caminho.includes('index.html'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
-
-      const preMiddleware = middlewares[0];
-      const req = { method: 'GET', url: '/editor/beta' };
-      const next = vi.fn();
-
-      preMiddleware(req, {}, next);
-      expect(req.url).toBe('/editor/beta/');
-      expect(next).toHaveBeenCalledTimes(1);
-    });
-
-    it('não deve modificar URL no pre-middleware se não for GET ou sem URL', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      plugin.configureServer(serverMock);
-
-      const preMiddleware = middlewares[0];
-      const req = { method: 'POST', url: '/editor/beta' };
-      const next = vi.fn();
-
-      preMiddleware(req, {}, next);
-      expect(req.url).toBe('/editor/beta');
-      expect(next).toHaveBeenCalledTimes(1);
-    });
-
-    it('deve chamar next() e NÃO interceptar rota válida no post-middleware', async () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      const postInit = plugin.configureServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('index.html'));
-
-      const req = { method: 'GET', url: '/', headers: { accept: 'text/html' } };
-      const res = { headersSent: false, statusCode: 200, setHeader: vi.fn(), end: vi.fn() };
-      const next = vi.fn();
-
-      await postMiddleware(req, res, next);
-
-      expect(next).toHaveBeenCalledTimes(1);
-      expect(res.statusCode).toBe(200);
-      expect(res.end).not.toHaveBeenCalled();
-    });
-
-    it('deve interceptar rota inexistente como "/caca" e servir 404.html com status 404', async () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        },
-        transformIndexHtml: vi.fn().mockResolvedValue('<html>Transformed 404</html>')
-      };
-      const postInit = plugin.configureServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('404.html'));
-      vi.spyOn(fs, 'readFileSync').mockReturnValue('<html>404 Original</html>');
-
-      const req = { method: 'GET', url: '/caca', headers: { accept: 'text/html' } };
-      const res = { headersSent: false, statusCode: 200, setHeader: vi.fn(), end: vi.fn() };
-      const next = vi.fn();
-
-      await postMiddleware(req, res, next);
-
-      expect(res.statusCode).toBe(404);
-      expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'text/html; charset=utf-8');
-      expect(res.end).toHaveBeenCalledWith('<html>Transformed 404</html>');
-      expect(next).not.toHaveBeenCalled();
-    });
-
-    it('deve chamar next() se headers já foram enviados ou se não for requisição HTML', async () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      const postInit = plugin.configureServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      const req1 = { method: 'GET', url: '/caca', headers: { accept: 'text/html' } };
-      const res1 = { headersSent: true };
-      const next1 = vi.fn();
-      await postMiddleware(req1, res1, next1);
-      expect(next1).toHaveBeenCalledTimes(1);
-
-      const req2 = { method: 'POST', url: '/caca', headers: { accept: 'text/html' } };
-      const res2 = { headersSent: false };
-      const next2 = vi.fn();
-      await postMiddleware(req2, res2, next2);
-      expect(next2).toHaveBeenCalledTimes(1);
-
-      const req3 = { method: 'GET', url: '/app.js', headers: { accept: '*/*' } };
-      const res3 = { headersSent: false };
-      const next3 = vi.fn();
-      await postMiddleware(req3, res3, next3);
-      expect(next3).toHaveBeenCalledTimes(1);
-    });
-
-    it('deve repassar erro para next(err) se falhar ao processar 404 em dev', async () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      const postInit = plugin.configureServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => {
-        if (caminho.includes('404.html')) return true;
-        return false;
+      const respAsset = criarRespostaHttpEmMemoria();
+      let passouAsset = false;
+      pos({ method: 'GET', url: '/style.css', headers: { accept: 'text/css' } }, respAsset.res, () => {
+        passouAsset = true;
       });
-      vi.spyOn(fs, 'readFileSync').mockImplementation(() => {
-        throw new Error('Falha de leitura');
+      expect(passouAsset).toBe(true);
+
+      const resp404 = criarRespostaHttpEmMemoria();
+      pos({ method: 'GET', url: '/inexistente', headers: { accept: 'text/html' } }, resp404.res, () => {});
+      expect(resp404.res.statusCode).toBe(404);
+      expect(resp404.cabecalhos['Content-Type']).toBe('text/html; charset=utf-8');
+      expect(resp404.obterCorpo()).toBe('<html>Preview 404</html>');
+
+      const respVazio = criarRespostaHttpEmMemoria();
+      let passouVazio = false;
+      pos({ method: 'GET', url: '', headers: {} }, respVazio.res, () => { passouVazio = true; });
+      expect(passouVazio).toBe(true);
+
+      fs.rmSync(path.join(raiz, 'dist', '404.html'));
+      let passouSem404 = false;
+      pos({ method: 'GET', url: '/inexistente', headers: {} }, criarRespostaHttpEmMemoria().res, () => {
+        passouSem404 = true;
       });
+      expect(passouSem404).toBe(true);
 
-      const req = { method: 'GET', url: '/caca', headers: { accept: 'text/html' } };
-      const res = { headersSent: false };
-      const next = vi.fn();
-
-      await postMiddleware(req, res, next);
-      expect(next).toHaveBeenCalledWith(expect.any(Error));
-    });
-  });
-
-  describe('middleware preview (configurePreviewServer)', () => {
-    it('deve normalizar rota no pre-middleware de preview se for GET', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      plugin.configurePreviewServer(serverMock);
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('dist') && caminho.includes('index.html'));
-      vi.spyOn(fs, 'statSync').mockReturnValue({ isFile: () => true });
-
-      const preMiddleware = middlewares[0];
-      const req = { method: 'GET', url: '/editor/beta' };
-      const next = vi.fn();
-
-      preMiddleware(req, {}, next);
-      expect(req.url).toBe('/editor/beta/');
-      expect(next).toHaveBeenCalledTimes(1);
-    });
-
-    it('não deve modificar URL no pre-middleware se não for GET', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      plugin.configurePreviewServer(serverMock);
-
-      const preMiddleware = middlewares[0];
-      const req = { method: 'POST', url: '/editor/beta' };
-      const next = vi.fn();
-
-      preMiddleware(req, {}, next);
-      expect(req.url).toBe('/editor/beta');
-      expect(next).toHaveBeenCalledTimes(1);
-    });
-
-    it('deve chamar next() para rotas válidas no preview', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      const postInit = plugin.configurePreviewServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('index.html'));
-
-      const req = { method: 'GET', url: '/', headers: { accept: 'text/html' } };
-      const res = { headersSent: false, statusCode: 200, setHeader: vi.fn(), end: vi.fn() };
-      const next = vi.fn();
-
-      postMiddleware(req, res, next);
-      expect(next).toHaveBeenCalledTimes(1);
-      expect(res.end).not.toHaveBeenCalled();
-    });
-
-    it('deve chamar next() no preview se headersSent for true, se não for GET ou não for HTML', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      const postInit = plugin.configurePreviewServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      const req1 = { method: 'GET', url: '/caca', headers: { accept: 'text/html' } };
-      const res1 = { headersSent: true };
-      const next1 = vi.fn();
-      postMiddleware(req1, res1, next1);
-      expect(next1).toHaveBeenCalledTimes(1);
-
-      const req2 = { method: 'POST', url: '/caca', headers: { accept: 'text/html' } };
-      const res2 = { headersSent: false };
-      const next2 = vi.fn();
-      postMiddleware(req2, res2, next2);
-      expect(next2).toHaveBeenCalledTimes(1);
-
-      const req3 = { method: 'GET', url: '/style.css', headers: { accept: 'text/css' } };
-      const res3 = { headersSent: false };
-      const next3 = vi.fn();
-      postMiddleware(req3, res3, next3);
-      expect(next3).toHaveBeenCalledTimes(1);
-    });
-
-    it('deve servir dist/404.html com status 404 para rotas inválidas no preview', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      const postInit = plugin.configurePreviewServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => caminho.includes('404.html'));
-      vi.spyOn(fs, 'readFileSync').mockReturnValue('<html>Preview 404</html>');
-
-      const req = { method: 'GET', url: '/caca', headers: { accept: 'text/html' } };
-      const res = { headersSent: false, statusCode: 200, setHeader: vi.fn(), end: vi.fn() };
-      const next = vi.fn();
-
-      postMiddleware(req, res, next);
-
-      expect(res.statusCode).toBe(404);
-      expect(res.setHeader).toHaveBeenCalledWith('Content-Type', 'text/html; charset=utf-8');
-      expect(res.end).toHaveBeenCalledWith('<html>Preview 404</html>');
-    });
-
-    it('deve repassar erro para next(err) se falhar ao processar 404 em preview', () => {
-      const plugin = plugin404('/mock/raiz');
-      const middlewares = [];
-      const serverMock = {
-        middlewares: {
-          use: (fn) => { middlewares.push(fn); }
-        }
-      };
-      const postInit = plugin.configurePreviewServer(serverMock);
-      postInit();
-
-      const postMiddleware = middlewares[1];
-
-      vi.spyOn(fs, 'existsSync').mockImplementation((caminho) => {
-        if (caminho.includes('404.html')) return true;
-        return false;
+      fs.mkdirSync(path.join(raiz, 'dist', '404.html'));
+      let erroCapturado = null;
+      pos({ method: 'GET', url: '/inexistente', headers: {} }, criarRespostaHttpEmMemoria().res, (err) => {
+        erroCapturado = err;
       });
-      vi.spyOn(fs, 'readFileSync').mockImplementation(() => {
-        throw new Error('Erro no preview');
-      });
-
-      const req = { method: 'GET', url: '/caca', headers: { accept: 'text/html' } };
-      const res = { headersSent: false };
-      const next = vi.fn();
-
-      postMiddleware(req, res, next);
-      expect(next).toHaveBeenCalledWith(expect.any(Error));
-    });
+      expect(erroCapturado).toBeInstanceOf(Error);
+    } finally {
+      fs.rmSync(raiz, { recursive: true, force: true });
+    }
   });
 });

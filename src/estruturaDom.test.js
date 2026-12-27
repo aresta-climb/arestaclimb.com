@@ -105,7 +105,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(html).toContain('id="markdown-container"');
     expect(html).toContain('id="themeToggle"');
     expect(html).toContain('Fixalog');
-    expect(html).toContain('src="/src/main.js"');
+    expect(html).toContain('src="/src/principalDocumentos.js"');
   });
 
   it('politica-de-privacidade-fixalog.html deve conter estrutura semântica correta e apontar para o markdown do Fixalog', () => {
@@ -115,10 +115,10 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(html).toContain('id="markdown-container"');
     expect(html).toContain('id="themeToggle"');
     expect(html).toContain('Fixalog');
-    expect(html).toContain('src="/src/main.js"');
+    expect(html).toContain('src="/src/principalDocumentos.js"');
   });
 
-  it('404.html deve conter indicação de página não encontrada, botão para voltar ao início e script notFound', () => {
+  it('404.html deve conter indicação de página não encontrada, botão para voltar ao início e script paginaNaoEncontrada', () => {
     const html = fs.readFileSync('404.html', 'utf8');
 
     expect(html).toContain('404');
@@ -127,7 +127,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(html).toContain('id="themeToggle"');
     expect(html).toContain('id="countdown"');
     expect(html).toContain('id="btn-cancelar"');
-    expect(html).toContain('src="/src/notFound.js"');
+    expect(html).toContain('src="/src/paginaNaoEncontrada.js"');
   });
 
   it('vite.config.js deve registrar os pontos de entrada MPA do Fixalog, Comunidade e da página 404, além dos plugins 404 e Sitemap', () => {
@@ -372,7 +372,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     const htmlBruto = fs.readFileSync('contribuir.html', 'utf8');
     expect(htmlBruto).toContain('data-doc="/docs/contribuir.md"');
     expect(htmlBruto).toContain('id="markdown-container"');
-    expect(htmlBruto).toContain('src="/src/main.js"');
+    expect(htmlBruto).toContain('src="/src/principalDocumentos.js"');
 
     const htmlPrerenderizado = injetarMarkdownPrerenderizado(htmlBruto, 'public');
     expect(htmlPrerenderizado).toContain('data-prerenderizado="true"');
