@@ -131,6 +131,25 @@ test.describe('Smoke E2E do Portal com CSP Real e Acessibilidade', () => {
 
     for (const rota of ROTAS_ACESSIBILIDADE) {
       await page.goto(`${urlBase}${rota}`, { waitUntil: 'networkidle' });
+
+      if (rota === '/editor') {
+        for (const idAba of ['#tab-btn-windows', '#tab-btn-macos', '#tab-btn-linux']) {
+          await page.locator(idAba).click();
+          await page.evaluate(() =>
+            Promise.all(document.getAnimations().map((animacao) => animacao.finished.catch(() => {}))),
+          );
+          const resultados = await new AxeBuilder({ page }).analyze();
+          const graves = resultados.violations.filter(
+            (v) => v.impact === 'critical' || v.impact === 'serious',
+          );
+          expect(
+            graves.map((v) => `${v.id} (${v.impact}): ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+            `Violações graves de acessibilidade em ${rota} (${idAba})`,
+          ).toEqual([]);
+        }
+        continue;
+      }
+
       const resultados = await new AxeBuilder({ page }).analyze();
       const graves = resultados.violations.filter(
         (v) => v.impact === 'critical' || v.impact === 'serious',
