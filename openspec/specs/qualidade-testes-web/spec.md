@@ -82,3 +82,10 @@ O repositório MUST executar testes E2E em Chromium headless (Playwright) sobre 
 #### Scenario: Páginas principais carregam e interagem sem erros nem violações de CSP em Chromium real
 - **WHEN** a suíte Playwright percorre `/`, `/app`, `/editor`, `/editor/beta/`, `/termos-de-uso`, `/politica-de-privacidade`, `/termos-de-uso-fixalog`, `/contato`, `/contribuir` e `/404` sob os cabeçalhos reais de `dist/_headers`
 - **THEN** ocorrem zero erros de página, zero erros de console, zero eventos `securitypolicyviolation`, as interações de tema/vitrine/FAQ/modal QR funcionam e a auditoria `axe-core` reporta zero violações `critical` ou `serious`
+
+### Requirement: Auditoria de Mutation Testing nos Módulos Críticos de Segurança Web
+O repositório SHALL manter configuração do Stryker Mutator (`stryker.config.json` + script `npm run test:mutation`) e o workflow `.github/workflows/auditoria-mutacao-semanal.yml` (`schedule` + `workflow_dispatch`) avaliando `src/sanitizadorMarkdown.js`, `src/validadorSegurancaWeb.js`, `src/validadorDistWeb.js` e `src/validadorArquiteturaTestes.js` com limiar mínimo bloqueante de `80%` de mutantes eliminados.
+
+#### Scenario: Suíte dos módulos críticos supera o limiar mínimo de Mutation Score no Stryker
+- **WHEN** `npm run test:mutation` é executado
+- **THEN** o Stryker gera mutantes nos 4 módulos críticos, executa os testes Vitest correspondentes e aprova o run somente quando o Mutation Score atingir pelo menos o limiar `break` configurado (`80%`)

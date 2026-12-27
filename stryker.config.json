@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "plugins": [
+    "@stryker-mutator/vitest-runner"
+  ],
+  "mutate": [
+    "src/sanitizadorMarkdown.js",
+    "src/validadorSegurancaWeb.js",
+    "src/validadorDistWeb.js",
+    "src/validadorArquiteturaTestes.js"
+  ],
+  "ignorePatterns": [
+    "!public/.well-known",
+    "!public/.well-known/**",
+    "dist",
+    "coverage",
+    "test-results",
+    "playwright-report",
+    "reports",
+    "e2e",
+    "openspec"
+  ],
+  "concurrency": 4,
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html",
+    "json"
+  ],
+  "thresholds": {
+    "high": 90,
+    "low": 80,
+    "break": 80
+  },
+  "tempDirName": ".stryker-tmp",
+  "cleanTempDir": "always",
+  "disableTypeChecks": false,
+  "timeoutMS": 15000
+}

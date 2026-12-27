@@ -19,9 +19,13 @@ describe('sanitizadorMarkdown.js — Renderização Markdown Resistente a XSS', 
     expect(ehUrlSeguraMarkdown('http://localhost:5173/docs')).toBe(true);
     expect(ehUrlSeguraMarkdown('mailto:contato@arestaclimb.com')).toBe(true);
     expect(ehUrlSeguraMarkdown('/politica-de-privacidade')).toBe(true);
+    expect(ehUrlSeguraMarkdown('/docs/versao:1')).toBe(true);
     expect(ehUrlSeguraMarkdown('#secao-privacidade')).toBe(true);
+    expect(ehUrlSeguraMarkdown('#secao:1')).toBe(true);
     expect(ehUrlSeguraMarkdown('./guia.md')).toBe(true);
+    expect(ehUrlSeguraMarkdown('./guia:v1.md')).toBe(true);
     expect(ehUrlSeguraMarkdown('../index.html')).toBe(true);
+    expect(ehUrlSeguraMarkdown('../doc:v1.html')).toBe(true);
     expect(ehUrlSeguraMarkdown('docs/termos.md')).toBe(true);
 
     expect(ehUrlSeguraMarkdown('')).toBe(false);
@@ -29,6 +33,7 @@ describe('sanitizadorMarkdown.js — Renderização Markdown Resistente a XSS', 
     expect(ehUrlSeguraMarkdown('javascript:alert(1)')).toBe(false);
     expect(ehUrlSeguraMarkdown('  JaVaScRiPt:alert(1)')).toBe(false);
     expect(ehUrlSeguraMarkdown('java\tscript:alert(1)')).toBe(false);
+    expect(ehUrlSeguraMarkdown('java\u0000script:alert(1)')).toBe(false);
     expect(ehUrlSeguraMarkdown('vbscript:msgbox(1)')).toBe(false);
     expect(ehUrlSeguraMarkdown('data:text/html,<script>alert(1)</script>')).toBe(false);
   });

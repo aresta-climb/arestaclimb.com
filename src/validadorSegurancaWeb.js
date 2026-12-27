@@ -8,6 +8,10 @@ const PASTAS_IGNORADAS_HTML = new Set([
   'dist',
   'coverage',
   'scratch',
+  'playwright-report',
+  'test-results',
+  'reports',
+  '.stryker-tmp',
 ]);
 
 const REGEX_SCRIPT_INLINE = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
