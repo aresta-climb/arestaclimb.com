@@ -32,6 +32,9 @@ jobs:
       - name: Instalar Dependências
         run: npm ci
 
+      - name: Auditar Vulnerabilidades de Dependências (npm audit)
+        run: npm audit --audit-level=high
+
       - name: Executar Testes com Cobertura (Vitest)
         run: npx vitest run --coverage
 

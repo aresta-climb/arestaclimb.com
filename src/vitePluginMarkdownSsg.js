@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { marked } from 'marked';
+import { renderizarMarkdownSeguro } from './sanitizadorMarkdown.js';
 
 const REGEX_MAIN_DATA_DOC = /(<main\b[^>]*\bdata-doc=["']([^"']+)["'][^>]*)>/i;
 const REGEX_CONTAINER_LOADER =
@@ -37,7 +37,7 @@ export function injetarMarkdownPrerenderizado(conteudoHtml, diretorioPublico) {
   }
 
   const textoMarkdown = fs.readFileSync(caminhoArquivoMd, 'utf-8');
-  const htmlRenderizado = marked.parse(textoMarkdown).trim();
+  const htmlRenderizado = renderizarMarkdownSeguro(textoMarkdown).trim();
 
   return conteudoHtml
     .replace(REGEX_MAIN_DATA_DOC, '$1 data-prerenderizado="true">')

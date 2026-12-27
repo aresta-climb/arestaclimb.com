@@ -20,7 +20,7 @@ describe('vitePluginMarkdownSsg — Pré-renderização Estática de Páginas Ma
       fs.mkdirSync(dirDocs, { recursive: true });
       fs.writeFileSync(
         path.join(dirDocs, 'exemplo.md'),
-        '# Termos Oficiais\n\nTexto **importante** para escaladores.',
+        '# Termos Oficiais\n\nTexto **importante** para escaladores.\n\n<script>alert(1)</script>\n\n[link](javascript:alert(2))',
         'utf-8'
       );
 
@@ -40,6 +40,8 @@ describe('vitePluginMarkdownSsg — Pré-renderização Estática de Páginas Ma
       expect(htmlSaida).toContain('<!--/email_off-->');
       expect(htmlSaida).toContain('<h1>Termos Oficiais</h1>');
       expect(htmlSaida).toContain('<strong>importante</strong>');
+      expect(htmlSaida).not.toContain('<script>alert(1)</script>');
+      expect(htmlSaida).not.toContain('href="javascript:');
       expect(htmlSaida).not.toContain('Carregando documento...');
     } finally {
       fs.rmSync(pastaTemp, { recursive: true, force: true });

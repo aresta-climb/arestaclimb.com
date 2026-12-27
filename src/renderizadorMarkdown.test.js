@@ -27,10 +27,14 @@ describe('renderizadorMarkdown.js — Carregamento e Renderização Real com Mar
     }
   });
 
-  it('exibe mensagem de erro e reporta ao Sentry quando a resposta HTTP não é ok', async () => {
+  it('exibe mensagem de erro escapada contra XSS e reporta ao Sentry quando a resposta HTTP não é ok', async () => {
     const fetchFake = criarFetchFake({
       rotas: {
-        '/docs/ausente.md': { status: 404, statusText: 'Not Found' },
+        '/docs/ausente.md': { status: 404, statusText: '<img src=x onerror=alert(1)>' },
+        '/docs/xss.md': {
+          status: 200,
+          corpo: '# Aviso\n\n<script>alert(1)</script>\n\n[ruim](javascript:alert(2))',
+        },
         'https://o1.ingest.sentry.io/api/99/envelope/*': { status: 200 },
       },
     });
@@ -43,9 +47,16 @@ describe('renderizadorMarkdown.js — Carregamento e Renderização Real com Mar
       },
     });
 
-    expect(container.innerHTML).toContain('Erro ao carregar o documento: Not Found');
+    expect(container.querySelector('img')).toBeNull();
+    expect(container.textContent).toContain('Erro ao carregar o documento: <img src=x onerror=alert(1)>');
     expect(fetchFake.requisicoes).toHaveLength(2);
     expect(fetchFake.requisicoes[1].url).toContain('sentry.io');
+
+    await carregarERenderizarMarkdown('/docs/xss.md', container, {
+      fetchImpl: fetchFake.fetch,
+    });
+    expect(container.querySelector('script')).toBeNull();
+    expect(container.innerHTML).not.toContain('href="javascript:');
   });
 
   it('exibe mensagem de erro de conexão e reporta ao Sentry quando fetch lança exceção', async () => {

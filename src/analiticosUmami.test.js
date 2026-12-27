@@ -174,6 +174,8 @@ describe('analiticosUmami.js — Módulo de Analíticos Client-Side (Umami)', ()
       configurarRastreamentoDeclarativo(raiz);
       configurarRastreamentoAutomaticoLinks(raiz);
       configurarRastreamentoAutomaticoLinks(raiz);
+      // Previne navegação real do jsdom ao simular cliques em <a> mantendo o bubbling de eventos
+      raiz.addEventListener('click', (evento) => evento.preventDefault());
 
       raiz.querySelector('#ext').click();
       raiz.querySelector('#int').click();
