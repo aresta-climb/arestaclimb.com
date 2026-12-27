@@ -306,7 +306,7 @@ a {
 }
 
 .platform-tab-btn.active .tab-badge-recomended {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(0, 0, 0, 0.28);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.35);
 }
