@@ -1,53 +1,53 @@
 import './editor.css';
-import './theme.js';
-import './telemetry.js';
-import { inicializarMonitoramentoErrosSentry } from './telemetria.js';
+import './tema.js';
+import './analiticosUmami.js';
+import {
+  enviarExcecaoSentryWeb,
+  inicializarMonitoramentoErrosSentry,
+} from './telemetria.js';
 
 inicializarMonitoramentoErrosSentry({ servico: 'aresta-editor-web' });
 
-export function setupDownloadButton() {
-  const thankYouMsg = document.getElementById('thank-you-msg');
-  if (!thankYouMsg) return;
+/**
+ * Configura a exibição temporária da mensagem de agradecimento nos botões de download do Editor.
+ *
+ * @param {Document} [documento]
+ */
+export function configurarBotaoDownload(documento = document) {
+  const mensagemObrigado = documento.getElementById('thank-you-msg');
+  if (!mensagemObrigado) return;
 
-  const downloadButtons = document.querySelectorAll(
-    '#download-btn, #download-btn-windows, #download-btn-macos, #download-btn-macos-arm64, #download-btn-macos-intel, #download-btn-linux, .store-badge-mac'
+  const botoesDownload = documento.querySelectorAll(
+    '#download-btn, #download-btn-windows, #download-btn-macos, #download-btn-macos-arm64, #download-btn-macos-intel, #download-btn-linux, .store-badge-mac',
   );
 
-  let timeoutId = null;
-  downloadButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      console.log('Download do Editor Aresta iniciado!');
-      thankYouMsg.style.display = 'block';
-      if (timeoutId) clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        thankYouMsg.style.display = 'none';
+  let temporizadorId = null;
+  botoesDownload.forEach((botao) => {
+    botao.addEventListener('click', () => {
+      mensagemObrigado.style.display = 'block';
+      if (temporizadorId) clearTimeout(temporizadorId);
+      temporizadorId = setTimeout(() => {
+        mensagemObrigado.style.display = 'none';
       }, 8000);
     });
   });
 }
 
 /**
- * Detecta o sistema operacional do visitante para seleção automática da aba
+ * Detecta o sistema operacional desktop do visitante para pré-selecionar a aba.
+ *
  * @param {string} [userAgent]
  * @returns {'windows' | 'macos' | 'linux'}
  */
-export function detectDesktopPlatform(...argumentos) {
-  const userAgent =
-    argumentos.length === 0
-      ? (typeof navigator !== 'undefined' ? navigator.userAgent : '')
-      : argumentos[0];
+export function detectarPlataformaDesktop(userAgent = navigator.userAgent) {
   if (!userAgent || typeof userAgent !== 'string') {
     return 'windows';
   }
 
   const ua = userAgent.toLowerCase();
-
-  // macOS (exclui dispositivos móveis iOS: iPhone, iPad, iPod)
   if (/macintosh|mac os x/i.test(ua) && !/iphone|ipad|ipod/i.test(ua)) {
     return 'macos';
   }
-
-  // Linux (exclui Android)
   if (/linux|x11/i.test(ua) && !/android/i.test(ua)) {
     return 'linux';
   }
@@ -56,132 +56,135 @@ export function detectDesktopPlatform(...argumentos) {
 }
 
 /**
- * Inicializa a navegação por abas com suporte WAI-ARIA e teclado
- * @param {string} [initialPlatform]
+ * Inicializa a navegação por abas de plataforma com suporte WAI-ARIA e teclado.
+ *
+ * @param {string} [plataformaInicial]
+ * @param {Document} [documento]
  */
-export function setupPlatformTabs(initialPlatform) {
-  const tabs = Array.from(document.querySelectorAll('.platform-tab-btn[role="tab"]'));
-  const panels = Array.from(document.querySelectorAll('.platform-tab-panel[role="tabpanel"]'));
+export function configurarAbasPlataforma(plataformaInicial, documento = document) {
+  const abas = Array.from(documento.querySelectorAll('.platform-tab-btn[role="tab"]'));
+  const paineis = Array.from(documento.querySelectorAll('.platform-tab-panel[role="tabpanel"]'));
 
-  if (!tabs.length || !panels.length) return;
+  if (!abas.length || !paineis.length) return;
 
-  const targetPlatform = initialPlatform || detectDesktopPlatform();
+  const plataformaAlvo = plataformaInicial || detectarPlataformaDesktop();
 
-  function activateTab(tabToActivate, shouldFocus = false) {
-    const platform = tabToActivate.getAttribute('data-platform');
+  function ativarAba(abaAtivar, deveFocar = false) {
+    const plataforma = abaAtivar.getAttribute('data-platform');
 
-    tabs.forEach((tab) => {
-      const isSelected = tab === tabToActivate;
-      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-      tab.classList.toggle('active', isSelected);
-      tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+    abas.forEach((aba) => {
+      const selecionada = aba === abaAtivar;
+      aba.setAttribute('aria-selected', String(selecionada));
+      aba.classList.toggle('active', selecionada);
+      aba.setAttribute('tabindex', selecionada ? '0' : '-1');
     });
 
-    panels.forEach((panel) => {
-      const panelId = panel.getAttribute('id');
-      const isMatching = panelId === `panel-${platform}`;
-      if (isMatching) {
-        panel.removeAttribute('hidden');
-        panel.classList.add('active');
+    paineis.forEach((painel) => {
+      const corresponde = painel.getAttribute('id') === `panel-${plataforma}`;
+      if (corresponde) {
+        painel.removeAttribute('hidden');
+        painel.classList.add('active');
       } else {
-        panel.setAttribute('hidden', '');
-        panel.classList.remove('active');
+        painel.setAttribute('hidden', '');
+        painel.classList.remove('active');
       }
     });
 
-    if (shouldFocus) {
-      tabToActivate.focus();
+    if (deveFocar) {
+      abaAtivar.focus();
     }
   }
 
-  // Encontra a aba recomendada
-  let activeTab = tabs.find((t) => t.getAttribute('data-platform') === targetPlatform) || tabs[0];
-
-  // Exibe a tag de recomendação na aba detectada
-  if (activeTab) {
-    const badge = activeTab.querySelector('.tab-badge-recomended');
-    if (badge) {
-      badge.style.display = 'inline-flex';
-    }
+  const abaInicial =
+    abas.find((aba) => aba.getAttribute('data-platform') === plataformaAlvo) || abas[0];
+  const seloRecomendado = abaInicial.querySelector('.tab-badge-recomended');
+  if (seloRecomendado) {
+    seloRecomendado.style.display = 'inline-flex';
   }
 
-  // Ativa a aba inicial
-  activateTab(activeTab);
+  ativarAba(abaInicial);
 
-  // Registra eventos de clique e teclado
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => {
-      activateTab(tab);
-    });
+  abas.forEach((aba, indice) => {
+    aba.addEventListener('click', () => ativarAba(aba));
 
-    tab.addEventListener('keydown', (e) => {
-      let targetIndex = null;
-      if (e.key === 'ArrowRight') {
-        targetIndex = (index + 1) % tabs.length;
-      } else if (e.key === 'ArrowLeft') {
-        targetIndex = (index - 1 + tabs.length) % tabs.length;
-      } else if (e.key === 'Home') {
-        targetIndex = 0;
-      } else if (e.key === 'End') {
-        targetIndex = tabs.length - 1;
+    aba.addEventListener('keydown', (evento) => {
+      let indiceAlvo = null;
+      if (evento.key === 'ArrowRight') {
+        indiceAlvo = (indice + 1) % abas.length;
+      } else if (evento.key === 'ArrowLeft') {
+        indiceAlvo = (indice - 1 + abas.length) % abas.length;
+      } else if (evento.key === 'Home') {
+        indiceAlvo = 0;
+      } else if (evento.key === 'End') {
+        indiceAlvo = abas.length - 1;
       }
 
-      if (targetIndex !== null) {
-        e.preventDefault();
-        activateTab(tabs[targetIndex], true);
+      if (indiceAlvo !== null) {
+        evento.preventDefault();
+        ativarAba(abas[indiceAlvo], true);
       }
     });
   });
 }
 
 /**
- * Configura o botão de cópia do comando de terminal para a área de transferência
+ * Configura os botões de cópia de comandos de terminal com reporte de erro ao Sentry.
+ *
+ * @param {{
+ *   documento?: Document,
+ *   clipboard?: { writeText: (texto: string) => Promise<void> } | null,
+ *   executarComandoCopia?: (comando: string) => boolean,
+ *   opcoesSentry?: object,
+ * }} [opcoes]
  */
-export function setupClipboardCopy() {
-  const copyButtons = document.querySelectorAll('.btn-copy-cmd');
+export function configurarCopiaAreaTransferencia(opcoes = {}) {
+  const documento = opcoes.documento || document;
+  const clipboard = opcoes.clipboard !== undefined ? opcoes.clipboard : navigator.clipboard;
+  const botoesCopia = documento.querySelectorAll('.btn-copy-cmd');
 
-  copyButtons.forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const targetSelector = btn.getAttribute('data-clipboard-target');
-      const targetEl = targetSelector ? document.querySelector(targetSelector) : null;
-      const textToCopy = targetEl ? targetEl.textContent.trim() : '';
+  botoesCopia.forEach((botao) => {
+    botao.addEventListener('click', async () => {
+      const seletorAlvo = botao.getAttribute('data-clipboard-target');
+      const elementoAlvo = seletorAlvo ? documento.querySelector(seletorAlvo) : null;
+      const textoCopiar = elementoAlvo ? elementoAlvo.textContent.trim() : '';
 
-      if (!textToCopy) return;
+      if (!textoCopiar) return;
 
       try {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          await navigator.clipboard.writeText(textToCopy);
+        if (clipboard && typeof clipboard.writeText === 'function') {
+          await clipboard.writeText(textoCopiar);
         } else {
-          const tempInput = document.createElement('textarea');
-          tempInput.value = textToCopy;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
+          const areaTemporaria = documento.createElement('textarea');
+          areaTemporaria.value = textoCopiar;
+          documento.body.appendChild(areaTemporaria);
+          areaTemporaria.select();
+          documento.execCommand('copy');
+          documento.body.removeChild(areaTemporaria);
         }
 
-        const textSpan = btn.querySelector('.btn-copy-text');
-        if (textSpan) {
-          const originalText = textSpan.textContent;
-          textSpan.textContent = '✓ Copiado!';
-          btn.classList.add('copied');
+        const spanTexto = botao.querySelector('.btn-copy-text');
+        if (spanTexto) {
+          const textoOriginal = spanTexto.textContent;
+          spanTexto.textContent = '✓ Copiado!';
+          botao.classList.add('copied');
 
           setTimeout(() => {
-            textSpan.textContent = originalText;
-            btn.classList.remove('copied');
+            spanTexto.textContent = textoOriginal;
+            botao.classList.remove('copied');
           }, 2500);
         }
-      } catch (err) {
-        console.warn('Não foi possível copiar o texto automaticamente:', err);
+      } catch (erro) {
+        await enviarExcecaoSentryWeb(erro, {
+          servico: 'aresta-editor-web',
+          ...opcoes.opcoesSentry,
+        });
       }
     });
   });
 }
 
-if (typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', () => {
-    setupDownloadButton();
-    setupPlatformTabs();
-    setupClipboardCopy();
-  });
-}
+document.addEventListener('DOMContentLoaded', () => {
+  configurarBotaoDownload();
+  configurarAbasPlataforma();
+  configurarCopiaAreaTransferencia();
+});

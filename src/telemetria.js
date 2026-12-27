@@ -14,7 +14,7 @@ const PADRAO_PROTOCOLO_EXTERNO_INJETADO =
  * DSN oficial do projeto `arestaclimb-com` no Sentry.
  */
 export const DSN_SENTRY_WEB_PADRAO =
-  "https://274a2060ad47e642a33317bea66a6b13@o4511980548849664.ingest.us.sentry.io/4512313437913088";
+  'https://274a2060ad47e642a33317bea66a6b13@o4511980548849664.ingest.us.sentry.io/4512313437913088';
 
 /**
  * Extrai a configuração de ingestão a partir de uma string DSN do Sentry.
@@ -22,14 +22,14 @@ export const DSN_SENTRY_WEB_PADRAO =
  * @returns {{ chavePublica: string, idProjeto: string, urlEnvelope: string } | null}
  */
 export function extrairConfiguracaoDsnSentry(dsn) {
-  if (!dsn || typeof dsn !== "string" || dsn.trim() === "") {
+  if (!dsn || typeof dsn !== 'string' || dsn.trim() === '') {
     return null;
   }
 
   try {
     const url = new URL(dsn.trim());
     const chavePublica = url.username;
-    const segmentos = url.pathname.split("/").filter(Boolean);
+    const segmentos = url.pathname.split('/').filter(Boolean);
     const idProjeto = segmentos[segmentos.length - 1];
 
     if (!chavePublica || !idProjeto) {
@@ -37,9 +37,9 @@ export function extrairConfiguracaoDsnSentry(dsn) {
     }
 
     const prefixoCaminho =
-      segmentos.length > 1 ? "/" + segmentos.slice(0, -1).join("/") : "";
+      segmentos.length > 1 ? '/' + segmentos.slice(0, -1).join('/') : '';
     const urlEnvelope = `${url.protocol}//${url.host}${prefixoCaminho}/api/${idProjeto}/envelope/?sentry_key=${encodeURIComponent(
-      chavePublica
+      chavePublica,
     )}&sentry_version=7&sentry_client=aresta-web%2F1.0.0`;
 
     return {
@@ -58,20 +58,13 @@ export function extrairConfiguracaoDsnSentry(dsn) {
  * @param {boolean} [estaOnline]
  * @returns {boolean}
  */
-export function ehErroDeRedeOffline(
-  erroOuMensagem,
-  estaOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true
-) {
-  if (estaOnline) {
-    return false;
-  }
-
-  if (!erroOuMensagem) {
+export function ehErroDeRedeOffline(erroOuMensagem, estaOnline = navigator.onLine !== false) {
+  if (estaOnline || !erroOuMensagem) {
     return false;
   }
 
   const texto =
-    typeof erroOuMensagem === "string"
+    typeof erroOuMensagem === 'string'
       ? erroOuMensagem
       : String(erroOuMensagem.message || erroOuMensagem);
 
@@ -84,22 +77,21 @@ export function ehErroDeRedeOffline(
  * @returns {Array<{ filename: string, function: string, lineno: number, colno: number, in_app: boolean }>}
  */
 export function extrairQuadrosPilhaNavegador(pilha) {
-  if (!pilha || typeof pilha !== "string") {
+  if (!pilha || typeof pilha !== 'string') {
     return [];
   }
 
   const quadros = [];
-  const linhas = pilha.split("\n");
+  const linhas = pilha.split('\n');
 
   for (const linhaBruta of linhas) {
     const linha = linhaBruta.trim();
 
-    // Formato V8: at nomeFuncao (https://...:linha:coluna) ou at https://...:linha:coluna
     const matchV8 = linha.match(
-      /^at\s+(?:(.+?)\s+\((.+):(\d+):(\d+)\)|(.+):(\d+):(\d+))$/
+      /^at\s+(?:(.+?)\s+\((.+):(\d+):(\d+)\)|(.+):(\d+):(\d+))$/,
     );
     if (matchV8) {
-      const funcao = matchV8[1] ? matchV8[1].trim() : "<anonymous>";
+      const funcao = matchV8[1] ? matchV8[1].trim() : '<anonymous>';
       const arquivo = (matchV8[2] || matchV8[5]).trim();
       const lineno = parseInt(matchV8[3] || matchV8[6], 10);
       const colno = parseInt(matchV8[4] || matchV8[7], 10);
@@ -108,15 +100,14 @@ export function extrairQuadrosPilhaNavegador(pilha) {
         function: funcao,
         lineno,
         colno,
-        in_app: !arquivo.includes("node_modules"),
+        in_app: !arquivo.includes('node_modules'),
       });
       continue;
     }
 
-    // Formato Firefox/Safari: nomeFuncao@https://...:linha:coluna
     const matchFx = linha.match(/^(.*?)@(.+):(\d+):(\d+)$/);
     if (matchFx) {
-      const funcao = matchFx[1].trim() || "<anonymous>";
+      const funcao = matchFx[1].trim() || '<anonymous>';
       const arquivo = matchFx[2].trim();
       const lineno = parseInt(matchFx[3], 10);
       const colno = parseInt(matchFx[4], 10);
@@ -125,7 +116,7 @@ export function extrairQuadrosPilhaNavegador(pilha) {
         function: funcao,
         lineno,
         colno,
-        in_app: !arquivo.includes("node_modules"),
+        in_app: !arquivo.includes('node_modules'),
       });
     }
   }
@@ -135,21 +126,12 @@ export function extrairQuadrosPilhaNavegador(pilha) {
 
 /**
  * Extrai a lista de imagens para resolução de Source Maps via Debug IDs (`debug_meta.images`).
- * Lê os mapas `_sentryDebugIds` e `_debugIds` injetados no escopo global durante o build do Vite,
- * associando cada quadro da exceção ao UUID do chunk correspondente.
  *
  * @param {Array<{ filename: string }> | null | undefined} quadros
  * @param {Record<string, any> | null | undefined} [objetoGlobal]
  * @returns {Array<{ type: 'sourcemap', code_file: string, debug_id: string }>}
  */
-export function extrairImagensDebugMeta(
-  quadros,
-  objetoGlobal = typeof window !== "undefined"
-    ? window
-    : typeof globalThis !== "undefined"
-    ? globalThis
-    : null
-) {
+export function extrairImagensDebugMeta(quadros, objetoGlobal = window) {
   if (!quadros || !quadros.length || !objetoGlobal) {
     return [];
   }
@@ -164,12 +146,12 @@ export function extrairImagensDebugMeta(
   const mapaArquivoParaDebugId = new Map();
 
   const processarMapa = (mapa) => {
-    if (!mapa || typeof mapa !== "object") return;
+    if (!mapa || typeof mapa !== 'object') return;
     for (const [chavePilha, debugId] of Object.entries(mapa)) {
-      if (typeof debugId !== "string" || !debugId) continue;
+      if (typeof debugId !== 'string' || !debugId) continue;
       const quadrosChave = extrairQuadrosPilhaNavegador(chavePilha);
       const ultimoQuadro = quadrosChave[quadrosChave.length - 1];
-      if (ultimoQuadro && ultimoQuadro.filename) {
+      if (ultimoQuadro) {
         mapaArquivoParaDebugId.set(ultimoQuadro.filename, debugId);
       }
     }
@@ -188,7 +170,7 @@ export function extrairImagensDebugMeta(
       const debugId = mapaArquivoParaDebugId.get(arquivo);
       if (debugId) {
         imagens.push({
-          type: "sourcemap",
+          type: 'sourcemap',
           code_file: arquivo,
           debug_id: debugId,
         });
@@ -203,34 +185,34 @@ export function extrairImagensDebugMeta(
  * Resolve deterministicamente o ambiente operacional (`development`, `preview` ou `production`)
  * a partir da URL da página quando nenhum ambiente explícito é fornecido.
  * @param {string} urlPagina
- * @returns {"development" | "preview" | "production"}
+ * @returns {'development' | 'preview' | 'production'}
  */
 export function resolverAmbientePorUrl(urlPagina) {
   if (!urlPagina) {
-    return "production";
+    return 'production';
   }
   try {
     const hostname = new URL(urlPagina).hostname.toLowerCase();
     if (
-      hostname === "localhost" ||
-      hostname === "127.0.0.1" ||
-      hostname === "[::1]" ||
-      hostname.endsWith(".local")
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname === '[::1]' ||
+      hostname.endsWith('.local')
     ) {
-      return "development";
+      return 'development';
     }
-    if (hostname === "arestaclimb.com" || hostname === "www.arestaclimb.com") {
-      return "production";
+    if (hostname === 'arestaclimb.com' || hostname === 'www.arestaclimb.com') {
+      return 'production';
     }
-    return "preview";
+    return 'preview';
   } catch {
-    return "production";
+    return 'production';
   }
 }
 
 /**
  * Indica se todos os quadros da pilha pertencem exclusivamente a scripts injetados
- * por WebViews de terceiros (ex.: Instagram `iabjs://`) ou extensões de navegador.
+ * por WebViews de terceiros ou extensões de navegador.
  * @param {Array<{ filename: string }> | null | undefined} quadros
  * @returns {boolean}
  */
@@ -239,16 +221,12 @@ export function ehExcecaoScriptExternoInjetado(quadros) {
     return false;
   }
   return quadros.every((quadro) =>
-    PADRAO_PROTOCOLO_EXTERNO_INJETADO.test(quadro.filename)
+    PADRAO_PROTOCOLO_EXTERNO_INJETADO.test(quadro.filename),
   );
 }
 
-/**
- * Gera um identificador hexadecimal de 32 caracteres para o evento do Sentry.
- * @returns {string}
- */
 function gerarIdEventoHex() {
-  return crypto.randomUUID().replace(/-/g, "");
+  return crypto.randomUUID().replace(/-/g, '');
 }
 
 /**
@@ -261,18 +239,18 @@ function gerarIdEventoHex() {
  *   urlPagina?: string,
  *   userAgent?: string,
  *   estaOnline?: boolean,
- *   fetchImpl?: typeof fetch
+ *   fetchImpl?: typeof fetch,
+ *   objetoGlobal?: Record<string, any> | null,
  * }} [opcoes]
  * @returns {Promise<boolean>}
  */
 export async function enviarExcecaoSentryWeb(erro, opcoes = {}) {
+  const objetoGlobal = opcoes.objetoGlobal !== undefined ? opcoes.objetoGlobal : window;
   const dsnEfetivo =
     opcoes.dsn !== undefined
       ? opcoes.dsn
-      : (typeof window !== "undefined" && window.__ARESTA_SENTRY_DSN__) ||
-        (typeof import.meta !== "undefined" &&
-          import.meta.env &&
-          import.meta.env.VITE_SENTRY_DSN) ||
+      : (objetoGlobal && objetoGlobal.__ARESTA_SENTRY_DSN__) ||
+        import.meta.env.VITE_SENTRY_DSN ||
         DSN_SENTRY_WEB_PADRAO;
 
   const config = extrairConfiguracaoDsnSentry(dsnEfetivo);
@@ -281,59 +259,44 @@ export async function enviarExcecaoSentryWeb(erro, opcoes = {}) {
   }
 
   const estaOnline =
-    opcoes.estaOnline !== undefined
-      ? opcoes.estaOnline
-      : typeof navigator !== "undefined"
-      ? navigator.onLine !== false
-      : true;
+    opcoes.estaOnline !== undefined ? opcoes.estaOnline : navigator.onLine !== false;
 
   if (ehErroDeRedeOffline(erro, estaOnline)) {
     return false;
   }
 
   const ehInstanciaErro = erro instanceof Error;
-  const tipoErro = ehInstanciaErro ? erro.name || "Error" : "UnhandledError";
+  const tipoErro = ehInstanciaErro ? erro.name || 'Error' : 'UnhandledError';
   const mensagemErro = ehInstanciaErro
     ? erro.message
-    : typeof erro === "string"
-    ? erro
-    : JSON.stringify(erro);
+    : typeof erro === 'string'
+      ? erro
+      : JSON.stringify(erro);
   const quadros = ehInstanciaErro ? extrairQuadrosPilhaNavegador(erro.stack) : [];
   if (ehExcecaoScriptExternoInjetado(quadros)) {
     return false;
   }
 
-  const objetoGlobal =
-    typeof window !== "undefined"
-      ? window
-      : typeof globalThis !== "undefined"
-      ? globalThis
-      : null;
   const imagensDebugMeta = extrairImagensDebugMeta(quadros, objetoGlobal);
-
   const eventId = gerarIdEventoHex();
   const timestamp = new Date().toISOString();
-  const servico = opcoes.servico || "aresta-web";
-  const urlPagina =
-    opcoes.urlPagina ||
-    (typeof window !== "undefined" && window.location ? window.location.href : "");
+  const servico = opcoes.servico || 'aresta-web';
+  const urlPagina = opcoes.urlPagina !== undefined ? opcoes.urlPagina : window.location.href;
   const ambiente = opcoes.ambiente || resolverAmbientePorUrl(urlPagina);
-  const userAgent =
-    opcoes.userAgent ||
-    (typeof navigator !== "undefined" ? navigator.userAgent : "");
+  const userAgent = opcoes.userAgent !== undefined ? opcoes.userAgent : navigator.userAgent;
 
   const payloadEvento = {
     event_id: eventId,
     timestamp,
-    platform: "javascript",
-    level: "error",
+    platform: 'javascript',
+    level: 'error',
     environment: ambiente,
     tags: {
       service: servico,
     },
     request: {
       url: urlPagina,
-      headers: userAgent ? { "User-Agent": userAgent } : {},
+      headers: userAgent ? { 'User-Agent': userAgent } : {},
     },
     exception: {
       values: [
@@ -354,18 +317,18 @@ export async function enviarExcecaoSentryWeb(erro, opcoes = {}) {
     sent_at: timestamp,
     dsn: dsnEfetivo,
   });
-  const cabecalhoItem = JSON.stringify({ type: "event" });
+  const cabecalhoItem = JSON.stringify({ type: 'event' });
   const corpoEnvelope = `${cabecalhoEnvelope}\n${cabecalhoItem}\n${JSON.stringify(
-    payloadEvento
+    payloadEvento,
   )}\n`;
 
   const funcaoFetch = opcoes.fetchImpl || globalThis.fetch;
 
   try {
     await funcaoFetch(config.urlEnvelope, {
-      method: "POST",
+      method: 'POST',
       headers: {
-        "Content-Type": "application/x-sentry-envelope",
+        'Content-Type': 'application/x-sentry-envelope',
       },
       body: corpoEnvelope,
       keepalive: true,
@@ -386,19 +349,14 @@ const alvosMonitorados = new WeakSet();
  *   dsn?: string,
  *   servico?: string,
  *   ambiente?: string,
- *   fetchImpl?: typeof fetch
+ *   fetchImpl?: typeof fetch,
  * }} [opcoes]
- * @returns {() => void} Função para remover os ouvintes registrados
+ * @returns {() => void}
  */
 export function inicializarMonitoramentoErrosSentry(opcoes = {}) {
-  const alvo =
-    opcoes.alvoGlobal !== undefined
-      ? opcoes.alvoGlobal
-      : typeof window !== "undefined"
-      ? window
-      : null;
+  const alvo = opcoes.alvoGlobal !== undefined ? opcoes.alvoGlobal : window;
 
-  if (!alvo || typeof alvo.addEventListener !== "function") {
+  if (!alvo || typeof alvo.addEventListener !== 'function') {
     return () => {};
   }
 
@@ -411,21 +369,21 @@ export function inicializarMonitoramentoErrosSentry(opcoes = {}) {
     const erroExtraido =
       evento && evento.error
         ? evento.error
-        : new Error((evento && evento.message) || "Erro desconhecido de script");
+        : new Error((evento && evento.message) || 'Erro desconhecido de script');
     void enviarExcecaoSentryWeb(erroExtraido, opcoes);
   };
 
   const aoRejeitarPromise = (evento) => {
-    const motivo = evento && "reason" in evento ? evento.reason : "Promise rejeitada";
+    const motivo = evento && 'reason' in evento ? evento.reason : 'Promise rejeitada';
     void enviarExcecaoSentryWeb(motivo, opcoes);
   };
 
-  alvo.addEventListener("error", aoOcorrerErro);
-  alvo.addEventListener("unhandledrejection", aoRejeitarPromise);
+  alvo.addEventListener('error', aoOcorrerErro);
+  alvo.addEventListener('unhandledrejection', aoRejeitarPromise);
 
   return () => {
     alvosMonitorados.delete(alvo);
-    alvo.removeEventListener("error", aoOcorrerErro);
-    alvo.removeEventListener("unhandledrejection", aoRejeitarPromise);
+    alvo.removeEventListener('error', aoOcorrerErro);
+    alvo.removeEventListener('unhandledrejection', aoRejeitarPromise);
   };
 }

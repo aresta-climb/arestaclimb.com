@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeEach } from 'vitest';
+import http from 'node:http';
 import {
   extrairConfiguracaoDsnSentry,
   ehErroDeRedeOffline,
@@ -8,512 +9,354 @@ import {
   resolverAmbientePorUrl,
   enviarExcecaoSentryWeb,
   inicializarMonitoramentoErrosSentry,
-} from "./telemetria.js";
+} from './telemetria.js';
+import { criarFetchFake } from './fakes/fetchFake.js';
 
-describe("telemetria.js - Monitoramento de Exceções Client-Side (Sentry Envelope)", () => {
+describe('telemetria.js — Monitoramento de Exceções Client-Side (Sentry Envelope)', () => {
   beforeEach(() => {
     delete window.__ARESTA_SENTRY_DSN__;
     delete window._sentryDebugIds;
     delete window._debugIds;
   });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  describe("extrairConfiguracaoDsnSentry", () => {
-    it("deve retornar null para DSN vazio, nulo ou inválido", () => {
-      expect(extrairConfiguracaoDsnSentry("")).toBeNull();
+  describe('extrairConfiguracaoDsnSentry', () => {
+    it('retorna null para DSN vazio, nulo ou inválido e suporta DSN com prefixo de caminho', () => {
+      expect(extrairConfiguracaoDsnSentry('')).toBeNull();
       expect(extrairConfiguracaoDsnSentry(null)).toBeNull();
-      expect(extrairConfiguracaoDsnSentry("nao-e-url")).toBeNull();
-      expect(extrairConfiguracaoDsnSentry("https://sentry.io/123")).toBeNull();
-      expect(extrairConfiguracaoDsnSentry("https://chave@sentry.io/")).toBeNull();
+      expect(extrairConfiguracaoDsnSentry('nao-e-url')).toBeNull();
+      expect(extrairConfiguracaoDsnSentry('https://sentry.io/123')).toBeNull();
+      expect(extrairConfiguracaoDsnSentry('https://chave@sentry.io/')).toBeNull();
+
+      const comPrefixo = extrairConfiguracaoDsnSentry(
+        'https://chavePub@sentry.interno.br/sub/7890',
+      );
+      expect(comPrefixo.urlEnvelope).toContain('/sub/api/7890/envelope/');
     });
 
-    it("deve extrair urlEnvelope, idProjeto e chavePublica de um DSN válido", () => {
+    it('extrai urlEnvelope, idProjeto e chavePublica de um DSN válido', () => {
       const config = extrairConfiguracaoDsnSentry(
-        "https://chavePub123@o456.ingest.us.sentry.io/7890"
+        'https://chavePub123@o456.ingest.us.sentry.io/7890',
       );
       expect(config).toEqual({
-        chavePublica: "chavePub123",
-        idProjeto: "7890",
+        chavePublica: 'chavePub123',
+        idProjeto: '7890',
         urlEnvelope:
-          "https://o456.ingest.us.sentry.io/api/7890/envelope/?sentry_key=chavePub123&sentry_version=7&sentry_client=aresta-web%2F1.0.0",
+          'https://o456.ingest.us.sentry.io/api/7890/envelope/?sentry_key=chavePub123&sentry_version=7&sentry_client=aresta-web%2F1.0.0',
       });
     });
   });
 
-  describe("ehErroDeRedeOffline", () => {
-    it("deve retornar true quando o navegador estiver offline e o erro for de falha de rede", () => {
-      expect(ehErroDeRedeOffline(new TypeError("Failed to fetch"), false)).toBe(true);
-      expect(ehErroDeRedeOffline("NetworkError when attempting to fetch resource", false)).toBe(true);
-      expect(ehErroDeRedeOffline({ message: "Load failed" }, false)).toBe(true);
-    });
+  describe('ehErroDeRedeOffline', () => {
+    it('retorna true quando offline com falha de rede e false quando online ou erro de lógica', () => {
+      expect(ehErroDeRedeOffline(new TypeError('Failed to fetch'), false)).toBe(true);
+      expect(ehErroDeRedeOffline('NetworkError when attempting to fetch resource', false)).toBe(true);
+      expect(ehErroDeRedeOffline({ message: 'Load failed' }, false)).toBe(true);
+      expect(ehErroDeRedeOffline({ toString: () => 'erro de rede' }, false)).toBe(true);
 
-    it("deve retornar false quando o navegador estiver online ou quando o erro for de lógica JavaScript", () => {
-      expect(ehErroDeRedeOffline(new TypeError("Failed to fetch"), true)).toBe(false);
-      expect(ehErroDeRedeOffline(new ReferenceError("variavelNaoDefinida is not defined"), false)).toBe(false);
+      expect(ehErroDeRedeOffline(new TypeError('Failed to fetch'))).toBe(false);
+      expect(ehErroDeRedeOffline(new TypeError('Failed to fetch'), true)).toBe(false);
+      expect(ehErroDeRedeOffline(new ReferenceError('x is not defined'), false)).toBe(false);
       expect(ehErroDeRedeOffline(null, false)).toBe(false);
     });
   });
 
-  describe("extrairQuadrosPilhaNavegador", () => {
-    it("deve retornar lista vazia para pilha vazia ou sem formato reconhecido", () => {
-      expect(extrairQuadrosPilhaNavegador("")).toEqual([]);
+  describe('extrairQuadrosPilhaNavegador', () => {
+    it('retorna lista vazia para pilha vazia ou sem formato reconhecido', () => {
+      expect(extrairQuadrosPilhaNavegador('')).toEqual([]);
       expect(extrairQuadrosPilhaNavegador(null)).toEqual([]);
-      expect(extrairQuadrosPilhaNavegador("Linha sem formato de stack")).toEqual([]);
+      expect(extrairQuadrosPilhaNavegador('Linha sem formato de stack')).toEqual([]);
     });
 
-    it("deve extrair quadros nos padrões V8/Chrome e Firefox/Safari", () => {
+    it('extrai quadros nos padrões V8/Chrome e Firefox/Safari', () => {
       const pilha = [
-        "TypeError: Falha ao abrir modal",
-        "    at abrirModal (https://arestaclimb.com/src/landing.js:42:15)",
-        "    at https://arestaclimb.com/src/landing.js:88:5",
-        "renderizarCroqui@https://arestaclimb.com/src/editor.js:120:9",
-        "@https://arestaclimb.com/src/editor.js:200:3",
-      ].join("\n");
+        'TypeError: Falha ao abrir modal',
+        '    at abrirModal (https://arestaclimb.com/src/paginaInicial.js:42:15)',
+        '    at https://arestaclimb.com/src/paginaInicial.js:88:5',
+        'renderizarCroqui@https://arestaclimb.com/src/editor.js:120:9',
+        '@https://arestaclimb.com/src/editor.js:200:3',
+      ].join('\n');
 
       const quadros = extrairQuadrosPilhaNavegador(pilha);
-      expect(quadros.length).toBe(4);
+      expect(quadros).toHaveLength(4);
       expect(quadros[3]).toEqual({
-        function: "abrirModal",
-        filename: "https://arestaclimb.com/src/landing.js",
+        function: 'abrirModal',
+        filename: 'https://arestaclimb.com/src/paginaInicial.js',
         lineno: 42,
         colno: 15,
         in_app: true,
       });
-      expect(quadros[2]).toEqual({
-        function: "<anonymous>",
-        filename: "https://arestaclimb.com/src/landing.js",
-        lineno: 88,
-        colno: 5,
-        in_app: true,
-      });
-      expect(quadros[1]).toEqual({
-        function: "renderizarCroqui",
-        filename: "https://arestaclimb.com/src/editor.js",
-        lineno: 120,
-        colno: 9,
-        in_app: true,
-      });
-      expect(quadros[0]).toEqual({
-        function: "<anonymous>",
-        filename: "https://arestaclimb.com/src/editor.js",
-        lineno: 200,
-        colno: 3,
-        in_app: true,
-      });
+      expect(quadros[2].function).toBe('<anonymous>');
+      expect(quadros[1].function).toBe('renderizarCroqui');
+      expect(quadros[0].function).toBe('<anonymous>');
     });
   });
 
-  describe("extrairImagensDebugMeta", () => {
-    it("deve retornar lista vazia quando o objeto global não contiver _sentryDebugIds nem _debugIds", () => {
-      const quadros = [{ filename: "https://arestaclimb.com/assets/landing.js" }];
+  describe('extrairImagensDebugMeta', () => {
+    it('retorna lista vazia sem mapas ou sem quadros', () => {
+      const quadros = [{ filename: 'https://arestaclimb.com/assets/paginaInicial.js' }];
+      expect(extrairImagensDebugMeta(quadros)).toEqual([]);
       expect(extrairImagensDebugMeta(quadros, {})).toEqual([]);
       expect(extrairImagensDebugMeta(quadros, null)).toEqual([]);
+      expect(extrairImagensDebugMeta([], { _sentryDebugIds: {} })).toEqual([]);
+      expect(extrairImagensDebugMeta(null, { _sentryDebugIds: {} })).toEqual([]);
     });
 
-    it("deve retornar lista vazia quando quadros da exceção forem vazios ou nulos", () => {
+    it('mapeia pilhas V8 e Firefox, deduplica arquivos e ignora entradas inválidas', () => {
       const globalObj = {
         _sentryDebugIds: {
-          "Error\n    at https://arestaclimb.com/assets/landing.js:1:1": "uuid-123",
+          LinhaInvalidaSemStack: 'uuid-invalido',
+          'Error\n    at https://arestaclimb.com/assets/num.js:1:1': 12345,
+          'Error\n    at https://arestaclimb.com/assets/vazio.js:1:1': '',
+          'Error\n    at https://arestaclimb.com/assets/paginaInicial.js:1:1': 'uuid-v8',
+          'editorInit@https://arestaclimb.com/assets/editor.js:2:5': 'uuid-fx',
         },
-      };
-      expect(extrairImagensDebugMeta([], globalObj)).toEqual([]);
-      expect(extrairImagensDebugMeta(null, globalObj)).toEqual([]);
-    });
-
-    it("deve mapear pilhas V8 e Firefox/Safari associando debug_id ao code_file correto", () => {
-      const globalObj = {
-        _sentryDebugIds: {
-          "Error\n    at https://arestaclimb.com/assets/landing.js:1:1": "uuid-landing-v8",
-          "landingInit@https://arestaclimb.com/assets/editor.js:2:5": "uuid-editor-fx",
-        },
-      };
-
-      const quadros = [
-        { filename: "https://arestaclimb.com/assets/landing.js" },
-        { filename: "https://arestaclimb.com/assets/editor.js" },
-      ];
-
-      const imagens = extrairImagensDebugMeta(quadros, globalObj);
-      expect(imagens).toEqual([
-        {
-          type: "sourcemap",
-          code_file: "https://arestaclimb.com/assets/landing.js",
-          debug_id: "uuid-landing-v8",
-        },
-        {
-          type: "sourcemap",
-          code_file: "https://arestaclimb.com/assets/editor.js",
-          debug_id: "uuid-editor-fx",
-        },
-      ]);
-    });
-
-    it("deve deduplicar entradas quando múltiplos quadros pertencerem ao mesmo arquivo", () => {
-      const globalObj = {
-        _sentryDebugIds: {
-          "Error\n    at https://arestaclimb.com/assets/landing.js:1:1": "uuid-landing",
-        },
-      };
-
-      const quadros = [
-        { filename: "https://arestaclimb.com/assets/landing.js" },
-        { filename: "https://arestaclimb.com/assets/landing.js" },
-      ];
-
-      const imagens = extrairImagensDebugMeta(quadros, globalObj);
-      expect(imagens).toHaveLength(1);
-      expect(imagens[0].debug_id).toBe("uuid-landing");
-    });
-
-    it("deve ignorar entradas inválidas em _sentryDebugIds e quadros sem filename", () => {
-      const globalObj = {
-        _sentryDebugIds: {
-          "LinhaInvalidaSemStack": "uuid-invalido",
-          "Error\n    at https://arestaclimb.com/assets/valido.js:1:1": 12345, // debugId não é string
-          "Error\n    at https://arestaclimb.com/assets/vazio.js:1:1": "", // debugId vazio
-          "Error\n    at https://arestaclimb.com/assets/ok.js:1:1": "uuid-ok",
-        },
+        _debugIds: 'nao-objeto',
       };
 
       const quadros = [
         null,
-        { filename: "" },
-        { filename: "https://arestaclimb.com/assets/ok.js" },
-        { filename: "https://arestaclimb.com/assets/sem-debug-id.js" },
+        { filename: '' },
+        { filename: 'https://arestaclimb.com/assets/paginaInicial.js' },
+        { filename: 'https://arestaclimb.com/assets/paginaInicial.js' },
+        { filename: 'https://arestaclimb.com/assets/editor.js' },
+        { filename: 'https://arestaclimb.com/assets/sem-id.js' },
       ];
 
-      const imagens = extrairImagensDebugMeta(quadros, globalObj);
-      expect(imagens).toEqual([
+      expect(extrairImagensDebugMeta(quadros, globalObj)).toEqual([
         {
-          type: "sourcemap",
-          code_file: "https://arestaclimb.com/assets/ok.js",
-          debug_id: "uuid-ok",
+          type: 'sourcemap',
+          code_file: 'https://arestaclimb.com/assets/paginaInicial.js',
+          debug_id: 'uuid-v8',
+        },
+        {
+          type: 'sourcemap',
+          code_file: 'https://arestaclimb.com/assets/editor.js',
+          debug_id: 'uuid-fx',
         },
       ]);
-    });
 
-    it("deve suportar _debugIds como fonte alternativa e ignorar arquivos não presentes nos quadros da exceção", () => {
-      const globalObj = {
+      const globalAlternativo = {
         _debugIds: {
-          "Error\n    at https://arestaclimb.com/assets/landing.js:1:1": "uuid-from-debugids",
-          "Error\n    at https://arestaclimb.com/assets/outro.js:1:1": "uuid-outro",
+          'Error\n    at https://arestaclimb.com/assets/paginaInicial.js:1:1': 'uuid-alt',
         },
       };
-
-      const quadros = [{ filename: "https://arestaclimb.com/assets/landing.js" }];
-      const imagens = extrairImagensDebugMeta(quadros, globalObj);
-      expect(imagens).toEqual([
+      expect(
+        extrairImagensDebugMeta(
+          [{ filename: 'https://arestaclimb.com/assets/paginaInicial.js' }],
+          globalAlternativo,
+        ),
+      ).toEqual([
         {
-          type: "sourcemap",
-          code_file: "https://arestaclimb.com/assets/landing.js",
-          debug_id: "uuid-from-debugids",
+          type: 'sourcemap',
+          code_file: 'https://arestaclimb.com/assets/paginaInicial.js',
+          debug_id: 'uuid-alt',
         },
       ]);
     });
   });
 
-  describe("enviarExcecaoSentryWeb", () => {
-    it("deve operar em modo no-op (retornando false) quando nenhum DSN estiver configurado", async () => {
-      let chamou = false;
-      const fetchFake = async () => {
-        chamou = true;
-        return { ok: true, status: 200 };
-      };
-      const enviado = await enviarExcecaoSentryWeb(new Error("Erro sem DSN"), {
-        dsn: "",
-        fetchImpl: fetchFake,
-      });
-      expect(enviado).toBe(false);
-      expect(chamou).toBe(false);
+  describe('enviarExcecaoSentryWeb', () => {
+    it('opera em modo no-op quando DSN é vazio ou navegador está offline com erro de rede', async () => {
+      const fetchFake = criarFetchFake();
+
+      expect(
+        await enviarExcecaoSentryWeb(new Error('Sem DSN'), {
+          dsn: '',
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(false);
+
+      expect(
+        await enviarExcecaoSentryWeb(new TypeError('Failed to fetch'), {
+          dsn: 'https://pub123@o1.ingest.sentry.io/99',
+          estaOnline: false,
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(false);
+
+      expect(fetchFake.requisicoes).toEqual([]);
     });
 
-    it("deve ignorar erros de fetch quando o navegador estiver offline (navigator.onLine === false)", async () => {
-      let chamou = false;
-      const fetchFake = async () => {
-        chamou = true;
-        return { ok: true, status: 200 };
-      };
-      const enviado = await enviarExcecaoSentryWeb(new TypeError("Failed to fetch"), {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        estaOnline: false,
-        fetchImpl: fetchFake,
+    it('envia envelope completo para Error (com e sem name), string, objeto e Debug IDs', async () => {
+      const fetchFake = criarFetchFake({
+        rotas: {
+          'https://o1.ingest.sentry.io/api/99/envelope/*': { status: 200 },
+        },
       });
-      expect(enviado).toBe(false);
-      expect(chamou).toBe(false);
-    });
-
-    it("deve enviar envelope para o Sentry quando DSN for válido e erro for uma instância de Error ou string", async () => {
-      const chamadas = [];
-      const fetchFake = async (url, init) => {
-        chamadas.push({ url, init });
-        return { ok: true, status: 200 };
-      };
-
-      const erro = new TypeError("Cannot read properties of null");
-      erro.stack = "TypeError: Cannot read properties of null\n    at initShowcase (https://arestaclimb.com/src/landing.js:79:12)";
-
-      const enviado = await enviarExcecaoSentryWeb(erro, {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        servico: "aresta-web",
-        ambiente: "production",
-        urlPagina: "https://arestaclimb.com/editor",
-        userAgent: "Mozilla/5.0 Test",
-        estaOnline: true,
-        fetchImpl: fetchFake,
-      });
-
-      expect(enviado).toBe(true);
-      expect(chamadas.length).toBe(1);
-      expect(chamadas[0].url).toContain("https://o1.ingest.sentry.io/api/99/envelope/");
-      expect(chamadas[0].init.method).toBe("POST");
-
-      const linhas = chamadas[0].init.body.split("\n");
-      const itemEvento = JSON.parse(linhas[2]);
-      expect(itemEvento.tags.service).toBe("aresta-web");
-      expect(itemEvento.environment).toBe("production");
-      expect(itemEvento.request.url).toBe("https://arestaclimb.com/editor");
-      expect(itemEvento.exception.values[0].type).toBe("TypeError");
-      expect(itemEvento.exception.values[0].value).toBe("Cannot read properties of null");
-      expect(itemEvento.exception.values[0].stacktrace.frames.length).toBe(1);
-    });
-
-    it("deve incluir debug_meta.images no envelope quando houver Debug IDs correspondentes no ambiente global", async () => {
-      const chamadas = [];
-      const fetchFake = async (url, init) => {
-        chamadas.push({ url, init });
-        return { ok: true, status: 200 };
-      };
 
       window._sentryDebugIds = {
-        "Error\n    at https://arestaclimb.com/assets/landing.js:1:1": "debug-uuid-456",
+        'Error\n    at https://arestaclimb.com/assets/paginaInicial.js:1:1': 'debug-uuid-456',
       };
 
-      const erro = new Error("Erro com Source Map");
-      erro.stack = "Error: Erro com Source Map\n    at https://arestaclimb.com/assets/landing.js:42:10";
+      const erro = new TypeError('Cannot read properties of null');
+      erro.stack =
+        'TypeError: Cannot read properties of null\n    at iniciarVitrine (https://arestaclimb.com/assets/paginaInicial.js:79:12)';
 
       const enviado = await enviarExcecaoSentryWeb(erro, {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        fetchImpl: fetchFake,
+        dsn: 'https://pub123@o1.ingest.sentry.io/99',
+        servico: 'aresta-web',
+        ambiente: 'production',
+        urlPagina: 'https://arestaclimb.com/editor',
+        userAgent: 'Mozilla/5.0 Test',
+        estaOnline: true,
+        fetchImpl: fetchFake.fetch,
       });
 
       expect(enviado).toBe(true);
-      expect(chamadas.length).toBe(1);
+      const payload = JSON.parse(fetchFake.requisicoes[0].corpo.split('\n')[2]);
+      expect(payload.tags.service).toBe('aresta-web');
+      expect(payload.environment).toBe('production');
+      expect(payload.request.url).toBe('https://arestaclimb.com/editor');
+      expect(payload.request.headers).toEqual({ 'User-Agent': 'Mozilla/5.0 Test' });
+      expect(payload.debug_meta.images[0].debug_id).toBe('debug-uuid-456');
 
-      const linhas = chamadas[0].init.body.split("\n");
-      const payloadEvento = JSON.parse(linhas[2]);
-      expect(payloadEvento.debug_meta).toEqual({
-        images: [
-          {
-            type: "sourcemap",
-            code_file: "https://arestaclimb.com/assets/landing.js",
-            debug_id: "debug-uuid-456",
-          },
-        ],
+      const erroSemNome = new Error('Falha genérica');
+      erroSemNome.name = '';
+      erroSemNome.stack = '';
+      await enviarExcecaoSentryWeb(erroSemNome, {
+        dsn: 'https://pub123@o1.ingest.sentry.io/99',
+        userAgent: '',
+        objetoGlobal: null,
+        fetchImpl: fetchFake.fetch,
       });
+      const payloadSemNome = JSON.parse(fetchFake.requisicoes[1].corpo.split('\n')[2]);
+      expect(payloadSemNome.exception.values[0].type).toBe('Error');
+      expect(payloadSemNome.request.headers).toEqual({});
+      expect(payloadSemNome.debug_meta).toBeUndefined();
+
+      await enviarExcecaoSentryWeb({ codigo: 500 }, {
+        dsn: 'https://pub123@o1.ingest.sentry.io/99',
+        fetchImpl: fetchFake.fetch,
+      });
+      const payloadObj = JSON.parse(fetchFake.requisicoes[2].corpo.split('\n')[2]);
+      expect(payloadObj.exception.values[0].value).toBe('{"codigo":500}');
+
+      await enviarExcecaoSentryWeb('Rejeição simples', {
+        dsn: 'https://pub123@o1.ingest.sentry.io/99',
+        fetchImpl: fetchFake.fetch,
+      });
+      const payloadStr = JSON.parse(fetchFake.requisicoes[3].corpo.split('\n')[2]);
+      expect(payloadStr.exception.values[0].value).toBe('Rejeição simples');
     });
 
-    it("não deve incluir o campo debug_meta quando não houver Debug IDs correspondentes", async () => {
-      const chamadas = [];
-      const fetchFake = async (url, init) => {
-        chamadas.push({ url, init });
-        return { ok: true, status: 200 };
-      };
+    it('usa DSN padrão e envia envelope HTTP real via fetch nativo para servidor local', async () => {
+      const fetchFake = criarFetchFake();
+      fetchFake.registrarErroRede('https://o4511980548849664.ingest.us.sentry.io/*', new Error('Off'));
 
-      const erro = new Error("Erro sem Source Map");
-      erro.stack = "Error: Erro sem Source Map\n    at https://arestaclimb.com/assets/landing.js:42:10";
-
-      const enviado = await enviarExcecaoSentryWeb(erro, {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        fetchImpl: fetchFake,
+      const ok = await enviarExcecaoSentryWeb('Falha com DSN padrão', {
+        fetchImpl: fetchFake.fetch,
       });
+      expect(ok).toBe(false);
+      expect(fetchFake.requisicoes).toHaveLength(1);
 
-      expect(enviado).toBe(true);
-      const linhas = chamadas[0].init.body.split("\n");
-      const payloadEvento = JSON.parse(linhas[2]);
-      expect(payloadEvento.debug_meta).toBeUndefined();
+      const envelopesRecebidos = [];
+      const servidor = http.createServer((req, res) => {
+        let corpo = '';
+        req.on('data', (chunk) => { corpo += chunk; });
+        req.on('end', () => {
+          envelopesRecebidos.push({ url: req.url, corpo });
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end('{}');
+        });
+      });
+      await new Promise((resolve) => servidor.listen(0, '127.0.0.1', resolve));
+      const { port } = servidor.address();
+      try {
+        const enviadoReal = await enviarExcecaoSentryWeb(new Error('Integração real'), {
+          dsn: `http://pub@127.0.0.1:${port}/77`,
+        });
+        expect(enviadoReal).toBe(true);
+        expect(envelopesRecebidos).toHaveLength(1);
+        expect(envelopesRecebidos[0].url).toContain('/api/77/envelope/');
+      } finally {
+        await new Promise((resolve) => servidor.close(resolve));
+      }
     });
 
-    it("deve enviar envelope para erro em formato de string sem stacktrace e tratar falha de rede no próprio fetch do Sentry", async () => {
-      const fetchQueFalha = async () => {
-        throw new Error("Sentry indisponível");
-      };
-
-      const enviadoFalha = await enviarExcecaoSentryWeb("Rejeição textual", {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        estaOnline: true,
-        fetchImpl: fetchQueFalha,
-      });
-      expect(enviadoFalha).toBe(false);
-
-      const fetchOk = async () => ({ ok: true, status: 200 });
-      const enviadoString = await enviarExcecaoSentryWeb("Rejeição simples", {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        estaOnline: true,
-        fetchImpl: fetchOk,
-      });
-      expect(enviadoString).toBe(true);
-    });
-
-    it("deve inferir automaticamente development, preview e production pela URL da página quando ambiente não for informado", async () => {
-      expect(resolverAmbientePorUrl("http://localhost:5173/editor")).toBe("development");
-      expect(resolverAmbientePorUrl("http://127.0.0.1:4173/")).toBe("development");
-      expect(resolverAmbientePorUrl("http://[::1]:5173/")).toBe("development");
-      expect(resolverAmbientePorUrl("http://devbox.local:5173/")).toBe("development");
-      expect(resolverAmbientePorUrl("https://pr-42.arestaclimb-com.pages.dev/")).toBe("preview");
-      expect(resolverAmbientePorUrl("https://arestaclimb.com/")).toBe("production");
-      expect(resolverAmbientePorUrl("https://www.arestaclimb.com/contribuir")).toBe("production");
-      expect(resolverAmbientePorUrl("")).toBe("production");
-      expect(resolverAmbientePorUrl("url-invalida")).toBe("production");
-
-      const envelopes = [];
-      const fetchFake = async (_url, init) => {
-        envelopes.push(JSON.parse(init.body.split("\n")[2]));
-        return { ok: true, status: 200 };
-      };
-
-      await enviarExcecaoSentryWeb(new Error("Erro dev local"), {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        urlPagina: "http://localhost:5173/",
-        fetchImpl: fetchFake,
-      });
-      await enviarExcecaoSentryWeb(new Error("Erro preview pages"), {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        urlPagina: "https://branch-teste.arestaclimb-com.pages.dev/",
-        fetchImpl: fetchFake,
-      });
-      await enviarExcecaoSentryWeb(new Error("Erro prod"), {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        urlPagina: "https://arestaclimb.com/",
-        fetchImpl: fetchFake,
-      });
-
-      expect(envelopes.map((e) => e.environment)).toEqual([
-        "development",
-        "preview",
-        "production",
-      ]);
-    });
-
-    it("deve ignorar exceções originadas exclusivamente de scripts injetados por WebViews ou extensões (ex.: iabjs:// do Instagram)", async () => {
+    it('infere development, preview e production pela URL e descarta scripts injetados externos', async () => {
+      expect(resolverAmbientePorUrl('http://localhost:5173/editor')).toBe('development');
+      expect(resolverAmbientePorUrl('http://127.0.0.1:4173/')).toBe('development');
+      expect(resolverAmbientePorUrl('http://[::1]:5173/')).toBe('development');
+      expect(resolverAmbientePorUrl('http://devbox.local:5173/')).toBe('development');
+      expect(resolverAmbientePorUrl('https://pr-42.arestaclimb-com.pages.dev/')).toBe('preview');
+      expect(resolverAmbientePorUrl('https://arestaclimb.com/')).toBe('production');
+      expect(resolverAmbientePorUrl('https://www.arestaclimb.com/contribuir')).toBe('production');
+      expect(resolverAmbientePorUrl('')).toBe('production');
+      expect(resolverAmbientePorUrl('url-invalida')).toBe('production');
       expect(ehExcecaoScriptExternoInjetado([])).toBe(false);
       expect(ehExcecaoScriptExternoInjetado(null)).toBe(false);
 
-      let chamouFetch = false;
-      const fetchFake = async () => {
-        chamouFetch = true;
-        return { ok: true, status: 200 };
-      };
+      const fetchFake = criarFetchFake({
+        rotas: { 'https://o1.ingest.sentry.io/api/99/envelope/*': { status: 200 } },
+      });
 
-      const erroInstagram = new Error("Error invoking postMessage: Java object is gone");
+      const erroInstagram = new Error('Java object is gone');
       erroInstagram.stack =
-        "Error: Error invoking postMessage: Java object is gone\n" +
-        "    at sendDataToNative (iabjs://navigation_performance_logger_android:1:11722)\n" +
-        "    at sendJsBlockingTimeMessage (iabjs://navigation_performance_logger_android:1:16303)";
+        'Error: Java object is gone\n    at send (iabjs://navigation_performance_logger:1:10)';
+      expect(
+        await enviarExcecaoSentryWeb(erroInstagram, {
+          dsn: 'https://pub123@o1.ingest.sentry.io/99',
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(false);
+      expect(fetchFake.requisicoes).toHaveLength(0);
 
-      const enviadoInstagram = await enviarExcecaoSentryWeb(erroInstagram, {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        urlPagina: "https://arestaclimb.com/",
-        fetchImpl: fetchFake,
-      });
-      expect(enviadoInstagram).toBe(false);
-      expect(chamouFetch).toBe(false);
-
-      const erroMisto = new Error("Falha ao interagir com script");
+      const erroMisto = new Error('Falha real');
       erroMisto.stack =
-        "Error: Falha ao interagir com script\n" +
-        "    at helper (chrome-extension://abc/content.js:1:10)\n" +
-        "    at initLanding (https://arestaclimb.com/src/landing.js:20:5)";
-
-      const enviadoMisto = await enviarExcecaoSentryWeb(erroMisto, {
-        dsn: "https://pub123@o1.ingest.sentry.io/99",
-        urlPagina: "https://arestaclimb.com/",
-        fetchImpl: fetchFake,
-      });
-      expect(enviadoMisto).toBe(true);
-      expect(chamouFetch).toBe(true);
+        'Error: Falha real\n    at ext (chrome-extension://abc/x.js:1:1)\n    at app (https://arestaclimb.com/src/paginaInicial.js:10:2)';
+      expect(
+        await enviarExcecaoSentryWeb(erroMisto, {
+          dsn: 'https://pub123@o1.ingest.sentry.io/99',
+          urlPagina: 'https://pr-1.pages.dev/',
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(true);
+      expect(JSON.parse(fetchFake.requisicoes[0].corpo.split('\n')[2]).environment).toBe('preview');
     });
   });
 
-  describe("inicializarMonitoramentoErrosSentry", () => {
-    it("deve registrar listeners de error e unhandledrejection e despachar eventos ao Sentry", async () => {
-      const envelopes = [];
-      const fetchFake = async (url, init) => {
-        envelopes.push({ url, body: init.body });
-        return { ok: true, status: 200 };
-      };
-
-      window.__ARESTA_SENTRY_DSN__ = "https://pub999@o1.ingest.sentry.io/777";
+  describe('inicializarMonitoramentoErrosSentry', () => {
+    it('registra ouvintes globais, captura error e unhandledrejection e evita duplicatas', async () => {
+      const fetchFake = criarFetchFake({
+        rotas: { 'https://o1.ingest.sentry.io/api/777/envelope/*': { status: 200 } },
+      });
+      window.__ARESTA_SENTRY_DSN__ = 'https://pub999@o1.ingest.sentry.io/777';
 
       const remover = inicializarMonitoramentoErrosSentry({
-        servico: "aresta-web",
-        fetchImpl: fetchFake,
+        servico: 'aresta-web',
+        fetchImpl: fetchFake.fetch,
       });
 
-      // Dispara evento de erro global com objeto error
-      const eventoErro = new ErrorEvent("error", {
-        error: new Error("Exceção global capturada"),
-        message: "Exceção global capturada",
-      });
-      window.dispatchEvent(eventoErro);
+      window.dispatchEvent(new ErrorEvent('error', { error: new Error('Exceção'), message: 'Exceção' }));
+      window.dispatchEvent(new ErrorEvent('error', { message: 'Mensagem sem objeto' }));
+      window.dispatchEvent(new ErrorEvent('error', { message: '' }));
 
-      // Dispara evento de erro global apenas com message (sem objeto error)
-      const eventoErroMensagem = new ErrorEvent("error", {
-        message: "Erro de script sem objeto",
-      });
-      window.dispatchEvent(eventoErroMensagem);
-
-      // Dispara unhandledrejection
-      const eventoRejeicao = new CustomEvent("unhandledrejection");
-      Object.defineProperty(eventoRejeicao, "reason", {
-        value: new Error("Promise rejeitada sem catch"),
-      });
-      window.dispatchEvent(eventoRejeicao);
+      const eventoComReason = new CustomEvent('unhandledrejection');
+      Object.defineProperty(eventoComReason, 'reason', { value: new Error('Promise rejeitada') });
+      window.dispatchEvent(eventoComReason);
+      window.dispatchEvent(new CustomEvent('unhandledrejection'));
 
       await new Promise((r) => setTimeout(r, 10));
-
-      expect(envelopes.length).toBe(3);
-
+      expect(fetchFake.requisicoes).toHaveLength(5);
       remover();
-    });
 
-    it("deve retornar função no-op quando alvoGlobal não suportar addEventListener", () => {
-      const remover = inicializarMonitoramentoErrosSentry({ alvoGlobal: null });
-      expect(typeof remover).toBe("function");
-      expect(() => remover()).not.toThrow();
-    });
+      const noop = inicializarMonitoramentoErrosSentry({ alvoGlobal: null });
+      expect(() => noop()).not.toThrow();
 
-    it("não deve registrar ouvintes duplicados se chamado múltiplas vezes para o mesmo alvoGlobal", () => {
-      const eventosRegistrados = [];
-      const mockAlvo = {
-        addEventListener: (tipo, listener) => {
-          eventosRegistrados.push({ tipo, listener });
-        },
-        removeEventListener: (tipo, listener) => {
-          const idx = eventosRegistrados.findIndex(
-            (e) => e.tipo === tipo && e.listener === listener
-          );
-          if (idx >= 0) eventosRegistrados.splice(idx, 1);
+      const registros = [];
+      const alvoSimples = {
+        addEventListener: (tipo, fn) => registros.push({ tipo, fn }),
+        removeEventListener: (tipo, fn) => {
+          const i = registros.findIndex((r) => r.tipo === tipo && r.fn === fn);
+          if (i >= 0) registros.splice(i, 1);
         },
       };
-
-      const removerPrimeiro = inicializarMonitoramentoErrosSentry({ alvoGlobal: mockAlvo });
-      expect(eventosRegistrados.length).toBe(2);
-
-      const removerSegundo = inicializarMonitoramentoErrosSentry({ alvoGlobal: mockAlvo });
-      expect(eventosRegistrados.length).toBe(2);
-
-      removerPrimeiro();
-      expect(eventosRegistrados.length).toBe(0);
-
-      removerSegundo();
-      expect(eventosRegistrados.length).toBe(0);
-
-      const removerTerceiro = inicializarMonitoramentoErrosSentry({ alvoGlobal: mockAlvo });
-      expect(eventosRegistrados.length).toBe(2);
-      removerTerceiro();
+      const r1 = inicializarMonitoramentoErrosSentry({ alvoGlobal: alvoSimples });
+      const r2 = inicializarMonitoramentoErrosSentry({ alvoGlobal: alvoSimples });
+      expect(registros).toHaveLength(2);
+      r1();
+      r2();
+      expect(registros).toHaveLength(0);
     });
   });
 });

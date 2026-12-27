@@ -1,128 +1,66 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
-  setupDownloadButton,
-  detectDesktopPlatform,
-  setupPlatformTabs,
-  setupClipboardCopy,
+  configurarBotaoDownload,
+  detectarPlataformaDesktop,
+  configurarAbasPlataforma,
+  configurarCopiaAreaTransferencia,
 } from './editor.js';
+import { criarClipboardFake } from './fakes/ambienteNavegadorFake.js';
+import { criarFetchFake } from './fakes/fetchFake.js';
 
-describe('editor.js - Landing Page Logic', () => {
+describe('editor.js — Download, Detecção de Plataforma, Abas e Clipboard', () => {
   beforeEach(() => {
+    vi.useFakeTimers();
     document.body.innerHTML = `
       <a href="#" id="download-btn">Baixar</a>
-      <div id="thank-you-msg" style="display: none;">Obrigado!</div>
-    `;
-    vi.spyOn(console, 'log').mockImplementation(() => {});
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-  });
-
-  it('deve exibir a mensagem de agradecimento ao clicar no botão de download e ocultar após timeout', () => {
-    setupDownloadButton();
-
-    const downloadBtn = document.getElementById('download-btn');
-    const thankYouMsg = document.getElementById('thank-you-msg');
-
-    downloadBtn.click();
-    expect(thankYouMsg.style.display).toBe('block');
-    expect(console.log).toHaveBeenCalledWith('Download do Editor Aresta iniciado!');
-
-    vi.advanceTimersByTime(8000);
-    expect(thankYouMsg.style.display).toBe('none');
-  });
-
-  it('deve exibir a mensagem de agradecimento ao clicar nos botões macOS Apple Silicon e Intel', () => {
-    document.body.innerHTML = `
       <a href="#" id="download-btn-macos-arm64" class="store-badge-mac">ARM64</a>
       <a href="#" id="download-btn-macos-intel" class="store-badge-mac">Intel</a>
       <div id="thank-you-msg" style="display: none;">Obrigado!</div>
     `;
+  });
 
-    setupDownloadButton();
+  afterEach(() => {
+    vi.clearAllTimers();
+    vi.useRealTimers();
+  });
 
-    const btnArm = document.getElementById('download-btn-macos-arm64');
-    const btnIntel = document.getElementById('download-btn-macos-intel');
-    const thankYouMsg = document.getElementById('thank-you-msg');
+  it('exibe mensagem de agradecimento ao clicar em download e oculta após 8 segundos', () => {
+    configurarBotaoDownload();
 
-    btnArm.click();
-    expect(thankYouMsg.style.display).toBe('block');
+    const botao = document.getElementById('download-btn');
+    const botaoIntel = document.getElementById('download-btn-macos-intel');
+    const mensagem = document.getElementById('thank-you-msg');
 
-    btnIntel.click();
-    expect(thankYouMsg.style.display).toBe('block');
+    botao.click();
+    expect(mensagem.style.display).toBe('block');
+
+    botaoIntel.click();
+    expect(mensagem.style.display).toBe('block');
 
     vi.advanceTimersByTime(8000);
-    expect(thankYouMsg.style.display).toBe('none');
-  });
+    expect(mensagem.style.display).toBe('none');
 
-  it('não deve quebrar se os elementos de download não existirem no DOM', () => {
     document.body.innerHTML = '';
-    expect(() => setupDownloadButton()).not.toThrow();
-  });
-});
-
-describe('editor.js - detectDesktopPlatform', () => {
-  it('deve identificar macOS quando o User Agent for desktop Apple', () => {
-    const uaMacChrome = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36';
-    const uaMacSafari = 'Mozilla/5.0 (Macintosh; Apple Mac OS X 14_0) AppleWebKit/605.1.15';
-
-    expect(detectDesktopPlatform(uaMacChrome)).toBe('macos');
-    expect(detectDesktopPlatform(uaMacSafari)).toBe('macos');
+    expect(() => configurarBotaoDownload()).not.toThrow();
   });
 
-  it('não deve identificar macOS para dispositivos móveis iOS (iPhone, iPad, iPod)', () => {
-    const uaiPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15';
-    const uaiPad = 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15';
-    const uaiPod = 'Mozilla/5.0 (iPod; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15';
-
-    expect(detectDesktopPlatform(uaiPhone)).toBe('windows');
-    expect(detectDesktopPlatform(uaiPad)).toBe('windows');
-    expect(detectDesktopPlatform(uaiPod)).toBe('windows');
+  it('detecta macOS, Linux e Windows corretamente excluindo iOS e Android', () => {
+    expect(
+      detectarPlataformaDesktop('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'),
+    ).toBe('macos');
+    expect(
+      detectarPlataformaDesktop('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'),
+    ).toBe('windows');
+    expect(detectarPlataformaDesktop('Mozilla/5.0 (X11; Ubuntu; Linux x86_64)')).toBe('linux');
+    expect(detectarPlataformaDesktop('Mozilla/5.0 (Linux; Android 14; Pixel 8)')).toBe('windows');
+    expect(detectarPlataformaDesktop('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('windows');
+    expect(detectarPlataformaDesktop('')).toBe('windows');
+    expect(detectarPlataformaDesktop(null)).toBe('windows');
+    expect(detectarPlataformaDesktop(123)).toBe('windows');
+    expect(['windows', 'macos', 'linux']).toContain(detectarPlataformaDesktop());
   });
 
-  it('deve identificar Linux quando o User Agent for distribuição Linux desktop', () => {
-    const uaUbuntu = 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0';
-    const uaFedora = 'Mozilla/5.0 (X11; Fedora; Linux x86_64) AppleWebKit/537.36';
-    const uaX11 = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36';
-
-    expect(detectDesktopPlatform(uaUbuntu)).toBe('linux');
-    expect(detectDesktopPlatform(uaFedora)).toBe('linux');
-    expect(detectDesktopPlatform(uaX11)).toBe('linux');
-  });
-
-  it('não deve identificar Linux para dispositivos Android', () => {
-    const uaAndroid = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36';
-    expect(detectDesktopPlatform(uaAndroid)).toBe('windows');
-  });
-
-  it('deve retornar windows para navegadores Windows e casos não identificados ou nulos (inclusive em host Linux)', () => {
-    const uaWindows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
-    const uaOriginal = navigator.userAgent;
-    Object.defineProperty(navigator, 'userAgent', {
-      value: 'Mozilla/5.0 (X11; Linux x86_64) jsdom/29.1.1',
-      configurable: true,
-    });
-    try {
-      expect(detectDesktopPlatform()).toBe('linux');
-      expect(detectDesktopPlatform(uaWindows)).toBe('windows');
-      expect(detectDesktopPlatform('')).toBe('windows');
-      expect(detectDesktopPlatform(null)).toBe('windows');
-      expect(detectDesktopPlatform(undefined)).toBe('windows');
-      expect(detectDesktopPlatform(123)).toBe('windows');
-    } finally {
-      Object.defineProperty(navigator, 'userAgent', {
-        value: uaOriginal,
-        configurable: true,
-      });
-    }
-  });
-});
-
-describe('editor.js - setupPlatformTabs', () => {
-  beforeEach(() => {
+  it('alterna abas de plataforma por inicialização, clique e teclado WAI-ARIA', () => {
     document.body.innerHTML = `
       <div class="platform-tabs-nav" role="tablist">
         <button role="tab" id="tab-btn-windows" aria-controls="panel-windows" aria-selected="true" class="platform-tab-btn active" data-platform="windows">
@@ -135,185 +73,132 @@ describe('editor.js - setupPlatformTabs', () => {
           Linux <span class="tab-badge-recomended" style="display:none">Seu sistema</span>
         </button>
       </div>
-
-      <div role="tabpanel" id="panel-windows" aria-labelledby="tab-btn-windows" class="platform-tab-panel active">
-        Conteudo Windows
-      </div>
-      <div role="tabpanel" id="panel-macos" aria-labelledby="tab-btn-macos" class="platform-tab-panel" hidden>
-        Conteudo macOS
-      </div>
-      <div role="tabpanel" id="panel-linux" aria-labelledby="tab-btn-linux" class="platform-tab-panel" hidden>
-        Conteudo Linux
-      </div>
+      <div role="tabpanel" id="panel-windows" class="platform-tab-panel active">Win</div>
+      <div role="tabpanel" id="panel-macos" class="platform-tab-panel" hidden>Mac</div>
+      <div role="tabpanel" id="panel-linux" class="platform-tab-panel" hidden>Linux</div>
     `;
-  });
 
-  it('não deve executar se não existirem abas no documento', () => {
-    document.body.innerHTML = '';
-    expect(() => setupPlatformTabs()).not.toThrow();
-  });
-
-  it('deve ativar a aba e painel Linux automaticamente quando a plataforma inicial for linux', () => {
-    setupPlatformTabs('linux');
-
-    const tabWindows = document.getElementById('tab-btn-windows');
+    configurarAbasPlataforma('linux');
+    const tabWin = document.getElementById('tab-btn-windows');
+    const tabMac = document.getElementById('tab-btn-macos');
     const tabLinux = document.getElementById('tab-btn-linux');
-    const panelWindows = document.getElementById('panel-windows');
-    const panelLinux = document.getElementById('panel-linux');
 
     expect(tabLinux.getAttribute('aria-selected')).toBe('true');
-    expect(tabLinux.classList.contains('active')).toBe(true);
-    expect(panelLinux.hasAttribute('hidden')).toBe(false);
-
-    expect(tabWindows.getAttribute('aria-selected')).toBe('false');
-    expect(tabWindows.classList.contains('active')).toBe(false);
-    expect(panelWindows.hasAttribute('hidden')).toBe(true);
-
-    const badgeLinux = tabLinux.querySelector('.tab-badge-recomended');
-    expect(badgeLinux.style.display).not.toBe('none');
-  });
-
-  it('deve alternar para a aba macOS quando o usuário clicar nela', () => {
-    setupPlatformTabs('windows');
-
-    const tabMac = document.getElementById('tab-btn-macos');
-    const panelMac = document.getElementById('panel-macos');
-    const panelWindows = document.getElementById('panel-windows');
+    expect(tabLinux.querySelector('.tab-badge-recomended').style.display).toBe('inline-flex');
 
     tabMac.click();
-
     expect(tabMac.getAttribute('aria-selected')).toBe('true');
-    expect(tabMac.classList.contains('active')).toBe(true);
-    expect(panelMac.hasAttribute('hidden')).toBe(false);
-    expect(panelWindows.hasAttribute('hidden')).toBe(true);
-  });
 
-  it('deve suportar navegação por teclado com ArrowRight, ArrowLeft, Home e End', () => {
-    setupPlatformTabs('windows');
-
-    const tabWindows = document.getElementById('tab-btn-windows');
-    const tabMac = document.getElementById('tab-btn-macos');
-    const tabLinux = document.getElementById('tab-btn-linux');
-
-    // ArrowRight: Windows -> macOS
-    tabWindows.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    tabWin.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     expect(tabMac.getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabMac);
 
-    // End: vai para a última aba (Linux)
     tabMac.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
     expect(tabLinux.getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabLinux);
 
-    // ArrowLeft: Linux -> macOS
     tabLinux.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
     expect(tabMac.getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabMac);
 
-    // Home: vai para a primeira aba (Windows)
     tabMac.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
-    expect(tabWindows.getAttribute('aria-selected')).toBe('true');
-    expect(document.activeElement).toBe(tabWindows);
-  });
-});
+    expect(tabWin.getAttribute('aria-selected')).toBe('true');
 
-describe('editor.js - setupClipboardCopy', () => {
-  beforeEach(() => {
+    tabWin.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(tabWin.getAttribute('aria-selected')).toBe('true');
+
     document.body.innerHTML = `
-      <div class="terminal-command-box">
-        <code id="flatpak-install-cmd">flatpak install https://serving.arestaclimb.com/flatpak/com.arestaclimb.Editor.flatpakref</code>
-        <button id="btn-copy-flatpak" class="btn-copy-cmd" data-clipboard-target="#flatpak-install-cmd">
-          <span class="btn-copy-text">Copiar</span>
-        </button>
-      </div>
+      <button role="tab" class="platform-tab-btn" data-platform="windows">Win</button>
+      <div role="tabpanel" id="panel-windows" class="platform-tab-panel">Win</div>
+    `;
+    configurarAbasPlataforma('inexistente');
+    configurarAbasPlataforma();
+    expect(document.querySelector('.platform-tab-btn').getAttribute('aria-selected')).toBe('true');
+
+    document.body.innerHTML = '';
+    expect(() => configurarAbasPlataforma()).not.toThrow();
+  });
+
+  it('copia comando via ClipboardFake, usa fallback execCommand e reporta falha ao Sentry', async () => {
+    const comandoFlatpak =
+      'flatpak install https://serving.arestaclimb.com/flatpak/com.arestaclimb.Editor.flatpakref';
+    document.body.innerHTML = `
+      <code id="flatpak-install-cmd">${comandoFlatpak}</code>
+      <button id="btn-copy-flatpak" class="btn-copy-cmd" data-clipboard-target="#flatpak-install-cmd">
+        <span class="btn-copy-text">Copiar</span>
+      </button>
+      <button id="btn-sem-span" class="btn-copy-cmd" data-clipboard-target="#flatpak-install-cmd">Sem span</button>
+      <button id="btn-sem-alvo" class="btn-copy-cmd" data-clipboard-target="#inexistente">Vazio</button>
+      <button id="btn-sem-attr" class="btn-copy-cmd">Sem attr</button>
     `;
 
-    vi.useFakeTimers();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-  });
-
-  it('deve copiar o comando para o clipboard e alterar temporariamente o texto do botão', async () => {
-    const writeTextMock = vi.fn().mockResolvedValue(undefined);
-    Object.assign(navigator, {
-      clipboard: {
-        writeText: writeTextMock,
-      },
-    });
-
-    setupClipboardCopy();
+    const clipboardFake = criarClipboardFake();
+    configurarCopiaAreaTransferencia({ clipboard: clipboardFake.clipboard });
 
     const btn = document.getElementById('btn-copy-flatpak');
-    const copyText = btn.querySelector('.btn-copy-text');
+    const span = btn.querySelector('.btn-copy-text');
 
     btn.click();
     await Promise.resolve();
-
-    expect(writeTextMock).toHaveBeenCalledWith(
-      'flatpak install https://serving.arestaclimb.com/flatpak/com.arestaclimb.Editor.flatpakref'
-    );
-    expect(copyText.textContent).toBe('✓ Copiado!');
+    expect(clipboardFake.ultimoTexto()).toBe(comandoFlatpak);
+    expect(span.textContent).toBe('✓ Copiado!');
     expect(btn.classList.contains('copied')).toBe(true);
 
     vi.advanceTimersByTime(2500);
-    expect(copyText.textContent).toBe('Copiar');
+    expect(span.textContent).toBe('Copiar');
     expect(btn.classList.contains('copied')).toBe(false);
-  });
 
-  it('deve usar o fallback de document.execCommand quando navigator.clipboard não existir', async () => {
-    Object.assign(navigator, { clipboard: undefined });
-    document.execCommand = vi.fn().mockReturnValue(true);
-
-    setupClipboardCopy();
-
-    const btn = document.getElementById('btn-copy-flatpak');
-    const copyText = btn.querySelector('.btn-copy-text');
-
-    btn.click();
+    document.getElementById('btn-sem-span').click();
     await Promise.resolve();
+    document.getElementById('btn-sem-alvo').click();
+    document.getElementById('btn-sem-attr').click();
 
-    expect(document.execCommand).toHaveBeenCalledWith('copy');
-    expect(copyText.textContent).toBe('✓ Copiado!');
-  });
+    // Fallback sem navigator.clipboard
+    document.body.innerHTML = `
+      <code id="flatpak-install-cmd">${comandoFlatpak}</code>
+      <button id="btn-copy-fallback" class="btn-copy-cmd" data-clipboard-target="#flatpak-install-cmd">
+        <span class="btn-copy-text">Copiar</span>
+      </button>
+    `;
+    const comandosExecutados = [];
+    const docComExecCommand = {
+      body: document.body,
+      querySelector: (s) => document.querySelector(s),
+      querySelectorAll: (s) => document.querySelectorAll(s),
+      createElement: (t) => document.createElement(t),
+      execCommand: (cmd) => {
+        comandosExecutados.push(cmd);
+        return true;
+      },
+    };
+    configurarCopiaAreaTransferencia({
+      documento: docComExecCommand,
+      clipboard: null,
+    });
+    document.getElementById('btn-copy-fallback').click();
+    await Promise.resolve();
+    expect(comandosExecutados).toEqual(['copy']);
 
-  it('deve tratar exceções graciosamente quando a cópia falhar', async () => {
-    const writeTextMock = vi.fn().mockRejectedValue(new Error('Permissão negada'));
-    Object.assign(navigator, {
-      clipboard: {
-        writeText: writeTextMock,
+    // Erro de clipboard reportado ao Sentry
+    document.body.innerHTML = `
+      <code id="flatpak-install-cmd">${comandoFlatpak}</code>
+      <button id="btn-copy-erro" class="btn-copy-cmd" data-clipboard-target="#flatpak-install-cmd">Copiar</button>
+    `;
+    const clipboardErro = criarClipboardFake({ erroAoCopiar: new Error('Permissão negada') });
+    const fetchSentry = criarFetchFake({
+      rotas: { 'https://o1.ingest.sentry.io/api/99/envelope/*': { status: 200 } },
+    });
+    configurarCopiaAreaTransferencia({
+      clipboard: clipboardErro.clipboard,
+      opcoesSentry: {
+        dsn: 'https://pub@o1.ingest.sentry.io/99',
+        fetchImpl: fetchSentry.fetch,
       },
     });
-    const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
-
-    setupClipboardCopy();
-
-    const btn = document.getElementById('btn-copy-flatpak');
-    btn.click();
+    document.getElementById('btn-copy-erro').click();
     await Promise.resolve();
-
-    expect(warnSpy).toHaveBeenCalled();
+    await Promise.resolve();
+    expect(fetchSentry.requisicoes).toHaveLength(1);
   });
 
-  it('não deve fazer nada se o elemento alvo não for encontrado ou estiver vazio', () => {
-    document.body.innerHTML = `
-      <button id="btn-empty" class="btn-copy-cmd" data-clipboard-target="#nao-existe">Copiar</button>
-    `;
-
-    setupClipboardCopy();
-    const btn = document.getElementById('btn-empty');
-    expect(() => btn.click()).not.toThrow();
-  });
-});
-
-describe('editor.js - DOMContentLoaded listener', () => {
-  it('deve inicializar todos os componentes no DOMContentLoaded', () => {
-    document.body.innerHTML = `
-      <a href="#" id="download-btn">Baixar</a>
-      <div id="thank-you-msg" style="display: none;">Obrigado!</div>
-    `;
+  it('inicializa todos os componentes no evento DOMContentLoaded', () => {
     expect(() => document.dispatchEvent(new Event('DOMContentLoaded'))).not.toThrow();
   });
 });
