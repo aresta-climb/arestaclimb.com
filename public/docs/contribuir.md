@@ -16,28 +16,28 @@ Se você frequenta a rocha, conquistou vias ou percebeu uma graduação, proteç
 
 ---
 
-## 2. Sugerir Ideias e Propor Novas Funcionalidades (PEAs)
+## 2. Sugerir Ideias e Propor Novas Funcionalidades (PMAs)
 
-Para evitar retrabalho e garantir que toda evolução do ecossistema seja pensada em conjunto antes de ser codificada, adotamos as **Propostas de Evolução do Aresta (PEAs)**.
+Para evitar retrabalho e garantir que toda evolução do ecossistema seja pensada em conjunto antes de ser codificada, adotamos as **Propostas de Melhoria do Aresta (PMAs)**.
 
 ### Passo A — Ideia ainda aberta? Comece no GitHub Discussions
 Tem uma dor real em campo ou uma ideia inicial que ainda quer amadurecer com a comunidade?
 - Abra um tópico livre em **[GitHub Discussions da Aresta Climb](https://github.com/orgs/aresta-climb/discussions)** (categoria **Ideias**). Não é preciso conhecer código nem arquitetura.
 
-### Passo B — Propor uma funcionalidade estruturada (`PEA-NNNN`)
-Toda funcionalidade nova ou mudança em contratos compartilhados nasce como um documento no diretório **[`peas/` do repositório `aresta_api`](https://github.com/aresta-climb/aresta_api/tree/main/peas)**, seguindo o modelo **[`PEA-modelo.md`](https://github.com/aresta-climb/aresta_api/blob/main/peas/PEA-modelo.md)** dividido em **duas camadas**:
+### Passo B — Propor uma melhoria estruturada (`PMA-NNNN`)
+Toda funcionalidade nova ou mudança em contratos compartilhados nasce como um documento no diretório **[`pmas/` do repositório `aresta_api`](https://github.com/aresta-climb/aresta_api/tree/main/pmas)**, seguindo o modelo **[`PMA-modelo.md`](https://github.com/aresta-climb/aresta_api/blob/main/pmas/PMA-modelo.md)** dividido em **duas camadas** (acompanhado do **Anexo Técnico obrigatório** em `pmas/anexos/PMA-NNNN-anexo-tecnico.md` para propostas técnicas completas):
 
 1. **Camada 1 — Visão de Produto e Experiência (Leitura e escrita universal):**
    Explica em linguagem simples o resumo da ideia, o problema resolvido, como funciona na prática (incluindo o comportamento sem internet) e o que fica **fora de escopo**.
-   > **Qualquer pessoa pode abrir uma PEA preenchendo apenas a Camada 1!** Basta adicionar `- **Status**: Rascunho` no cabeçalho e parar exatamente na linha de corte do documento — os mantenedores ajudam a desenhar a parte técnica durante a revisão do Pull Request.
-2. **Camada 2 — Arquitetura de Alto Nível (Engenharia):**
-   Detalha quais repositórios e contratos (`.proto`, `.sql`, OpenAPI) mudam, o fluxo de dados e as alternativas descartadas (detalhes de baixo nível podem ficar em um anexo técnico opcional em `peas/anexos/PEA-NNNN-anexo-tecnico.md`).
-   > **Sem campo `Status` redundante:** enquanto a PEA está em Pull Request aberto ela é um rascunho em revisão; assim que é integrada na branch `main` de `aresta_api`, está oficialmente aprovada. Só incluímos `- **Status**:` em exceções (`Rascunho` só até a Camada 1, `Rejeitada` quando desistimos da proposta ou `Substituída por PEA-NNNN`).
+   > **Qualquer pessoa pode abrir uma PMA preenchendo apenas a Camada 1!** Basta adicionar `- **Status**: Rascunho` no cabeçalho e parar exatamente na linha de corte do documento (dispensando a Camada 2 e o Anexo Técnico) — os mantenedores ajudam a desenhar a parte técnica durante a revisão do Pull Request.
+2. **Camada 2 — Engenharia em Linguagem Clara + Anexo Técnico Obrigatório:**
+   Conta de forma leve e narrativa como a solução funciona por baixo dos panos (citando tecnologias e decisões, sem sopa de nomes de arquivo ou rotas), registra alternativas descartadas e riscos e fecha com o mapa de repositórios e contratos — enquanto os detalhes técnicos de baixo nível (campos `.proto`, SQL/RLS, rotas, arquivos e estratégia de testes) ficam concentrados no Anexo Técnico obrigatório (`pmas/anexos/PMA-NNNN-anexo-tecnico.md`, seguindo **[`PMA-anexo-modelo.md`](https://github.com/aresta-climb/aresta_api/blob/main/pmas/anexos/PMA-anexo-modelo.md)**).
+   > **Sem campo `Status` redundante:** enquanto a PMA está em Pull Request aberto ela é um rascunho em revisão; assim que é integrada na branch `main` de `aresta_api`, está oficialmente aprovada. Só incluímos `- **Status**:` em exceções (`Rascunho` só até a Camada 1, `Rejeitada` quando desistimos da proposta ou `Substituída por PMA-NNNN`).
 
-**Como numerar sua PEA sem conflito:**
-- Enquanto escreve o rascunho na sua branch, chame o arquivo de `peas/PEA-0000-nome-curto.md`.
-- Ao abrir o Pull Request em `aresta-climb/aresta_api`, use os 4 dígitos do próprio número do seu PR (por exemplo, se o GitHub criar o PR `#42`, renomeie para `PEA-0042-nome-curto.md`).
-- **Usa agentes de IA (Antigravity, Claude Code, Cursor)?** Nossos repositórios já trazem as skills prontas: rode `/explorar-pea` para investigar a ideia cruzando todos os repositórios, `/grill-me` para estressar casos de borda, `/propor-pea` para gerar e abrir o Pull Request no `aresta_api` e `/implementar-pea` depois da aprovação na `main`.
+**Como numerar sua PMA sem conflito:**
+- Enquanto escreve o rascunho na sua branch, chame os arquivos de `pmas/PMA-0000-nome-curto.md` e `pmas/anexos/PMA-0000-anexo-tecnico.md`.
+- Ao abrir o Pull Request em `aresta-climb/aresta_api`, use os 4 dígitos do próprio número do seu PR (por exemplo, se o GitHub criar o PR `#72`, renomeie para `PMA-0072-nome-curto.md` e `anexos/PMA-0072-anexo-tecnico.md`).
+- **Usa agentes de IA (Antigravity, Claude Code, Cursor)?** Nossos repositórios já trazem as skills prontas: rode `/explorar-pma` para investigar a ideia cruzando todos os repositórios, `/grill-me` para estressar casos de borda, `/propor-pma` para gerar e abrir o Pull Request no `aresta_api` e `/implementar-pma` depois da aprovação na `main`.
 
 ---
 
@@ -45,12 +45,12 @@ Toda funcionalidade nova ou mudança em contratos compartilhados nasce como um d
 
 Nosso código-fonte é distribuído sob a licença **[Mozilla Public License 2.0 (MPL 2.0)](https://www.mozilla.org/en-US/MPL/2.0/)** e os metadados estruturados de croquis e dados comunitários sob **[Open Database License 1.0 (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/)**.
 
-### Quando preciso de uma PEA antes de programar?
+### Quando preciso de uma PMA antes de programar?
 
 | Natureza da Contribuição | Fluxo Exigido |
 |---|---|
-| **Funcionalidade nova, novo fluxo visual ou mudança de contrato** | **1.** PEA aprovada em `aresta_api/peas/` → **2.** Especificação local no `openspec/` do repositório → **3.** Código com TDD + Pull Request |
-| **Bugfix, crash do Sentry, otimização de performance ou refatoração interna** | **Via rápida direta:** TDD + Pull Request marcando *Dispensa PEA* na descrição (uso de OpenSpec técnico é opcional) |
+| **Funcionalidade nova, novo fluxo visual ou mudança de contrato** | **1.** PMA aprovada em `aresta_api/pmas/` → **2.** Especificação local no `openspec/` do repositório → **3.** Código com TDD + Pull Request |
+| **Bugfix, crash do Sentry, otimização de performance ou refatoração interna** | **Via rápida direta:** TDD + Pull Request marcando *Dispensa PMA* na descrição (uso de OpenSpec técnico é opcional) |
 
 ### Padrões Técnicos Inegociáveis (`AGENTS.md`)
 
@@ -78,7 +78,7 @@ O ecossistema Aresta Climb separa expressamente as licenças de código, dados c
 
 ## Repositórios Principais no GitHub
 
-- **[`aresta-climb/aresta_api`](https://github.com/aresta-climb/aresta_api):** Contratos canônicos (`proto`, `sql`, `openapi`), central de **PEAs (`peas/`)** e **GitHub Discussions**.
+- **[`aresta-climb/aresta_api`](https://github.com/aresta-climb/aresta_api):** Contratos canônicos (`proto`, `sql`, `openapi`), central de **PMAs (`pmas/`)** e **GitHub Discussions**.
 - **[`aresta-climb/aresta_app`](https://github.com/aresta-climb/aresta_app):** Aplicativo móvel Android e iOS em Flutter (offline-first).
 - **[`aresta-climb/aresta_db`](https://github.com/aresta-climb/aresta_db):** Base aberta de croquis, compilador de pacotes e **Aresta Editor** (Python / Qt).
 - **[`aresta-climb/aresta_backend`](https://github.com/aresta-climb/aresta_backend):** Cloudflare Workers de borda e Supabase Edge Functions.
