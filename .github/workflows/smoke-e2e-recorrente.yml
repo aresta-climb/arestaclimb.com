@@ -87,6 +87,8 @@ jobs:
         run: npm ci
 
       - name: Validar Build Estático de Produção (Vite SSG + Sitemap)
+        env:
+          ARESTA_SMOKE_PRE_PROD: "true"
         run: npx vite build
 
       - name: Validar Integridade Pós-Build do Artefato dist/
