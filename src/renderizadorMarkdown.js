@@ -14,7 +14,14 @@ export async function carregarERenderizarMarkdown(url, elementoContainer, opcoes
   try {
     const resposta = await funcaoFetch(url);
     if (!resposta.ok) {
-      elementoContainer.innerHTML = `<div class="error-box">Erro ao carregar o documento: ${escaparHtml(resposta.statusText)}</div>`;
+      const modeloHttp =
+        elementoContainer.getAttribute('data-msg-erro-http') ||
+        'Erro ao carregar o documento: {status}';
+      const msgHttp = escaparHtml(modeloHttp).replace(
+        '{status}',
+        escaparHtml(resposta.statusText),
+      );
+      elementoContainer.innerHTML = `<div class="error-box">${msgHttp}</div>`;
       await enviarExcecaoSentryWeb(
         new Error(`Falha HTTP ${resposta.status} ao carregar Markdown: ${url}`),
         { servico: 'aresta-web', ...opcoes.opcoesSentry },
@@ -24,8 +31,10 @@ export async function carregarERenderizarMarkdown(url, elementoContainer, opcoes
     const texto = await resposta.text();
     elementoContainer.innerHTML = renderizarMarkdownSeguro(texto);
   } catch (erro) {
-    elementoContainer.innerHTML =
-      '<div class="error-box">Erro de conexão ao tentar carregar o documento.</div>';
+    const msgConexao =
+      elementoContainer.getAttribute('data-msg-erro-conexao') ||
+      'Erro de conexão ao tentar carregar o documento.';
+    elementoContainer.innerHTML = `<div class="error-box">${escaparHtml(msgConexao)}</div>`;
     await enviarExcecaoSentryWeb(erro, { servico: 'aresta-web', ...opcoes.opcoesSentry });
   }
 }

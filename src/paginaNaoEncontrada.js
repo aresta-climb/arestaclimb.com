@@ -1,4 +1,5 @@
 import { inicializarFallback } from './fallbackApp.js';
+import { extrairPrefixoIdiomaWeb } from './seletorIdioma.js';
 import './analiticosUmami.js';
 
 /**
@@ -46,19 +47,22 @@ export function cancelarRedirecionamento(intervaloId, elementoAviso) {
     clearInterval(intervaloId);
   }
   if (elementoAviso) {
-    elementoAviso.textContent = 'Redirecionamento automático cancelado.';
+    elementoAviso.textContent =
+      elementoAviso.getAttribute('data-msg-cancelado') ||
+      'Redirecionamento automático cancelado.';
   }
   return true;
 }
 
 /**
- * Redireciona o navegador para a raiz `/`.
+ * Redireciona o navegador para a raiz do idioma ativo (`/` ou `/<lang>/`).
  *
  * @param {Window | object | null} [navegador]
  */
 export function redirecionarParaInicio(navegador = window) {
   if (navegador && navegador.location) {
-    navegador.location.href = '/';
+    const prefixo = extrairPrefixoIdiomaWeb(navegador.location.pathname);
+    navegador.location.href = prefixo ? `${prefixo}/` : '/';
   }
 }
 

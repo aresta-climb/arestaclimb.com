@@ -4,14 +4,14 @@
     <script>try{const t=localStorage.getItem('aresta-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aresta Climb — Editor Desktop para Windows, Mac e Linux</title>
-    <meta name="description" content="O Editor Aresta é a ferramenta desktop oficial para diagramar, traçar vias vetoriais sobre fotos de alta resolução e publicar croquis no app Aresta Climb. Disponível gratuitamente para Windows, macOS e Linux.">
+    <title data-i18n="editor.meta.titulo">Aresta Climb — Editor Desktop para Windows, Mac e Linux</title>
+    <meta name="description" content="O Editor Aresta é a ferramenta desktop oficial para diagramar, traçar vias vetoriais sobre fotos de alta resolução e publicar croquis no app Aresta Climb. Disponível gratuitamente para Windows, macOS e Linux." data-i18n-attr="content:editor.meta.descricao">
     <link rel="canonical" href="https://arestaclimb.com/editor">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Aresta Climb">
     <meta property="og:url" content="https://arestaclimb.com/editor">
-    <meta property="og:title" content="Aresta Climb — Editor Desktop de Croquis">
-    <meta property="og:description" content="O Editor Aresta é a ferramenta desktop oficial para diagramar e traçar vias de escalada sobre fotos de alta resolução. Disponível para Windows, macOS e Linux.">
+    <meta property="og:title" content="Aresta Climb — Editor Desktop de Croquis" data-i18n-attr="content:editor.meta.og_titulo">
+    <meta property="og:description" content="O Editor Aresta é a ferramenta desktop oficial para diagramar e traçar vias de escalada sobre fotos de alta resolução. Disponível para Windows, macOS e Linux." data-i18n-attr="content:editor.meta.og_descricao">
     <meta property="og:image" content="https://arestaclimb.com/og.png">
     <meta property="og:image:secure_url" content="https://arestaclimb.com/og.png">
     <meta property="og:image:type" content="image/png">
@@ -19,8 +19,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Aresta Climb">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Aresta Climb — Editor Desktop de Croquis">
-    <meta name="twitter:description" content="O Editor Aresta é a ferramenta desktop oficial para diagramar e traçar vias de escalada sobre fotos de alta resolução. Disponível para Windows, macOS e Linux.">
+    <meta name="twitter:title" content="Aresta Climb — Editor Desktop de Croquis" data-i18n-attr="content:editor.meta.og_titulo">
+    <meta name="twitter:description" content="O Editor Aresta é a ferramenta desktop oficial para diagramar e traçar vias de escalada sobre fotos de alta resolução. Disponível para Windows, macOS e Linux." data-i18n-attr="content:editor.meta.og_descricao">
     <meta name="twitter:image" content="https://arestaclimb.com/og.png">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/logo_app.png">
@@ -32,14 +32,14 @@
     <!-- Header / Navbar -->
     <header class="topbar">
       <div class="topbar-content">
-        <a href="/" class="brand" aria-label="Aresta Climb - Início">
-          <img src="/assets/logo_app.png" alt="Aresta Logo" width="32" height="32" />
+        <a href="/" class="brand" aria-label="Aresta Climb - Início" data-i18n-attr="aria-label:comum.marca_aria">
+          <img src="/assets/logo_app.png" alt="Aresta Climb Logo" width="32" height="32" data-i18n-attr="alt:comum.logo_alt" />
           <span>ARESTA CLIMB</span>
         </a>
         <div class="topbar-actions">
-          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro">◐</button>
-          <a href="/croquis" class="btn-nav-back">Croquis</a>
-          <a href="/" class="btn-nav-back">Voltar ao Início</a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" data-i18n-attr="aria-label:comum.alternar_tema_aria">◐</button>
+          <a href="/croquis" class="btn-nav-back" data-i18n="comum.croquis">Croquis</a>
+          <a href="/" class="btn-nav-back" data-i18n="comum.voltar_inicio">Voltar ao Início</a>
         </div>
       </div>
     </header>
@@ -47,29 +47,29 @@
     <main class="container">
       <!-- Seção Hero -->
       <section class="hero">
-        <div class="eyebrow mono">FERRAMENTA DESKTOP OFICIAL · WINDOWS, MAC &amp; LINUX</div>
-        <h1>O poder de desenhar croquis de escalada.<br><span>Totalmente em suas mãos.</span></h1>
-        <p class="lead">
+        <div class="eyebrow mono" data-i18n="editor.eyebrow">FERRAMENTA DESKTOP OFICIAL · WINDOWS, MAC &amp; LINUX</div>
+        <h1 data-i18n-html="editor.h1_html">O poder de desenhar croquis de escalada.<br><span>Totalmente em suas mãos.</span></h1>
+        <p class="lead" data-i18n-html="editor.lead_html">
           O <strong>Editor Aresta</strong> é o aplicativo desktop oficial para diagramar setores, traçar linhas vetoriais sobre fotos de alta resolução e publicar croquis interativos diretamente no app Aresta Climb.
         </p>
-        
+
         <div class="hero-cta-group">
           <!-- Navegador de Abas de Plataforma -->
-          <div class="platform-tabs-nav" role="tablist" aria-label="Selecione seu sistema operacional">
+          <div class="platform-tabs-nav" role="tablist" aria-label="Selecione seu sistema operacional" data-i18n-attr="aria-label:editor.tabs_aria">
             <button role="tab" id="tab-btn-windows" aria-controls="panel-windows" aria-selected="true" class="platform-tab-btn active" data-platform="windows" tabindex="0">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M1 1h10v10H1z M1 13h10v10H1z M13 1h10v10H13z M13 13h10v10H13z"/></svg>
               <span>Windows</span>
-              <span class="tab-badge-recomended" style="display: none;">Seu sistema</span>
+              <span class="tab-badge-recomended" style="display: none;" data-i18n="editor.seu_sistema">Seu sistema</span>
             </button>
             <button role="tab" id="tab-btn-macos" aria-controls="panel-macos" aria-selected="false" class="platform-tab-btn" data-platform="macos" tabindex="-1">
               <svg viewBox="0 0 384 512" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
               <span>macOS</span>
-              <span class="tab-badge-recomended" style="display: none;">Seu sistema</span>
+              <span class="tab-badge-recomended" style="display: none;" data-i18n="editor.seu_sistema">Seu sistema</span>
             </button>
             <button role="tab" id="tab-btn-linux" aria-controls="panel-linux" aria-selected="false" class="platform-tab-btn" data-platform="linux" tabindex="-1">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.001 0c-3.136 0-4.004 2.457-4.004 4.887 0 1.09.28 2.502.668 3.518C7.457 9.172 6.55 10.5 6.55 12.001c0 1.488.946 2.768 2.274 3.325-.094.49-.148 1.008-.148 1.545 0 1.83.673 3.535 1.802 4.862-.355.334-.73.64-1.137.915-.99.667-2.31 1.085-3.69 1.353v.002a.49.49 0 0 0-.4.484v.004c0 .274.225.498.5.498 1.868 0 3.633-.51 5.093-1.42 1.084-.677 1.956-1.576 2.55-2.613.593 1.037 1.465 1.936 2.55 2.613 1.46.91 3.224 1.42 5.092 1.42.275 0 .5-.224.5-.498v-.004a.49.49 0 0 0-.4-.484c-1.38-.268-2.7-.686-3.69-1.353-.408-.275-.782-.58-1.138-.915 1.13-1.327 1.802-3.032 1.802-4.862 0-.537-.054-1.055-.148-1.545 1.328-.557 2.274-1.837 2.274-3.325 0-1.502-.907-2.83-2.115-3.596.388-1.016.668-2.428.668-3.518C16.005 2.457 15.137 0 12.001 0z"/></svg>
               <span>Linux</span>
-              <span class="tab-badge-recomended" style="display: none;">Seu sistema</span>
+              <span class="tab-badge-recomended" style="display: none;" data-i18n="editor.seu_sistema">Seu sistema</span>
             </button>
           </div>
 
@@ -77,14 +77,14 @@
           <div role="tabpanel" id="panel-windows" aria-labelledby="tab-btn-windows" class="platform-tab-panel active">
             <a href="https://apps.microsoft.com/detail/9N6CQNH78WN8" target="_blank" rel="noopener" id="download-btn-windows" class="store-badge-ms" data-umami-event="download-editor" data-umami-event-plataforma="windows">
               <svg viewBox="0 0 24 24" width="28" height="28" style="flex-shrink: 0;"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#00a4ef" d="M1 13h10v10H1z"/><path fill="#7fba00" d="M13 1h10v10H13z"/><path fill="#ffb900" d="M13 13h10v10H13z"/></svg>
-              <span class="store-badge-text" style="text-align: left;">
-                <small style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; display: block;">Obter na</small>
-                <strong style="font-size: 15px; font-weight: 800;">Microsoft Store</strong>
+              <span class="store-badge-text store-badge-copy">
+                <small class="store-badge-kicker" data-i18n="editor.win_obter">Obter na</small>
+                <strong class="store-badge-title">Microsoft Store</strong>
               </span>
             </a>
-            <div class="version-info">Gratuito · Requer Windows 10/11 (64-bits) · Atualizações automáticas</div>
+            <div class="version-info" data-i18n="editor.win_info">Gratuito · Requer Windows 10/11 (64-bits) · Atualizações automáticas</div>
             <div class="beta-channel-link" style="margin-top: 14px; font-size: 0.88rem;">
-              <a href="/editor/beta/" style="color: var(--muted); text-decoration: underline;">Quer testar novidades em primeira mão? Conheça o <strong>Editor Aresta (Beta)</strong> &rarr;</a>
+              <a href="/editor/beta/" class="link-inline-muted" data-i18n-html="editor.win_beta_html">Quer testar novidades em primeira mão? Conheça o <strong>Editor Aresta (Beta)</strong> →</a>
             </div>
           </div>
 
@@ -93,22 +93,22 @@
             <div class="macos-actions-group">
               <a href="https://serving.arestaclimb.com/editor-macos/EditorAresta-latest.dmg" rel="nofollow" download id="download-btn-macos-arm64" class="store-badge-mac" data-umami-event="download-editor" data-umami-event-plataforma="macos" data-umami-event-arquitetura="arm64">
                 <svg viewBox="0 0 384 512" width="26" height="26" style="flex-shrink: 0;" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                <span class="store-badge-text" style="text-align: left;">
-                  <small style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; display: block;">Baixar para Mac</small>
-                  <strong style="font-size: 15px; font-weight: 800;">Apple Silicon (M1/M2/M3/M4+)</strong>
+                <span class="store-badge-text store-badge-copy">
+                  <small class="store-badge-kicker" data-i18n="editor.mac_baixar">Baixar para Mac</small>
+                  <strong class="store-badge-title">Apple Silicon (M1/M2/M3/M4+)</strong>
                 </span>
               </a>
 
               <a href="https://serving.arestaclimb.com/editor-macos/EditorAresta-intel-latest.dmg" rel="nofollow" download id="download-btn-macos-intel" class="store-badge-mac store-badge-mac-intel" data-umami-event="download-editor" data-umami-event-plataforma="macos" data-umami-event-arquitetura="intel">
                 <svg viewBox="0 0 384 512" width="26" height="26" style="flex-shrink: 0;" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                <span class="store-badge-text" style="text-align: left;">
-                  <small style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; display: block;">Baixar para Mac</small>
-                  <strong style="font-size: 15px; font-weight: 800;">Intel (Core i5/i7/i9/Xeon)</strong>
+                <span class="store-badge-text store-badge-copy">
+                  <small class="store-badge-kicker" data-i18n="editor.mac_baixar">Baixar para Mac</small>
+                  <strong class="store-badge-title">Intel (Core i5/i7/i9/Xeon)</strong>
                 </span>
               </a>
             </div>
-            <div class="version-info">Gratuito · Binários nativos para Apple Silicon e Intel · Notarizado pela Apple · Atualizações via Sparkle</div>
-            <p class="install-hint" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted);">
+            <div class="version-info" data-i18n="editor.mac_info">Gratuito · Binários nativos para Apple Silicon e Intel · Notarizado pela Apple · Atualizações via Sparkle</div>
+            <p class="install-hint" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted);" data-i18n-html="editor.mac_hint_html">
               Ao baixar, abra a imagem <code>.dmg</code> e arraste o <strong>Editor Aresta</strong> para a pasta <strong>Aplicativos</strong>.
             </p>
           </div>
@@ -118,50 +118,50 @@
             <div class="linux-actions-group">
               <a href="https://serving.arestaclimb.com/flatpak/com.arestaclimb.Editor.flatpakref" rel="nofollow" download id="download-btn-linux" class="store-badge-linux" data-umami-event="download-editor" data-umami-event-plataforma="linux">
                 <svg viewBox="0 0 24 24" width="26" height="26" style="flex-shrink: 0;" fill="currentColor" aria-hidden="true"><path d="M12 2.25a2.247 2.247 0 0 0-1.125.303L3.125 7.05A2.25 2.25 0 0 0 2 9v6a2.25 2.25 0 0 0 1.125 1.95l7.75 4.5a2.25 2.25 0 0 0 2.25 0l7.75-4.5A2.25 2.25 0 0 0 22 15V9a2.25 2.25 0 0 0-1.125-1.95l-7.75-4.497A2.247 2.247 0 0 0 12 2.25zm0 2.305 6.643 3.856L12 12.268 5.357 8.411 12 4.555zM4 10.144l7 4.057v7.712l-7-4.057v-7.712zm16 0v7.712l-7 4.057v-7.712l7-4.057z"/></svg>
-                <span class="store-badge-text" style="text-align: left;">
-                  <small style="font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.8; display: block;">Instalação em 1 clique</small>
-                  <strong style="font-size: 15px; font-weight: 800;">Instalar via Flatpak</strong>
+                <span class="store-badge-text store-badge-copy">
+                  <small class="store-badge-kicker" data-i18n="editor.linux_1clique">Instalação em 1 clique</small>
+                  <strong class="store-badge-title" data-i18n="editor.linux_instalar">Instalar via Flatpak</strong>
                 </span>
               </a>
 
               <div class="terminal-command-wrap">
-                <div class="terminal-command-label">Ou instale via terminal:</div>
+                <div class="terminal-command-label" data-i18n="editor.linux_terminal">Ou instale via terminal:</div>
                 <div class="terminal-command-box">
-                  <code id="flatpak-install-cmd">flatpak install https://serving.arestaclimb.com/flatpak/com.arestaclimb.Editor.flatpakref</code>
-                  <button id="btn-copy-flatpak" class="btn-copy-cmd" data-clipboard-target="#flatpak-install-cmd" aria-label="Copiar comando de instalação do Flatpak" data-umami-event="copiar-comando-terminal" data-umami-event-plataforma="linux">
+                  <code id="flatpak-install-cmd" dir="ltr">flatpak install https://serving.arestaclimb.com/flatpak/com.arestaclimb.Editor.flatpakref</code>
+                  <button id="btn-copy-flatpak" class="btn-copy-cmd" data-clipboard-target="#flatpak-install-cmd" aria-label="Copiar comando de instalação do Flatpak" data-msg-copiado="✓ Copiado!" data-i18n-attr="aria-label:editor.linux_copiar_aria;data-msg-copiado:editor.linux_copiado" data-umami-event="copiar-comando-terminal" data-umami-event-plataforma="linux">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span class="btn-copy-text">Copiar</span>
+                    <span class="btn-copy-text" data-i18n="editor.linux_copiar">Copiar</span>
                   </button>
                 </div>
               </div>
             </div>
-            <div class="version-info">Gratuito · Qualquer distro Linux com Flatpak · Wayland &amp; X11 · Atualizações automáticas via OSTree</div>
-            <p class="install-hint" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted);">
-              Sua distribuição ainda não tem o Flatpak configurado? Veja o <a href="https://flatpak.org/setup/" target="_blank" rel="noopener" style="color: var(--muted); text-decoration: underline;"><strong>guia oficial de instalação do Flatpak</strong> &rarr;</a>
+            <div class="version-info" data-i18n="editor.linux_info">Gratuito · Qualquer distro Linux com Flatpak · Wayland &amp; X11 · Atualizações automáticas via OSTree</div>
+            <p class="install-hint" style="margin-top: 12px; font-size: 0.85rem; color: var(--muted);" data-i18n-html="editor.linux_hint_html">
+              Sua distribuição ainda não tem o Flatpak configurado? Veja o <a href="https://flatpak.org/setup/" target="_blank" rel="noopener" class="link-inline-muted"><strong>guia oficial de instalação do Flatpak</strong> →</a>
             </p>
           </div>
 
-          <div id="thank-you-msg" style="display: none;" class="thank-you-notice">Obrigado por baixar o Editor Aresta! Bom traçado de vias!</div>
+          <div id="thank-you-msg" style="display: none;" class="thank-you-notice" data-i18n="editor.obrigado">Obrigado por baixar o Editor Aresta! Bom traçado de vias!</div>
         </div>
       </section>
 
       <!-- Vitrine da Interface do Software (Window Mockup) -->
-      <section class="editor-showcase-window" aria-label="Interface do Editor Aresta">
+      <section class="editor-showcase-window" aria-label="Interface do Editor Aresta" data-i18n-attr="aria-label:editor.vitrine_aria">
         <div class="window-header-bar">
           <span class="window-dot dot-red"></span>
           <span class="window-dot dot-yellow"></span>
           <span class="window-dot dot-green"></span>
-          <span class="window-title">Editor Aresta — Setor Igarameca · Complexo Pedra Grande</span>
+          <span class="window-title" data-i18n="index.editor.janela_titulo">Editor Aresta — Setor Igarameca · Complexo Pedra Grande</span>
         </div>
-        <img src="/brand/editor-screenshot.png" alt="Interface do Editor Aresta mostrando traçado vetorial de vias sobre a foto da rocha">
+        <img src="/brand/editor-screenshot.png" alt="Interface do Editor Aresta mostrando traçado vetorial de vias sobre a foto da rocha" data-i18n-attr="alt:editor.vitrine_img_alt">
       </section>
 
       <!-- Pilares do Editor (Features Grid) -->
       <section class="features-section">
         <div class="section-title-wrap">
-          <div class="eyebrow mono" style="justify-content: center;">RECURSOS PROFISSIONAIS</div>
-          <h2>Feito para quem abre, equipa e preserva as vias.</h2>
-          <p>Tudo o que você precisa para transformar fotos de parede em croquis técnicos de altíssima precisão.</p>
+          <div class="eyebrow mono" style="justify-content: center;" data-i18n="editor.recursos.eyebrow">RECURSOS PROFISSIONAIS</div>
+          <h2 data-i18n="editor.recursos.h2">Feito para quem abre, equipa e preserva as vias.</h2>
+          <p data-i18n="editor.recursos.p">Tudo o que você precisa para transformar fotos de parede em croquis técnicos de altíssima precisão.</p>
         </div>
 
         <div class="features-grid">
@@ -169,62 +169,62 @@
             <div class="feature-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></svg>
             </div>
-            <h3>Edição em Tempo Real</h3>
-            <p>O editor se conecta com o seu smartphone via rede local para você visualizar as mudanças no croqui exatamente como elas aparecerão na tela do app, enquanto você desenha no computador.</p>
+            <h3 data-i18n="editor.recursos.c1_h3">Edição em Tempo Real</h3>
+            <p data-i18n="editor.recursos.c1_p">O editor se conecta com o seu smartphone via rede local para você visualizar as mudanças no croqui exatamente como elas aparecerão na tela do app, enquanto você desenha no computador.</p>
           </div>
 
           <div class="feature-card">
             <div class="feature-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></svg>
             </div>
-            <h3>Distribuído em Minutos</h3>
-            <p>Modificações nos croquis, assim que validadas pela curadoria local, são disponibilizadas para atualização de todos os usuários do app Aresta Climb de forma quase instantânea.</p>
+            <h3 data-i18n="editor.recursos.c2_h3">Distribuído em Minutos</h3>
+            <p data-i18n="editor.recursos.c2_p">Modificações nos croquis, assim que validadas pela curadoria local, são disponibilizadas para atualização de todos os usuários do app Aresta Climb de forma quase instantânea.</p>
           </div>
 
           <div class="feature-card">
             <div class="feature-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             </div>
-            <h3>Micro-melhorias Contínuas</h3>
-            <p>Acabou a era dos guias em PDF desatualizados. Abriu uma variante? Adicione a linha. Corrigiu a graduação de uma via? Atualize e distribua imediatamente para a comunidade.</p>
+            <h3 data-i18n="editor.recursos.c3_h3">Micro-melhorias Contínuas</h3>
+            <p data-i18n="editor.recursos.c3_p">Acabou a era dos guias em PDF desatualizados. Abriu uma variante? Adicione a linha. Corrigiu a graduação de uma via? Atualize e distribua imediatamente para a comunidade.</p>
           </div>
         </div>
       </section>
 
       <!-- Seção Workflow em 4 Passos -->
       <section class="workflow-section">
-        <div class="eyebrow mono">COMO FUNCIONA O MAPEAMENTO</div>
-        <h2 style="font-size: clamp(28px, 3.5vw, 42px); font-weight: 850; letter-spacing: -0.04em;">Do traçado na rocha ao bolso do escalador.</h2>
-        
+        <div class="eyebrow mono" data-i18n="editor.workflow.eyebrow">COMO FUNCIONA O MAPEAMENTO</div>
+        <h2 style="font-size: clamp(28px, 3.5vw, 42px); font-weight: 850;" data-i18n="editor.workflow.h2">Do traçado na rocha ao bolso do escalador.</h2>
+
         <div class="workflow-grid">
           <div class="workflow-step">
             <span class="workflow-step-num">01</span>
-            <h4>Importe a Foto</h4>
-            <p>Carregue imagens panorâmicas ou fotos de setor em alta definição.</p>
+            <h4 data-i18n="editor.workflow.p1_h4">Importe a Foto</h4>
+            <p data-i18n="editor.workflow.p1_p">Carregue imagens panorâmicas ou fotos de setor em alta definição.</p>
           </div>
           <div class="workflow-step">
             <span class="workflow-step-num">02</span>
-            <h4>Desenhe com Vetores</h4>
-            <p>Trace linhas precisas, chapeletas, paradas duplas e rapeis.</p>
+            <h4 data-i18n="editor.workflow.p2_h4">Desenhe com Vetores</h4>
+            <p data-i18n="editor.workflow.p2_p">Trace linhas precisas, chapeletas, paradas duplas e rapeis.</p>
           </div>
           <div class="workflow-step">
             <span class="workflow-step-num">03</span>
-            <h4>Cadastre os Betas</h4>
-            <p>Adicione grau, conquistadores, ano, quantidade de costuras e recomendações.</p>
+            <h4 data-i18n="editor.workflow.p3_h4">Cadastre os Betas</h4>
+            <p data-i18n="editor.workflow.p3_p">Adicione grau, conquistadores, ano, quantidade de costuras e recomendações.</p>
           </div>
           <div class="workflow-step">
             <span class="workflow-step-num">04</span>
-            <h4>Publique no App</h4>
-            <p>Sincronize as informações diretamente com a base central do Aresta Climb.</p>
+            <h4 data-i18n="editor.workflow.p4_h4">Publique no App</h4>
+            <p data-i18n="editor.workflow.p4_p">Sincronize as informações diretamente com a base central do Aresta Climb.</p>
           </div>
         </div>
       </section>
 
       <!-- Banner Final -->
       <section class="final-banner">
-        <h2>Pronto para documentar as vias do seu pico?</h2>
-        <p>O Editor Aresta está disponível gratuitamente para Windows, macOS e Linux. Escolha seu sistema e comece a desenhar croquis hoje mesmo.</p>
-        
+        <h2 data-i18n="editor.final.h2">Pronto para documentar as vias do seu pico?</h2>
+        <p data-i18n="editor.final.p">O Editor Aresta está disponível gratuitamente para Windows, macOS e Linux. Escolha seu sistema e comece a desenhar croquis hoje mesmo.</p>
+
         <div class="final-badges-group">
           <a href="https://apps.microsoft.com/detail/9N6CQNH78WN8" target="_blank" rel="noopener" class="btn-final-store" data-umami-event="download-editor" data-umami-event-plataforma="windows">
             Windows (Microsoft Store)
@@ -241,8 +241,8 @@
         </div>
 
         <div class="beta-channel-link" style="margin-top: 24px; font-size: 0.95rem;">
-          <a href="/editor/beta/" style="color: var(--muted); text-decoration: underline; transition: color 0.2s;">
-            Usuário Windows e quer testar novidades em primeira mão? Conheça o <strong>Editor Aresta (Beta)</strong> &rarr;
+          <a href="/editor/beta/" class="link-inline-muted" data-i18n-html="editor.final.beta_html">
+            Usuário Windows e quer testar novidades em primeira mão? Conheça o <strong>Editor Aresta (Beta)</strong> →
           </a>
         </div>
       </section>
@@ -251,15 +251,15 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="footer-content">
-        <span>© 2026 Aresta Climb · Feito pela comunidade para quem constrói a escalada.</span>
-        <div>
-          <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" style="margin-right: 16px;">App Store</a>
-          <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" style="margin-right: 16px;">Google Play</a>
-          <a href="/editor/beta/" style="margin-right: 16px;">Canal Beta</a>
-          <a href="https://github.com/aresta-climb" target="_blank" rel="noopener" style="margin-right: 16px;">GitHub</a>
-          <a href="/politica-de-privacidade-editor" style="margin-right: 16px;">Privacidade do Editor</a>
-          <a href="/termos-de-uso" style="margin-right: 16px;">Termos</a>
-          <a href="/">Aplicativo Mobile</a>
+        <span data-i18n="editor.rodape.texto">© 2026 Aresta Climb · Feito pela comunidade para quem constrói a escalada.</span>
+        <div class="footer-links-inline">
+          <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener">Google Play</a>
+          <a href="/editor/beta/" data-i18n="editor.rodape.canal_beta">Canal Beta</a>
+          <a href="https://github.com/aresta-climb" target="_blank" rel="noopener">GitHub</a>
+          <a href="/politica-de-privacidade-editor" data-i18n="editor.rodape.priv_editor">Privacidade do Editor</a>
+          <a href="/termos-de-uso" data-i18n="comum.termos">Termos</a>
+          <a href="/" data-i18n="editor.rodape.app_mobile">Aplicativo Mobile</a>
         </div>
       </div>
     </footer>

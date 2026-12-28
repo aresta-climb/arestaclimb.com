@@ -1,3 +1,5 @@
+@import './i18nEstilos.css';
+
 /* ==========================================================================
    Aresta Climb — Documentação Legal & Hub Markdown Stylesheet
    Compartilha o Design System unificado (Arenito, Terracota, Sálvia, Obsidian).
@@ -227,7 +229,7 @@ a:hover {
 
 .markdown-body ul, .markdown-body ol {
   margin-bottom: 1.25rem;
-  padding-left: 1.75rem;
+  padding-inline-start: 1.75rem;
 }
 
 .markdown-body li {
@@ -235,10 +237,11 @@ a:hover {
 }
 
 .markdown-body blockquote {
-  border-left: 4px solid var(--accent);
+  border-inline-start: 4px solid var(--accent);
   padding: 1rem 1.5rem;
   background: var(--surface-2);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
   margin: 1.5rem 0;
   color: var(--text);
   font-style: italic;
@@ -253,7 +256,7 @@ a:hover {
 .markdown-body th, .markdown-body td {
   padding: 10px 14px;
   border: 1px solid var(--line);
-  text-align: left;
+  text-align: start;
 }
 
 .markdown-body th {

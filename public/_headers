@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://analytics.arestaclimb.com 'sha256-CcZYd5/9SvJaISn5JMqvdSA2WjMN5c07v1JsxEZhhvA=' 'sha256-rixYaHJjsacW+mEO/w1TiYSmjHJ2iGEoUykJ1zSC4mk=' 'sha256-b8HPTLn5qrjY779Co1zBjHYm4EpJu5a+sSmrq6DWtE4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://arestaclimb.com; font-src 'self'; connect-src 'self' https://analytics.arestaclimb.com https://*.ingest.us.sentry.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://analytics.arestaclimb.com 'sha256-CcZYd5/9SvJaISn5JMqvdSA2WjMN5c07v1JsxEZhhvA=' 'sha256-V4h4UO8mdpQW02a9ORmmo0fXdDmT2lBTCss5wYmhrLc=' 'sha256-b8HPTLn5qrjY779Co1zBjHYm4EpJu5a+sSmrq6DWtE4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://arestaclimb.com; font-src 'self'; connect-src 'self' https://analytics.arestaclimb.com https://*.ingest.us.sentry.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /.well-known/apple-app-site-association
   Content-Type: application/json

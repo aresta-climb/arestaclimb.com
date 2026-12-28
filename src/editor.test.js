@@ -145,6 +145,14 @@ describe('editor.js — Download, Detecção de Plataforma, Abas e Clipboard', (
     expect(span.textContent).toBe('Copiar');
     expect(btn.classList.contains('copied')).toBe(false);
 
+    // Respeita mensagem localizada via data-msg-copiado
+    btn.setAttribute('data-msg-copiado', '✓ Copied!');
+    btn.click();
+    await Promise.resolve();
+    expect(span.textContent).toBe('✓ Copied!');
+    vi.advanceTimersByTime(2500);
+    expect(span.textContent).toBe('Copiar');
+
     document.getElementById('btn-sem-span').click();
     await Promise.resolve();
     document.getElementById('btn-sem-alvo').click();

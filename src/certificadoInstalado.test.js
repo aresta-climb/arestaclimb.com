@@ -46,6 +46,18 @@ describe('certificadoInstalado.js — Validação de Instalação do Certificado
     expect(res2.estado).toBe('redirecionado');
     expect(nav2.substituicoes).toEqual([URL_REDIRECIONAMENTO_PADRAO]);
 
+    const navEn = criarNavegacaoFake({
+      href: 'https://arestaclimb.com/en/editor/beta/certificado-instalado/',
+    });
+    const resEn = processarParametrosCertificado({
+      search: '',
+      doc: document,
+      win: navEn.janela,
+      thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
+    });
+    expect(resEn.estado).toBe('redirecionado');
+    expect(navEn.substituicoes).toEqual(['/en/editor/beta/']);
+
     expect(
       processarParametrosCertificado({
         search: `?origem=instalador&thumbprint=${HASH_TESTE_VALIDA}`,
@@ -92,6 +104,19 @@ describe('certificadoInstalado.js — Validação de Instalação do Certificado
     });
     expect(res2).toEqual({ estado: 'erro', thumbprint: '' });
     expect(document.getElementById('error-thumbprint-display').textContent).toContain('nenhuma');
+
+    document
+      .getElementById('error-thumbprint-display')
+      .setAttribute('data-msg-sem-thumbprint', '(no thumbprint provided)');
+    processarParametrosCertificado({
+      search: '?origem=instalador',
+      doc: document,
+      win: nav.janela,
+      thumbprintsValidos: new Set([HASH_TESTE_VALIDA]),
+    });
+    expect(document.getElementById('error-thumbprint-display').textContent).toBe(
+      '(no thumbprint provided)',
+    );
   });
 
   it('lida com elementos opcionais ausentes, doc/win nulos e ciclo DOMContentLoaded', () => {

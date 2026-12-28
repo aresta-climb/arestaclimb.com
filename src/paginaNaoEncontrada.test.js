@@ -59,6 +59,16 @@ describe('paginaNaoEncontrada.js — Página 404, Contagem Regressiva e Fallback
     const nav = criarNavegacaoFake({ href: 'https://arestaclimb.com/caca' });
     redirecionarParaInicio(nav.janela);
     expect(nav.location.href).toBe('/');
+
+    const navEn = criarNavegacaoFake({ href: 'https://arestaclimb.com/en/rota-invalida' });
+    redirecionarParaInicio(navEn.janela);
+    expect(navEn.location.href).toBe('/en/');
+
+    const avisoTraduzido = document.createElement('div');
+    avisoTraduzido.setAttribute('data-msg-cancelado', 'Automatic redirect cancelled.');
+    cancelarRedirecionamento(null, avisoTraduzido);
+    expect(avisoTraduzido.textContent).toBe('Automatic redirect cancelled.');
+
     expect(() => redirecionarParaInicio(null)).not.toThrow();
   });
 

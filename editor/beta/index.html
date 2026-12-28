@@ -4,14 +4,14 @@
     <script>try{const t=localStorage.getItem('aresta-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aresta Climb — Editor Aresta (Beta) para Windows</title>
-    <meta name="description" content="Canal Beta oficial do Editor Aresta para Windows. Instale antecipadamente novos recursos de diagramação de croquis com atualizações automáticas via Windows App Installer.">
+    <title data-i18n="beta.meta.titulo">Aresta Climb — Editor Aresta (Beta) para Windows</title>
+    <meta name="description" content="Canal Beta oficial do Editor Aresta para Windows. Instale antecipadamente novos recursos de diagramação de croquis com atualizações automáticas via Windows App Installer." data-i18n-attr="content:beta.meta.descricao">
     <link rel="canonical" href="https://arestaclimb.com/editor/beta/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Aresta Climb">
     <meta property="og:url" content="https://arestaclimb.com/editor/beta/">
-    <meta property="og:title" content="Aresta Climb — Editor Aresta (Beta) para Windows">
-    <meta property="og:description" content="Canal Beta oficial do Editor Aresta para Windows. Instale antecipadamente novos recursos de diagramação de croquis com atualizações automáticas via Windows App Installer.">
+    <meta property="og:title" content="Aresta Climb — Editor Aresta (Beta) para Windows" data-i18n-attr="content:beta.meta.titulo">
+    <meta property="og:description" content="Canal Beta oficial do Editor Aresta para Windows. Instale antecipadamente novos recursos de diagramação de croquis com atualizações automáticas via Windows App Installer." data-i18n-attr="content:beta.meta.descricao">
     <meta property="og:image" content="https://arestaclimb.com/og.png">
     <meta property="og:image:secure_url" content="https://arestaclimb.com/og.png">
     <meta property="og:image:type" content="image/png">
@@ -19,8 +19,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Aresta Climb">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Aresta Climb — Editor Aresta (Beta) para Windows">
-    <meta name="twitter:description" content="Canal Beta oficial do Editor Aresta para Windows. Instale antecipadamente novos recursos de diagramação de croquis com atualizações automáticas via Windows App Installer.">
+    <meta name="twitter:title" content="Aresta Climb — Editor Aresta (Beta) para Windows" data-i18n-attr="content:beta.meta.titulo">
+    <meta name="twitter:description" content="Canal Beta oficial do Editor Aresta para Windows. Instale antecipadamente novos recursos de diagramação de croquis com atualizações automáticas via Windows App Installer." data-i18n-attr="content:beta.meta.descricao">
     <meta name="twitter:image" content="https://arestaclimb.com/og.png">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/logo_app.png">
@@ -32,15 +32,15 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="topbar-content">
-        <a href="/" class="brand" aria-label="Aresta Climb - Início">
-          <img src="/assets/logo_app.png" alt="Aresta Logo" width="32" height="32" />
+        <a href="/" class="brand" aria-label="Aresta Climb - Início" data-i18n-attr="aria-label:comum.marca_aria">
+          <img src="/assets/logo_app.png" alt="Aresta Climb Logo" width="32" height="32" data-i18n-attr="alt:comum.logo_alt" />
           <span>ARESTA CLIMB</span>
           <span class="badge-beta">Beta</span>
         </a>
         <div class="topbar-actions">
-          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro">◐</button>
-          <a href="/editor" class="btn-nav-back">Versão Oficial</a>
-          <a href="/" class="btn-nav-back">Início</a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" data-i18n-attr="aria-label:comum.alternar_tema_aria">◐</button>
+          <a href="/editor" class="btn-nav-back" data-i18n="beta.nav_oficial">Versão Oficial</a>
+          <a href="/" class="btn-nav-back" data-i18n="comum.inicio">Início</a>
         </div>
       </div>
     </header>
@@ -48,33 +48,33 @@
     <main class="container">
       <!-- Seção Hero -->
       <section class="hero" style="text-align: center; max-width: 800px; margin: 40px auto 20px;">
-        <div class="badge-beta mono" style="margin-bottom: 16px;">CANAL DE HOMOLOGAÇÃO &middot; WINDOWS</div>
-        <h1>Editor Aresta <span>(Beta)</span></h1>
-        <p class="lead">
+        <div class="badge-beta mono" style="margin-bottom: 16px;" data-i18n="beta.eyebrow">CANAL DE HOMOLOGAÇÃO · WINDOWS</div>
+        <h1 data-i18n-html="beta.h1_html">Editor Aresta <span>(Beta)</span></h1>
+        <p class="lead" data-i18n="beta.lead">
           O canal de testes do Editor Aresta permite experimentar as novidades, melhorias de performance e novas ferramentas de desenho de croquis antes do lançamento geral na Microsoft Store.
         </p>
-        <div class="info-notice" style="margin-inline: auto;">
+        <div class="info-notice" style="margin-inline: auto;" data-i18n-html="beta.coexistencia_html">
           <strong>Coexistência Garantida:</strong> Você pode manter a versão oficial da Microsoft Store e a versão Beta instaladas simultaneamente no mesmo computador. Elas possuem identidades separadas no Windows.
         </div>
       </section>
 
       <!-- Grade de Passos para Instalação -->
-      <section class="beta-steps-grid" aria-label="Passo a passo de instalação do Beta">
+      <section class="beta-steps-grid" aria-label="Passo a passo de instalação do Beta" data-i18n-attr="aria-label:beta.passos_aria">
         <!-- Passo 1 -->
         <article class="beta-step-card">
           <div>
             <div class="step-number">1</div>
-            <h3>Preparar o Windows</h3>
-            <p>
+            <h3 data-i18n="beta.p1_h3">Preparar o Windows</h3>
+            <p data-i18n-html="beta.p1_p_html">
               O canal Beta é assinado com nosso certificado de testes. Ao abrir o arquivo, confirme as duas etapas normais do Windows: primeiro clique em <strong>"Executar"</strong> (Aviso de Segurança) e em seguida em <strong>"Sim"</strong> (permissão de Administrador). O navegador abrirá a confirmação automaticamente.
             </p>
           </div>
           <div>
             <a href="https://serving.arestaclimb.com/editor-beta/InstalarCertificadoEditorArestaBeta.bat" rel="nofollow" download class="btn-beta-secondary" style="width: 100%;">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Baixar Script de Configuração (.bat)
+              <span data-i18n="beta.p1_btn">Baixar Script de Configuração (.bat)</span>
             </a>
-            <small class="step-caption">
+            <small class="step-caption" data-i18n="beta.p1_legenda">
               Confirme "Executar" e depois "Sim" na janela de Administrador (UAC).
             </small>
           </div>
@@ -84,17 +84,17 @@
         <article class="beta-step-card">
           <div>
             <div class="step-number">2</div>
-            <h3>Instalar o Editor Beta</h3>
-            <p>
+            <h3 data-i18n="beta.p2_h3">Instalar o Editor Beta</h3>
+            <p data-i18n="beta.p2_p">
               Após rodar o script do Passo 1, seu Windows está pronto. Baixe o instalador abaixo e abra o arquivo para iniciar a instalação com atualizações automáticas.
             </p>
           </div>
           <div>
             <a href="https://serving.arestaclimb.com/editor-beta/EditorArestaBeta.appinstaller" rel="nofollow" download class="btn-beta-primary" style="width: 100%;">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Baixar e Instalar Editor Aresta Beta
+              <span data-i18n="beta.p2_btn">Baixar e Instalar Editor Aresta Beta</span>
             </a>
-            <small class="step-caption">
+            <small class="step-caption" data-i18n="beta.p2_legenda">
               Ao baixar, abra o arquivo para iniciar o instalador oficial.
             </small>
           </div>
@@ -103,7 +103,7 @@
 
       <!-- Instruções SmartScreen -->
       <section style="max-width: 800px; margin: 20px auto 60px;">
-        <div class="info-notice">
+        <div class="info-notice" data-i18n-html="beta.smartscreen_html">
           <strong>Aviso do Windows SmartScreen:</strong> Na primeira vez que abrir o instalador, se o Windows exibir uma tela azul avisando que o aplicativo é desconhecido, clique em <em>"Mais informações"</em> e depois em <em>"Instalar assim mesmo"</em>. As atualizações subsequentes serão 100% silenciosas e automáticas.
         </div>
       </section>
@@ -116,7 +116,7 @@
           <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" style="margin: 0 10px;">App Store (iOS)</a> &middot;
           <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" style="margin: 0 10px;">Google Play (Android)</a>
         </p>
-        <p>&copy; 2026 Aresta Climb. Todos os direitos reservados. &middot; <a href="/contato" style="text-decoration: underline;">Contato & Suporte</a></p>
+        <p><span data-i18n="comum.rodape_direitos_reservados">© 2026 Aresta Climb. Todos os direitos reservados.</span> &middot; <a href="/contato" style="text-decoration: underline;" data-i18n="comum.contato_suporte">Contato & Suporte</a></p>
       </div>
     </footer>
 

@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { plugin404 } from './src/vitePlugin404.js';
+import { pluginI18nSsg } from './src/vitePluginI18nSsg.js';
 import { pluginMarkdownSsg } from './src/vitePluginMarkdownSsg.js';
 import { pluginSitemap } from './src/vitePluginSitemap.js';
 import { validarTokenSentryNoBuild } from './src/validacaoBuildSentry.js';
@@ -12,6 +13,7 @@ export default defineConfig({
   appType: 'mpa',
   plugins: [
     pluginMarkdownSsg(),
+    pluginI18nSsg(),
     plugin404(),
     pluginSitemap(),
     sentryVitePlugin({

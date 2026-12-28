@@ -15,9 +15,15 @@ const ROTAS_PRINCIPAIS = [
   '/termos-de-uso-fixalog',
   '/contato',
   '/contribuir',
+  '/en/',
+  '/ja/',
+  '/ar/',
+  '/ar/editor',
+  '/en/termos-de-uso',
+  '/ar/termos-de-uso-fixalog',
 ];
 
-const ROTAS_ACESSIBILIDADE = ['/', '/app', '/editor', '/termos-de-uso'];
+const ROTAS_ACESSIBILIDADE = ['/', '/app', '/editor', '/termos-de-uso', '/en/', '/ja/', '/ar/'];
 
 test.beforeAll(async () => {
   const iniciado = await iniciarServidorDistCsp();
@@ -158,6 +164,125 @@ test.describe('Smoke E2E do Portal com CSP Real e Acessibilidade', () => {
         graves.map((v) => `${v.id} (${v.impact}): ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
         `Violações graves de acessibilidade em ${rota}`,
       ).toEqual([]);
+    }
+  });
+
+  test('valida jornada multilíngue (seletor sem bandeiras, RTL árabe sem letter-spacing, #privacy-policy reescrito e 404 localizado)', async ({ page }) => {
+    await prepararInterceptacaoTelemetria(page);
+
+    // Seletor de idioma preserva rota atual ao navegar /editor -> /ja/editor
+    await page.goto(`${urlBase}/editor`, { waitUntil: 'networkidle' });
+    const seletor = page.locator('details.seletor-idioma');
+    await seletor.locator('summary').click();
+    await expect(seletor).toHaveAttribute('open', '');
+    await seletor.locator('a[href="/ja/editor"]').click();
+    await page.waitForURL('**/ja/editor');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+
+    // Árabe RTL com fonte self-hosted e letter-spacing computado igual a 0px/normal
+    const fontesCarregadas = [];
+    page.on('response', (resp) => {
+      if (resp.url().includes('/fonts/NotoSansArabic')) {
+        fontesCarregadas.push(resp.status());
+      }
+    });
+    await page.goto(`${urlBase}/ar/editor`, { waitUntil: 'networkidle' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('#flatpak-install-cmd')).toHaveAttribute('dir', 'ltr');
+    const espacamentos = await page.evaluate(() => {
+      const h1 = document.querySelector('h1');
+      const kicker = document.querySelector('.store-badge-kicker');
+      return [
+        h1 ? getComputedStyle(h1).letterSpacing : '0px',
+        kicker ? getComputedStyle(kicker).letterSpacing : '0px',
+      ];
+    });
+    for (const valor of espacamentos) {
+      expect(['0px', 'normal']).toContain(valor);
+    }
+    expect(fontesCarregadas.some((status) => status === 200)).toBe(true);
+
+    // Reescrita build-time de #privacy-policy na web localizada
+    await page.goto(`${urlBase}/en/termos-de-uso`, { waitUntil: 'networkidle' });
+    await expect(page.locator('main[data-prerenderizado="true"]')).toBeVisible();
+    await expect(
+      page.locator('#markdown-container a[href="/en/politica-de-privacidade"]'),
+    ).toHaveCount(1);
+    await expect(page.locator('#markdown-container a[href="#privacy-policy"]')).toHaveCount(0);
+
+    await page.goto(`${urlBase}/ar/termos-de-uso-fixalog`, { waitUntil: 'networkidle' });
+    await expect(
+      page.locator('#markdown-container a[href="/ar/politica-de-privacidade-fixalog"]'),
+    ).toHaveCount(1);
+
+    // 404 localizado sob /en/
+    const resp404 = await page.goto(`${urlBase}/en/rota-inexistente-pma55`, {
+      waitUntil: 'networkidle',
+    });
+    expect(resp404?.status()).toBe(404);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('#btn-home')).toHaveAttribute('href', '/en/');
+  });
+
+  test('exibe banner discreto na raiz `/` para navegador en-US sem redirect automático e passa axe-core com seletor aberto em claro/escuro', async ({ browser }) => {
+    const contextoEn = await browser.newContext({ locale: 'en-US' });
+    const paginaEn = await contextoEn.newPage();
+    try {
+      await prepararInterceptacaoTelemetria(paginaEn);
+      await paginaEn.goto(`${urlBase}/`, { waitUntil: 'networkidle' });
+
+      // Permanece na raiz pt-BR (sem auto-redirect)
+      expect(new URL(paginaEn.url()).pathname).toBe('/');
+      await expect(paginaEn.locator('html')).toHaveAttribute('lang', 'pt-BR');
+
+      // Banner visível em inglês apontando para /en/
+      const banner = paginaEn.locator('#banner-sugestao-idioma');
+      await expect(banner).toBeVisible();
+      await expect(banner.locator('.banner-idioma-acao')).toHaveAttribute('href', '/en/');
+
+      // Abre o seletor de idioma e audita axe-core nos temas claro e escuro
+      const seletor = paginaEn.locator('details.seletor-idioma');
+      await seletor.locator('summary').click();
+      await expect(seletor).toHaveAttribute('open', '');
+
+      for (const tema of ['light', 'dark']) {
+        await paginaEn.evaluate(async (t) => {
+          document.documentElement.setAttribute('data-theme', t);
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await Promise.all(
+            document.getAnimations().map((animacao) => animacao.finished.catch(() => {})),
+          );
+        }, tema);
+        const construtor =
+          tema === 'dark'
+            ? new AxeBuilder({ page: paginaEn }).include([
+                'details.seletor-idioma',
+                '#banner-sugestao-idioma',
+              ])
+            : new AxeBuilder({ page: paginaEn });
+        const resultados = await construtor.analyze();
+        const graves = resultados.violations.filter(
+          (v) => v.impact === 'critical' || v.impact === 'serious',
+        );
+        expect(
+          graves.map((v) => `${v.id} (${v.impact}): ${v.help} -> ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+          `Violações graves de acessibilidade com seletor aberto e banner ativo (${tema})`,
+        ).toEqual([]);
+      }
+
+      // Fecha o seletor via Escape antes de dispensar o banner (testando também fechamento acessível)
+      await paginaEn.keyboard.press('Escape');
+      await expect(seletor).not.toHaveAttribute('open', '');
+
+      // Dispensa persiste após reload
+      await banner.locator('.banner-idioma-fechar').click();
+      await expect(banner).toBeHidden();
+      await paginaEn.reload({ waitUntil: 'networkidle' });
+      await expect(banner).toBeHidden();
+    } finally {
+      await contextoEn.close();
     }
   });
 });

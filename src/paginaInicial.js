@@ -70,16 +70,20 @@ export function selecionarAbaVitrine(indice, abas, elementoImagem, elementoSelo)
     aba.setAttribute('aria-selected', String(ativa));
   });
 
+  const abaAtiva = abas[indice];
+  const tituloAba = abaAtiva?.getAttribute('data-titulo') || item.titulo;
+  const seloAba = abaAtiva?.getAttribute('data-selo') || item.selo;
+
   if (elementoImagem) {
     elementoImagem.src = item.imagem;
-    elementoImagem.alt = item.titulo;
+    elementoImagem.alt = tituloAba;
     elementoImagem.classList.remove('fade-in');
     void elementoImagem.offsetWidth;
     elementoImagem.classList.add('fade-in');
   }
 
   if (elementoSelo) {
-    elementoSelo.textContent = item.selo;
+    elementoSelo.textContent = seloAba;
   }
 }
 

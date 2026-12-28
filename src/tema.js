@@ -3,6 +3,8 @@
  * Gerenciamento centralizado, idempotente e com persistência no localStorage.
  */
 
+import { iniciarSeletorIdioma } from './seletorIdioma.js';
+
 export const CHAVE_TEMA = 'aresta-theme';
 
 /**
@@ -85,6 +87,8 @@ export function iniciarTema({
       definirTema(alternarTema(ativo), { documento, armazenamento });
     });
   });
+
+  iniciarSeletorIdioma({ documento, armazenamento });
 }
 
 /**

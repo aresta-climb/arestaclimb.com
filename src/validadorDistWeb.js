@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { CATALOGO_IDIOMAS_OFICIAIS_ARESTA } from '../aresta_api/openapi/generated/ts/idiomas_oficiais.ts';
+import { prefixarRotaComIdioma } from './dicionariosI18n.js';
 import {
   validarCabecalhosSeguranca,
   validarRedirecionamentos,
@@ -18,12 +20,24 @@ const ARQUIVOS_OBRIGATORIOS_DIST = [
   '.well-known/org.flathub.VerifiedApps.txt',
 ];
 
-const ROTAS_EXTERNAS_WORKER = new Set(['/croquis']);
+const ROTAS_EXTERNAS_WORKER = new Set(
+  CATALOGO_IDIOMAS_OFICIAIS_ARESTA.map((idioma) =>
+    prefixarRotaComIdioma('/croquis', idioma.codigo_base),
+  ),
+);
+const HREFLANGS_OBRIGATORIOS = [
+  ...CATALOGO_IDIOMAS_OFICIAIS_ARESTA.map((idioma) => idioma.codigo_bcp47),
+  'x-default',
+];
 const REGEX_LOC_SITEMAP = /<loc>\s*https:\/\/arestaclimb\.com(\/[^<]*)\s*<\/loc>/gi;
 const REGEX_REFERENCIA_INTERNA = /\b(?:href|src)=["'](\/[^"']*)["']/gi;
 const REGEX_DATA_DOC = /\bdata-doc=["'][^"']+["']/i;
 const REGEX_PRERENDERIZADO = /\bdata-prerenderizado=["']true["']/i;
 const REGEX_LOADER = /class=["'][^"']*\bloader\b[^"']*["']/i;
+const REGEX_DATA_I18N_RESIDUAL = /\bdata-i18n(?:-(?:html|attr))?=/i;
+const REGEX_NOINDEX = /<meta\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i;
+const REGEX_CANONICAL = /<link\s+[^>]*rel=["']canonical["']/i;
+const REGEX_HTML_AR_RTL = /<html\b(?=[^>]*\blang=["']ar["'])(?=[^>]*\bdir=["']rtl["'])[^>]*>/i;
 
 /**
  * Verifica se uma rota absoluta iniciada com `/` resolve para um arquivo real em `dist/`.
@@ -79,7 +93,8 @@ function listarHtmlsDist(diretorioDist, subpasta = '') {
 }
 
 /**
- * Audita o diretório `dist/` gerado pelo build de produção do Vite.
+ * Audita o diretório `dist/` gerado pelo build de produção do Vite,
+ * incluindo invariantes de i18n, RTL árabe e links `hreflang`.
  *
  * @param {string} diretorioDist
  * @returns {string[]} Lista de violações encontradas (vazia quando íntegro).
@@ -126,6 +141,22 @@ export function validarArtefatosDist(diretorioDist) {
 
   for (const relHtml of listarHtmlsDist(diretorioDist)) {
     const html = fs.readFileSync(path.join(diretorioDist, relHtml), 'utf-8');
+
+    if (REGEX_DATA_I18N_RESIDUAL.test(html)) {
+      erros.push(`${relHtml}: atributo data-i18n* residual não removido no build`);
+    }
+
+    if (relHtml.startsWith('ar/') && !REGEX_HTML_AR_RTL.test(html)) {
+      erros.push(`${relHtml}: página árabe deve declarar lang="ar" e dir="rtl" (RTL)`);
+    }
+
+    if (REGEX_CANONICAL.test(html) && !REGEX_NOINDEX.test(html)) {
+      for (const hl of HREFLANGS_OBRIGATORIOS) {
+        if (!html.includes(`hreflang="${hl}"`)) {
+          erros.push(`${relHtml}: link alternate hreflang="${hl}" ausente`);
+        }
+      }
+    }
 
     if (REGEX_DATA_DOC.test(html)) {
       if (!REGEX_PRERENDERIZADO.test(html)) {

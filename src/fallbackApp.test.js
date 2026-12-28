@@ -38,6 +38,7 @@ describe('fallbackApp.js — Fallback Web para app.arestaclimb.com', () => {
     expect(detectarDeepLink('/br_mg_igarape_pedra_grande/grupo', 'app.arestaclimb.com')).toBe(true);
     expect(detectarDeepLink('/qualquer', 'app.dev.arestaclimb.com')).toBe(true);
     expect(detectarDeepLink('/br_sp_pedra_do_bau', 'localhost')).toBe(true);
+    expect(detectarDeepLink('/en/br_mg_igarape_pedra_grande', 'arestaclimb.com')).toBe(true);
     expect(detectarDeepLink('/rota-qualquer', 'arestaclimb.com')).toBe(false);
     expect(detectarDeepLink('/', 'app.arestaclimb.com')).toBe(false);
     expect(detectarDeepLink('', 'arestaclimb.com')).toBe(false);
@@ -45,6 +46,12 @@ describe('fallbackApp.js — Fallback Web para app.arestaclimb.com', () => {
     for (const rota of ROTAS_RESERVADAS) {
       expect(detectarDeepLink(rota, 'app.arestaclimb.com')).toBe(false);
     }
+    expect(detectarDeepLink('/en/contribuir', 'app.arestaclimb.com')).toBe(false);
+    expect(detectarDeepLink('/ar/croquis', 'app.arestaclimb.com')).toBe(false);
+    expect(detectarDeepLink('/ja/editor/beta/', 'app.arestaclimb.com')).toBe(false);
+    expect(detectarDeepLink('/fr/editor/beta/certificado-instalado/', 'app.arestaclimb.com')).toBe(
+      false,
+    );
   });
 
   it('extrai metadados de deep links com 1, 2, 3 e 4 segmentos e formata URI aresta://', () => {
@@ -59,8 +66,28 @@ describe('fallbackApp.js — Fallback Web para app.arestaclimb.com', () => {
       'Savassinha',
     ]);
     expect(extrairInfoDeepLink('/br_mg_igarape_pedra_grande/grupo/savassinha/teto').tipo).toBe('via');
+    expect(extrairInfoDeepLink('/en/br_mg_igarape_pedra_grande')).toEqual({
+      ehDeepLink: true,
+      tipo: 'pico',
+      picoSlug: 'br_mg_igarape_pedra_grande',
+      grupoSlug: null,
+      setorSlug: null,
+      viaSlug: null,
+      titulo: 'Igarape Pedra Grande (MG)',
+      trilha: ['Igarape Pedra Grande (MG)'],
+    });
+    expect(extrairInfoDeepLink('/ar/br_mg_igarape_pedra_grande/grupo/savassinha').tipo).toBe('setor');
 
     expect(formatarUrlAberturaApp('https://app.arestaclimb.com/pico')).toBe(
+      'aresta://app.arestaclimb.com/pico',
+    );
+    expect(formatarUrlAberturaApp('https://app.arestaclimb.com')).toBe(
+      'aresta://app.arestaclimb.com/',
+    );
+    expect(formatarUrlAberturaApp('https://app.arestaclimb.com/en/br_mg_igarape_pedra_grande?x=1')).toBe(
+      'aresta://app.arestaclimb.com/br_mg_igarape_pedra_grande?x=1',
+    );
+    expect(formatarUrlAberturaApp('aresta://app.arestaclimb.com/pico')).toBe(
       'aresta://app.arestaclimb.com/pico',
     );
     expect(formatarUrlAberturaApp(null)).toBe('');
@@ -84,6 +111,33 @@ describe('fallbackApp.js — Fallback Web para app.arestaclimb.com', () => {
 
     renderizarCardSetor(el, { titulo: 'Sem Trilha', trilha: null });
     expect(el.textContent).toContain('PICO DE ESCALADA');
+
+    // Respeita textos traduzidos via atributos data-msg-* no DOM
+    const origemMensagens = document.getElementById('not-found-default');
+    origemMensagens.setAttribute('data-msg-tipo-via', 'Climbing Route');
+    origemMensagens.setAttribute('data-msg-fallback-desc', 'Direct topo link.');
+    origemMensagens.setAttribute('data-msg-baixar-na', 'Download on');
+    origemMensagens.setAttribute('data-msg-disponivel-no', 'Get it on');
+    origemMensagens.setAttribute('data-msg-ja-tem-app', 'Already have the app?');
+    origemMensagens.setAttribute('data-msg-abrir-no-app', 'Open in app');
+    renderizarCardSetor(
+      el,
+      extrairInfoDeepLink('/br_mg_igarape_pedra_grande/g/s/via'),
+      'https://app.arestaclimb.com/br_mg_igarape_pedra_grande/g/s/via',
+    );
+    expect(el.textContent).toContain('CLIMBING ROUTE');
+    expect(el.textContent).toContain('Direct topo link.');
+    expect(el.textContent).toContain('Already have the app?');
+    expect(el.textContent).toContain('Open in app');
+
+    // Escapa caracteres HTML em títulos e itens de trilha (defesa contra XSS)
+    renderizarCardSetor(el, {
+      titulo: '<img src=x onerror=alert(1)>',
+      trilha: ['<b>Pico</b>'],
+      tipo: 'pico',
+    });
+    expect(el.querySelector('img')).toBeNull();
+    expect(el.querySelector('b')).toBeNull();
 
     expect(() => renderizarCardSetor(null, {})).not.toThrow();
   });

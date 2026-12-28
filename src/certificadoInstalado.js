@@ -4,6 +4,7 @@
  */
 
 import { inicializarMonitoramentoErrosSentry } from './telemetria.js';
+import { extrairPrefixoIdiomaWeb } from './seletorIdioma.js';
 
 export const URL_REDIRECIONAMENTO_PADRAO = '/editor/beta';
 
@@ -32,7 +33,8 @@ export function processarParametrosCertificado({
 
   if (params.get('origem') !== 'instalador') {
     if (win && win.location && typeof win.location.replace === 'function') {
-      win.location.replace(URL_REDIRECIONAMENTO_PADRAO);
+      const prefixo = extrairPrefixoIdiomaWeb(win.location.pathname);
+      win.location.replace(prefixo ? `${prefixo}/editor/beta/` : URL_REDIRECIONAMENTO_PADRAO);
     }
     return { estado: 'redirecionado' };
   }
@@ -57,7 +59,10 @@ export function processarParametrosCertificado({
       if (sucessoEl) sucessoEl.style.display = 'none';
       if (erroEl) erroEl.style.display = 'block';
       if (thumbErroEl) {
-        thumbErroEl.textContent = thumbprint || '(nenhuma impressão digital fornecida)';
+        const msgAusente =
+          thumbErroEl.getAttribute('data-msg-sem-thumbprint') ||
+          '(nenhuma impressão digital fornecida)';
+        thumbErroEl.textContent = thumbprint || msgAusente;
       }
     }
   }

@@ -208,11 +208,12 @@ html[data-theme="dark"] {
 /* Caixa de aviso / SmartScreen */
 .info-notice {
   background: var(--bg-soft);
-  border-left: 4px solid var(--beta-blue);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  border-inline-start: 4px solid var(--beta-blue);
+  border-start-end-radius: var(--radius-sm);
+  border-end-end-radius: var(--radius-sm);
   padding: 16px 20px;
   font-size: 0.95rem;
   color: var(--text);
   margin-top: 24px;
-  text-align: left;
+  text-align: start;
 }
