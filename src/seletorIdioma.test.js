@@ -78,9 +78,9 @@ describe('seletorIdioma — Seletor acessível e banner discreto na raiz', () =>
         acao: 'عرض باللغة العربية',
         dispensar: 'إغلاق',
         regiao: 'اقتراح اللغة',
-        href: '/ar/',
-        dir: 'rtl',
-        lang: 'ar',
+        href: 'javascript:alert(1)',
+        dir: 'ltr',
+        lang: 'xx',
       },
     };
 

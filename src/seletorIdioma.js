@@ -1,13 +1,20 @@
-import { IDIOMAS_OFICIAIS_ARESTA } from '../aresta_api/openapi/generated/ts/idiomas_oficiais.ts';
+import {
+  CATALOGO_IDIOMAS_OFICIAIS_ARESTA,
+  IDIOMAS_OFICIAIS_ARESTA,
+} from '../aresta_api/openapi/generated/ts/idiomas_oficiais.ts';
 import { enviarExcecaoSentryWeb } from './telemetria.js';
 
 /** Chave de persistência local indicando que o visitante dispensou o banner da raiz. */
 export const CHAVE_BANNER_DISPENSADO = 'aresta-banner-idioma-dispensado';
 
 const CONJUNTO_IDIOMAS_OFICIAIS = new Set(IDIOMAS_OFICIAIS_ARESTA);
-const CONJUNTO_IDIOMAS_LOCALIZADOS = new Set(
-  IDIOMAS_OFICIAIS_ARESTA.filter((codigo) => codigo !== 'pt'),
+const MAPA_IDIOMAS_LOCALIZADOS = new Map(
+  CATALOGO_IDIOMAS_OFICIAIS_ARESTA.filter((item) => item.codigo_base !== 'pt').map((item) => [
+    item.codigo_base,
+    item,
+  ]),
 );
+const CONJUNTO_IDIOMAS_LOCALIZADOS = new Set(MAPA_IDIOMAS_LOCALIZADOS.keys());
 
 /**
  * Retorna o prefixo `/<lang>` de um pathname quando pertencer a um dos 8 idiomas localizados,
@@ -119,24 +126,25 @@ export function iniciarSeletorIdioma({
       return;
     }
 
+    const metaIdioma = MAPA_IDIOMAS_LOCALIZADOS.get(idiomaDetectado);
     const sugestoes = JSON.parse(banner.getAttribute('data-sugestoes') || '{}');
     const sugestao = sugestoes[idiomaDetectado];
     if (!sugestao) {
       return;
     }
 
-    banner.setAttribute('dir', sugestao.dir);
-    banner.setAttribute('lang', sugestao.lang);
-    banner.setAttribute('aria-label', sugestao.regiao);
+    banner.setAttribute('dir', metaIdioma.eh_rtl ? 'rtl' : 'ltr');
+    banner.setAttribute('lang', metaIdioma.codigo_bcp47);
+    banner.setAttribute('aria-label', String(sugestao.regiao));
 
     const texto = banner.querySelector('.banner-idioma-texto');
     const link = banner.querySelector('.banner-idioma-acao');
     const fechar = banner.querySelector('.banner-idioma-fechar');
 
-    texto.textContent = sugestao.mensagem;
-    link.textContent = sugestao.acao;
-    link.setAttribute('href', sugestao.href);
-    fechar.setAttribute('aria-label', sugestao.dispensar);
+    texto.textContent = String(sugestao.mensagem);
+    link.textContent = String(sugestao.acao);
+    link.setAttribute('href', `${metaIdioma.prefixo_web}/`);
+    fechar.setAttribute('aria-label', String(sugestao.dispensar));
     banner.hidden = false;
 
     fechar.addEventListener('click', () => {
