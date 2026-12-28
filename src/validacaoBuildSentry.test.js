@@ -62,4 +62,27 @@ describe('Validação de SENTRY_AUTH_TOKEN no build (validacaoBuildSentry)', () 
     expect(exigeTokenSentryNoBuild(envComToken)).toBe(true);
     expect(() => validarTokenSentryNoBuild(envComToken)).not.toThrow();
   });
+
+  it('dispensa token em build de smoke pré-produção sem publicação fora do Cloudflare Pages', () => {
+    const env = {
+      CI: 'true',
+      GITHUB_EVENT_NAME: 'schedule',
+      ARESTA_SMOKE_PRE_PROD: 'true',
+    };
+
+    expect(exigeTokenSentryNoBuild(env)).toBe(false);
+    expect(() => validarTokenSentryNoBuild(env)).not.toThrow();
+  });
+
+  it('exige token mesmo com ARESTA_SMOKE_PRE_PROD quando estiver em produção no Cloudflare Pages', () => {
+    const env = {
+      CI: 'true',
+      CF_PAGES: '1',
+      CF_PAGES_BRANCH: 'main',
+      ARESTA_SMOKE_PRE_PROD: 'true',
+    };
+
+    expect(exigeTokenSentryNoBuild(env)).toBe(true);
+    expect(() => validarTokenSentryNoBuild(env)).toThrow(/SENTRY_AUTH_TOKEN/);
+  });
 });

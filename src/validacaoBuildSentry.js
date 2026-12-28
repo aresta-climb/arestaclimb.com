@@ -23,6 +23,12 @@ export function exigeTokenSentryNoBuild(env) {
     return false;
   }
 
+  const ehSmokePreProdSemPublicacao =
+    env.ARESTA_SMOKE_PRE_PROD === 'true' && env.CF_PAGES !== '1';
+  if (ehSmokePreProdSemPublicacao) {
+    return false;
+  }
+
   return true;
 }
 
