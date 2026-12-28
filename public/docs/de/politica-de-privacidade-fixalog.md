@@ -27,7 +27,7 @@ Um technische Berichte mit Identitätsbestätigung digital zu signieren und auf 
   - **Verein oder Verband (optional):** Ein Kletterverband oder Verein, den Sie freiwillig angeben können.
   - **Profilbild (optional):** Wenn Sie ein Foto hochladen (oder das von Ihrem Google- oder Apple-Konto vorgeschlagene Bild bestätigen), wird es für die Anzeige im Ökosystem optimiert und mit Maßnahmen gegen die Indexierung durch Suchmaschinen versehen. Sie können Ihr Foto jederzeit entfernen und zum Standard-Avatar von Aresta zurückkehren, wodurch das Bild von unseren Servern gelöscht wird.
   - **Bevorzugte Sprache:** Die in der App gewählte Sprache wird in Ihrem Profil gespeichert, damit Kontobenachrichtigungen (etwa die Bestätigungs-E-Mail nach abgeschlossener Kontolöschung) in Ihrer Sprache gesendet werden.
-- **Veröffentlichung und Sicherung von Berichten (EPUB / PDF):** Wenn Sie einen technischen Bericht veröffentlichen oder synchronisieren, werden das signierte Paket und die zugehörigen Integritätsprüfdaten auf unseren Cloud-Servern für technische Einsichtnahme und öffentliche Echtheitsprüfung gespeichert.
+- **Veröffentlichung und Sicherung von Berichten (EPUB / PDF):** Wenn Sie einen technischen Bericht veröffentlichen oder synchronisieren, werden das signierte Paket und die zugehörigen Integritätsprüfdaten auf unseren Cloud-Servern für technische Einsichtnahme und öffentliche Echtheitsprüfung gespeichert und durch eine kontinuierliche verschlüsselte Sicherheitskopie vor technischen Ausfällen geschützt.
 
 ---
 
@@ -63,6 +63,7 @@ Die Anwendung nutzt folgende Anbieter für Infrastruktur, Authentifizierung und 
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (Speicherung verschlüsselter Sicherheitskopien zum Schutz vor technischen Ausfällen)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -80,7 +81,8 @@ Die Anwendung nutzt folgende Anbieter für Infrastruktur, Authentifizierung und 
 Gemäß DSGVO und LGPD können Sie jederzeit:
 - Ihren Anzeigenamen, Verein/Verband, Ihre bevorzugte Sprache und Ihr Profilbild direkt in der App bearbeiten (oder zum Standard-Avatar zurückkehren, wodurch Ihr eigenes Foto von unseren Servern gelöscht wird);
 - Sich abmelden und dabei lokal auf dem Gerät gespeicherte Berichte behalten;
-- Die Löschung Ihres gemeinsamen Kontos im Aresta-Ökosystem über die App **Aresta Climb** (oder per E-Mail an **contato@arestaclimb.com**) mit einer widerrufbaren Übergangsfrist von **7 Tagen** beantragen: Wenn Sie sich während dieser Frist erneut bei Fixalog anmelden, bleibt der angemeldete Zugriff auf einem eigenen Bildschirm gesperrt, auf dem Sie die Stornierung der Löschung bestätigen oder sich abmelden können, ohne lokale Berichte auf Ihrem Gerät zu verlieren. Nach Ablauf der 7 Tage ohne Stornierung werden Ihr Zugangskonto, Ihr Profil, Ihre bevorzugte Sprache und Ihr Profilbild dauerhaft entfernt, und es wird eine einmalige Bestätigungs-E-Mail in der gewählten Sprache versendet, ohne Ihre Adresse anschließend zu speichern;
+- Die Löschung Ihres gemeinsamen Kontos im Aresta-Ökosystem über die App **Aresta Climb** (oder per E-Mail an **contato@arestaclimb.com**) mit einer widerrufbaren Übergangsfrist von **7 Tagen** beantragen: Wenn Sie sich während dieser Frist erneut bei Fixalog anmelden, bleibt der angemeldete Zugriff auf einem eigenen Bildschirm gesperrt, auf dem Sie die Stornierung der Löschung bestätigen oder sich abmelden können, ohne lokale Berichte auf Ihrem Gerät zu verlieren. Nach Ablauf der 7 Tage ohne Stornierung werden Ihr Zugangskonto, Ihr Profil, Ihre bevorzugte Sprache und Ihr Profilbild dauerhaft entfernt, und es wird eine einmalige Bestätigungs-E-Mail in der gewählten Sprache versendet, ohne Ihre Adresse anschließend zu speichern; ältere verschlüsselte Sicherheitskopien dieser Kontodaten werden am Ende des maximalen Zyklus von **30 Tagen** automatisch gelöscht;
+- Veröffentlichte technische Berichte erhalten eine kontinuierliche verschlüsselte Sicherheitskopie und werden, falls sie aus dem Dienst entfernt werden, innerhalb von bis zu **30 Tagen** endgültig aus den Sicherheitskopien gelöscht — oder unverzüglich bei gesetzlicher Pflicht oder schwerwiegender Moderation entfernt;
 - Lokale Berichtsentwürfe löschen sowie Kamera- und Standortberechtigungen in den Android- oder iOS-Einstellungen widerrufen.
 
 ---
@@ -89,4 +91,4 @@ Gemäß DSGVO und LGPD können Sie jederzeit:
 
 Bei Fragen oder Anliegen besuchen Sie [arestaclimb.com](https://arestaclimb.com) oder kontaktieren Sie **contato@arestaclimb.com**.
 
-Diese Richtlinie tritt am 24. Dezember 2026 in Kraft.
+Diese Richtlinie tritt am 28. Dezember 2026 in Kraft.

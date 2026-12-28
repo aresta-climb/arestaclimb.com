@@ -27,7 +27,7 @@ Om technische rapporten digitaal met identiteitsbevestiging te ondertekenen en r
   - **Club of Vereniging (optioneel):** Klimbond, vereniging of club die je optioneel opgeeft.
   - **Profielfoto (optioneel):** Wanneer geüpload (of bevestigd vanuit je Google- of Apple-account) wordt de afbeelding geschaald en geoptimaliseerd voor weergave in het ecosysteem, met maatregelen om indexering door zoekmachines te voorkomen. Je kunt je foto op elk moment verwijderen en terugkeren naar de standaard Aresta-avatar, waarbij de geüploade afbeelding van onze servers wordt gewist.
   - **Voorkeurstaal:** De taal die je in de app kiest, wordt opgeslagen in je profiel zodat accountberichten (zoals de bevestigingsmail na voltooide accountverwijdering) in jouw taal worden verzonden.
-- **Publicatie en Back-up van Rapporten (EPUB / PDF):** Wanneer je een technisch rapport publiceert of synchroniseert, worden het ondertekende pakket en de bijbehorende integriteitsgegevens opgeslagen op onze cloudservers voor technische raadpleging en openbare echtheidscontrole.
+- **Publicatie en Back-up van Rapporten (EPUB / PDF):** Wanneer je een technisch rapport publiceert of synchroniseert, worden het ondertekende pakket en de bijbehorende integriteitsgegevens opgeslagen op onze cloudservers voor technische raadpleging en openbare echtheidscontrole, met een continue versleutelde back-up ter bescherming tegen technische storingen.
 
 ---
 
@@ -67,6 +67,7 @@ De app maakt gebruik van de volgende aanbieders voor infrastructuur, authenticat
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (opslag van versleutelde back-ups ter bescherming tegen technische storingen)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -84,7 +85,8 @@ De app maakt gebruik van de volgende aanbieders voor infrastructuur, authenticat
 In overeenstemming met de AVG en de LGPD kun je op elk moment:
 - Je weergavenaam, club of vereniging, voorkeurstaal en profielfoto rechtstreeks in de app bewerken (of terugkeren naar de standaardavatar en je aangepaste foto van onze servers verwijderen);
 - Uitloggen met behoud van de lokaal op je apparaat opgeslagen rapporten;
-- Verwijdering van je gedeelde Aresta-ecosysteemaccount aanvragen via de app **Aresta Climb** (of via **contato@arestaclimb.com**), met een omkeerbare bedenktijd van **7 dagen**: als je binnen deze periode opnieuw inlogt bij Fixalog, blijft de geverifieerde toegang op een speciaal scherm vastgehouden waarop je de verwijdering kunt annuleren of kunt uitloggen zonder lokale rapporten op je apparaat te verliezen. Na 7 dagen zonder annulering worden je toegangsaccount, profiel, voorkeurstaal en profielfoto definitief verwijderd en wordt een eenmalige bevestigingsmail in de gekozen taal verzonden zonder het e-mailadres daarna te bewaren;
+- Verwijdering van je gedeelde Aresta-ecosysteemaccount aanvragen via de app **Aresta Climb** (of via **contato@arestaclimb.com**), met een omkeerbare bedenktijd van **7 dagen**: als je binnen deze periode opnieuw inlogt bij Fixalog, blijft de geverifieerde toegang op een speciaal scherm vastgehouden waarop je de verwijdering kunt annuleren of kunt uitloggen zonder lokale rapporten op je apparaat te verliezen. Na 7 dagen zonder annulering worden je toegangsaccount, profiel, voorkeurstaal en profielfoto definitief verwijderd en wordt een eenmalige bevestigingsmail in de gekozen taal verzonden zonder het e-mailadres daarna te bewaren; eventuele eerdere versleutelde back-ups van deze accountgegevens worden automatisch gewist aan het einde van de maximale cyclus van **30 dagen**;
+- Gepubliceerde technische rapporten behouden een continue versleutelde back-up en worden, indien ze uit de dienst worden verwijderd, binnen uiterlijk **30 dagen** definitief uit de back-ups gewist — of onmiddellijk verwijderd bij een wettelijke verplichting of ernstige moderatie;
 - Lokale conceptrapporten verwijderen en camera- en locatietoestemmingen intrekken via de instellingen van Android of iOS.
 
 ---
@@ -93,4 +95,4 @@ In overeenstemming met de AVG en de LGPD kun je op elk moment:
 
 Voor vragen of verzoeken over dit beleid kun je [arestaclimb.com](https://arestaclimb.com) bezoeken of contact opnemen via het officiële e-mailadres **contato@arestaclimb.com**.
 
-Dit beleid treedt in werking op 24 december 2026.
+Dit beleid treedt in werking op 28 december 2026.

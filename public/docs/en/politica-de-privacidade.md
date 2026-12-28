@@ -106,6 +106,7 @@ policies of the providers used by the app:
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (storage of encrypted backups to protect against technical failures)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -162,6 +163,11 @@ Aresta Climb app (or by emailing **contato@arestaclimb.com**, following the same
   app (**comments, grade votes, safety alerts, and `+1` confirmations**). Upon
   completion, we send a single confirmation email in your chosen language
   without retaining your email address afterward.
+- **Encrypted Backups (Up to 30-Day Retention):** To protect data against
+  technical failures or accidental loss, we maintain automated encrypted
+  backups with a maximum retention period of up to **30 days**. Once your
+  account is permanently deleted (after the 7-day grace period), any earlier
+  backup copies are automatically erased at the end of that 30-day cycle.
 - **What Remains Outside Account Deletion:** Public collaborations already
   recorded on GitHub — specifically topo Pull Requests integrated into the
   project's open archive under the **ODbL 1.0** license, source-code
@@ -193,4 +199,4 @@ regarding our Privacy Policy, please contact us by email at:
 
 ## Effective Date
 
-This policy is effective as of December 24, 2026.
+This policy is effective as of December 28, 2026.

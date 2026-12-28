@@ -114,6 +114,7 @@ privacidad de los proveedores utilizados por la aplicación:
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (almacenamiento de copias de seguridad cifradas para protección contra fallos técnicos)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -174,6 +175,12 @@ cuenta** en *Datos y Privacidad* dentro de la app Aresta Climb (o por correo a
   confirmaciones `+1`**). Al finalizar la eliminación, enviamos un único correo
   de confirmación en el idioma elegido, sin conservar tu dirección de correo
   después del envío.
+- **Copias de Seguridad Cifradas (Retención de hasta 30 Días):** Para proteger
+  los datos ante fallos técnicos o pérdidas accidentales, mantenemos copias de
+  seguridad automáticas y cifradas con una retención máxima de hasta **30
+  días**. Tras la eliminación definitiva de tu cuenta (completada después de
+  los 7 días de gracia), las copias de seguridad anteriores se eliminan
+  automáticamente al finalizar ese ciclo de hasta 30 días.
 - **Qué Permanece Fuera de la Eliminación:** Las colaboraciones públicas ya
   registradas en GitHub — específicamente Pull Requests de croquis integrados al
   acervo abierto del proyecto bajo la licencia **ODbL 1.0**, contribuciones de
@@ -206,4 +213,4 @@ a: **contato@arestaclimb.com**.
 
 ## Vigencia
 
-Esta política entra en vigor a partir del 24 de diciembre de 2026.
+Esta política entra en vigor a partir del 28 de diciembre de 2026.

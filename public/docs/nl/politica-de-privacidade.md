@@ -115,6 +115,7 @@ van de gebruikte aanbieders:
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (opslag van versleutelde back-ups ter bescherming tegen technische storingen)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -176,6 +177,12 @@ moment rechtstreeks in de app de optie **Mijn account verwijderen** gebruiken
   veiligheidswaarschuwingen en `+1`-bevestigingen). Na voltooiing sturen wij
   eenmalig één bevestigingsmail in de gekozen taal, zonder je e-mailadres daarna
   te bewaren.
+- **Versleutelde Back-ups (Bewaring tot 30 Dagen):** Om gegevens te beschermen
+  tegen technische storingen of onbedoeld gegevensverlies maken wij automatische,
+  versleutelde back-ups met een maximale bewaartermijn van **30 dagen**. Na de
+  definitieve verwijdering van je account (na afloop van de bedenktijd van 7
+  dagen) worden eerdere back-upkopieën automatisch gewist aan het einde van deze
+  cyclus van 30 dagen.
 - **Openbare Bijdragen op GitHub:** Eventuele openbare bijdragen die rechtstreeks
   via GitHub zijn ingediend (zoals topo-Pull Requests onder de open licentie
   **ODbL 1.0**, broncodebijdragen onder de licentie **MPL 2.0** en openbare
@@ -208,4 +215,4 @@ Privacybeleid wilt uitoefenen, neem dan gerust contact met ons op via e-mail:
 
 ## Inwerkingtreding
 
-Dit beleid treedt in werking op 24 december 2026.
+Dit beleid treedt in werking op 28 december 2026.

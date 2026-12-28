@@ -27,7 +27,7 @@ Per firmare digitalmente rapporti tecnici con verifica dell'identità e sincroni
   - **Club o Associazione (facoltativo):** Federazione, associazione di arrampicata o club da te indicato facoltativamente.
   - **Foto Profilo (facoltativa):** Quando caricata (o confermata dal tuo account Google o Apple), l'immagine viene ridimensionata e ottimizzata per la visualizzazione nell'ecosistema, con misure atte a impedirne l'indicizzazione da parte dei motori di ricerca. Puoi rimuovere la tua foto e tornare all'avatar predefinito di Aresta in qualsiasi momento, eliminando l'immagine caricata dai nostri server.
   - **Lingua Preferita:** La lingua scelta nell'applicazione viene salvata nel profilo affinché le comunicazioni relative all'account (come l'e-mail di conferma a eliminazione completata) vengano inviate nella tua lingua.
-- **Pubblicazione e Backup dei Rapporti (EPUB / PDF):** Quando pubblichi o sincronizzi un rapporto tecnico, il pacchetto firmato e i relativi dati di verifica dell'integrità vengono archiviati sui nostri server cloud per la consultazione tecnica e la verifica pubblica di autenticità.
+- **Pubblicazione e Backup dei Rapporti (EPUB / PDF):** Quando pubblichi o sincronizzi un rapporto tecnico, il pacchetto firmato e i relativi dati di verifica dell'integrità vengono archiviati sui nostri server cloud per la consultazione tecnica e la verifica pubblica di autenticità, mantenendo una copia di sicurezza crittografata continua a protezione da guasti tecnici.
 
 ---
 
@@ -67,6 +67,7 @@ L'applicazione utilizza i seguenti fornitori di infrastruttura, autenticazione e
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (archiviazione di copie di sicurezza crittografate a protezione da guasti tecnici)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -84,7 +85,8 @@ L'applicazione utilizza i seguenti fornitori di infrastruttura, autenticazione e
 In conformità con il GDPR e la LGPD, puoi in qualsiasi momento:
 - Modificare il nome visualizzato, il club o l'associazione, la lingua preferita e la foto profilo (oppure tornare all'avatar predefinito rimuovendo la foto personalizzata dai nostri server) direttamente nell'applicazione;
 - Disconnettere la tua sessione preservando i rapporti salvati localmente sul dispositivo;
-- Richiedere l'eliminazione del tuo account condiviso dell'ecosistema Aresta tramite l'app **Aresta Climb** (o scrivendo a **contato@arestaclimb.com**), con un periodo di grazia reversibile di **7 giorni**: accedendo nuovamente a Fixalog durante tale periodo, l'accesso autenticato rimane sospeso su una schermata dedicata in cui puoi confermare l'annullamento dell'eliminazione o disconnetterti senza perdere i rapporti locali sul dispositivo. Trascorsi 7 giorni senza annullamento, il tuo account, il profilo, la lingua preferita e la foto profilo vengono rimossi definitivamente e viene inviata un'unica e-mail di conferma nella lingua scelta, senza conservare l'indirizzo dopo l'invio;
+- Richiedere l'eliminazione del tuo account condiviso dell'ecosistema Aresta tramite l'app **Aresta Climb** (o scrivendo a **contato@arestaclimb.com**), con un periodo di grazia reversibile di **7 giorni**: accedendo nuovamente a Fixalog durante tale periodo, l'accesso autenticato rimane sospeso su una schermata dedicata in cui puoi confermare l'annullamento dell'eliminazione o disconnetterti senza perdere i rapporti locali sul dispositivo. Trascorsi 7 giorni senza annullamento, il tuo account, il profilo, la lingua preferita e la foto profilo vengono rimossi definitivamente e viene inviata un'unica e-mail di conferma nella lingua scelta, senza conservare l'indirizzo dopo l'invio; eventuali copie di sicurezza crittografate precedenti di tali dati di account vengono eliminate automaticamente al termine del ciclo massimo di **30 giorni**;
+- I rapporti tecnici pubblicati mantengono una copia di sicurezza crittografata continua e, qualora vengano rimossi dal servizio, vengono eliminati definitivamente dalle copie di sicurezza entro **30 giorni** — oppure rimossi immediatamente nei casi richiesti da obbligo di legge o moderazione grave;
 - Eliminare le bozze locali di rapporti e revocare i permessi di Fotocamera e Posizione nelle impostazioni di Android o iOS.
 
 ---
@@ -93,4 +95,4 @@ In conformità con il GDPR e la LGPD, puoi in qualsiasi momento:
 
 Per domande o richieste relative a questa informativa, visita [arestaclimb.com](https://arestaclimb.com) o scrivi all'indirizzo e-mail ufficiale **contato@arestaclimb.com**.
 
-Questa informativa entra in vigore a partire dal 24 dicembre 2026.
+Questa informativa entra in vigore a partire dal 28 dicembre 2026.

@@ -27,7 +27,7 @@ To digitally sign technical reports with identity verification and sync reports 
   - **Club or Association (optional):** A climbing federation, access organization, or club that you optionally provide.
   - **Profile Photo (optional):** When uploaded (or confirmed from your Google or Apple account), the image is resized and optimized for display across the ecosystem, with safeguards to prevent indexing by search engines. You can remove your photo and revert to the default Aresta avatar at any time, deleting the uploaded image from our servers.
   - **Preferred Language:** The language you choose in the app is saved in your profile so that account communications (such as the confirmation email once account deletion is completed) are sent in your language.
-- **Publishing and Backing Up Reports (EPUB / PDF):** When you publish or sync a technical report, the signed package and its integrity verification data are stored on our cloud servers for technical reference and public authenticity verification.
+- **Publishing and Backing Up Reports (EPUB / PDF):** When you publish or sync a technical report, the signed package and its integrity verification data are stored on our cloud servers for technical reference and public authenticity verification, with a continuous encrypted backup to protect against technical failures.
 
 ---
 
@@ -67,6 +67,7 @@ The application uses the following infrastructure, authentication, and diagnosti
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (storage of encrypted backups to protect against technical failures)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -84,7 +85,8 @@ The application uses the following infrastructure, authentication, and diagnosti
 Under GDPR and LGPD, you may at any time:
 - Edit your display name, club or association, preferred language, and profile photo (or revert to the default avatar, deleting your custom photo from our servers) directly in the app;
 - Sign out of your session while preserving reports stored locally on your device;
-- Request deletion of your shared Aresta ecosystem account through the **Aresta Climb** app (or by emailing **contato@arestaclimb.com**), subject to a reversible **7-day** grace period: if you sign back in to Fixalog during this period, authenticated access is held on a dedicated screen where you can confirm cancellation of the deletion request or sign out without losing local reports on your device. After 7 days without cancellation, your access account, profile, preferred language, and profile photo are permanently removed, and a single confirmation email is sent in your chosen language without retaining your address afterward;
+- Request deletion of your shared Aresta ecosystem account through the **Aresta Climb** app (or by emailing **contato@arestaclimb.com**), subject to a reversible **7-day** grace period: if you sign back in to Fixalog during this period, authenticated access is held on a dedicated screen where you can confirm cancellation of the deletion request or sign out without losing local reports on your device. After 7 days without cancellation, your access account, profile, preferred language, and profile photo are permanently removed, and a single confirmation email is sent in your chosen language without retaining your address afterward; any earlier encrypted backup copies of these account records are automatically erased at the end of our maximum **30-day** cycle;
+- Published technical reports maintain a continuous encrypted backup and, if removed from the service, are permanently erased from backup copies within up to **30 days** — or removed immediately in cases required by legal obligation or serious moderation;
 - Delete local draft reports and revoke Camera and Location permissions in your Android or iOS settings.
 
 ---
@@ -93,4 +95,4 @@ Under GDPR and LGPD, you may at any time:
 
 For questions or requests regarding this policy, visit [arestaclimb.com](https://arestaclimb.com) or contact **contato@arestaclimb.com**.
 
-This policy takes effect on December 24, 2026.
+This policy takes effect on December 28, 2026.

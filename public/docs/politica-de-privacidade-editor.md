@@ -1,6 +1,6 @@
 # Política de Privacidade do Editor Aresta Climb
 
-**Última atualização:** 24 de Dezembro de 2026
+**Última atualização:** 28 de Dezembro de 2026
 
 O **Editor Aresta Climb** é um aplicativo de código aberto voltado para a
 criação, edição e contribuição colaborativa de croquis de escalada e dados
@@ -90,6 +90,9 @@ infraestrutura estritamente necessários:
   envio pontual de e-mails da conta, como a confirmação da conclusão definitiva
   da exclusão. Consulte a
   [Política de Privacidade do Resend](https://resend.com/legal/privacy-policy).
+- **Cópias de Segurança Criptografadas:** Armazenamos cópias de segurança
+  automáticas e criptografadas para proteção contra falhas técnicas utilizando
+  o [Google Drive](https://policies.google.com/privacy).
 - **Comunicação Local (Rede Wi-Fi):** O aplicativo permite sincronização direta
   com o app móvel Aresta Climb na sua rede local privada, sem trânsito por
   servidores externos.
@@ -156,6 +159,12 @@ no seu celular para prévia interativa e _Live Reload_ dos croquis em edição:
   do seu perfil (nome, clube, idioma preferido e foto de perfil) e enviamos um
   único e-mail de confirmação no idioma escolhido, sem guardar o endereço após
   o envio.
+- **Cópias de Segurança Criptografadas:** Para proteger os dados contra falhas
+  técnicas ou perda acidental, mantemos cópias de segurança automáticas e
+  criptografadas com retenção máxima de até **30 dias**. Após a exclusão
+  definitiva da sua conta (concluída depois dos 7 dias de carência), eventuais
+  cópias de segurança anteriores são eliminadas automaticamente ao término
+  desse ciclo de até 30 dias.
 - Permanecem fora da exclusão da conta apenas as colaborações públicas já
   registradas no GitHub — especificamente Pull Requests de croquis integrados
   ao acervo público aberto do projeto sob a licença **ODbL 1.0**, contribuições
