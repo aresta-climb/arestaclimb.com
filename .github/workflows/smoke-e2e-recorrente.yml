@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: Copyright (C) 2026 Aresta Climb Contributors
+# SPDX-License-Identifier: MPL-2.0
+
+name: Smoke E2E Recorrente (Playwright + CSP)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "45 6 * * *"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: smoke-e2e-recorrente-web
+  cancel-in-progress: true
+
+jobs:
+  verificar_execucao:
+    name: Verificar Necessidade de Execução
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      deve_executar: ${{ steps.decisao.outputs.deve_executar }}
+    steps:
+      - name: Avaliar Cadência Condicional (Commit Novo ou Piso 7 Dias)
+        id: decisao
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENTO: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          SHA_ATUAL: ${{ github.sha }}
+          RUN_ATUAL_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            echo "deve_executar=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          ULTIMO_SHA=""
+          ULTIMO_TS=0
+          RUNS_JSON=$(gh api "repos/${REPO}/actions/workflows/smoke-e2e-recorrente.yml/runs?branch=main&status=completed&per_page=15")
+          while IFS=$'\t' read -r RUN_ID RUN_SHA RUN_CREATED; do
+            [ -z "$RUN_ID" ] && continue
+            [ "$RUN_ID" = "$RUN_ATUAL_ID" ] && continue
+            EXECUTOU=$(gh api "repos/${REPO}/actions/runs/${RUN_ID}/jobs" \
+              --jq '[.jobs[] | select(.name != "Verificar Necessidade de Execução" and .conclusion != "skipped" and .conclusion != null)] | length')
+            if [ "${EXECUTOU:-0}" -gt 0 ]; then
+              ULTIMO_SHA="$RUN_SHA"
+              ULTIMO_TS=$(date -d "$RUN_CREATED" +%s)
+              echo "Última execução real encontrada: run=${RUN_ID} sha=${ULTIMO_SHA} em=${RUN_CREATED}"
+              break
+            fi
+          done < <(echo "$RUNS_JSON" | jq -r '.workflow_runs[] | "\(.id)\t\(.head_sha)\t\(.created_at)"')
+
+          AGORA_TS=$(date +%s)
+          LIMITE_7_DIAS=604800
+          if [ -z "$ULTIMO_SHA" ] || [ "$ULTIMO_SHA" != "$SHA_ATUAL" ] || [ $((AGORA_TS - ULTIMO_TS)) -ge "$LIMITE_7_DIAS" ]; then
+            echo "deve_executar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "SHA ${SHA_ATUAL:0:8} já validado há menos de 7 dias; pulando execução."
+            echo "deve_executar=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  smoke-e2e-web:
+    name: Build SSG, validate:dist e Smoke E2E Playwright
+    needs: verificar_execucao
+    if: ${{ needs.verificar_execucao.outputs.deve_executar == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout do Repositório
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar Dependências
+        run: npm ci
+
+      - name: Validar Build Estático de Produção (Vite SSG + Sitemap)
+        run: npx vite build
+
+      - name: Validar Integridade Pós-Build do Artefato dist/
+        run: npm run validate:dist
+
+      - name: Instalar Chromium para Smoke E2E (Playwright)
+        run: npx playwright install --with-deps chromium
+
+      - name: Executar Smoke E2E com CSP Real e Acessibilidade (Playwright)
+        run: npm run test:e2e
