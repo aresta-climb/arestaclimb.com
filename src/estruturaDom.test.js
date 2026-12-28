@@ -367,7 +367,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     }
   });
 
-  it('contribuir.html e public/docs/contribuir.md devem pré-renderizar o guia unificado de contribuição e PEAs', async () => {
+  it('contribuir.html e public/docs/contribuir.md devem pré-renderizar o guia unificado de contribuição e PMAs', async () => {
     const { injetarMarkdownPrerenderizado } = await import('./vitePluginMarkdownSsg.js');
     const htmlBruto = fs.readFileSync('contribuir.html', 'utf8');
     expect(htmlBruto).toContain('data-doc="/docs/contribuir.md"');
@@ -376,9 +376,11 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
 
     const htmlPrerenderizado = injetarMarkdownPrerenderizado(htmlBruto, 'public');
     expect(htmlPrerenderizado).toContain('data-prerenderizado="true"');
-    expect(htmlPrerenderizado).toContain('Propostas de Evolução do Aresta');
+    expect(htmlPrerenderizado).toContain('Propostas de Melhoria do Aresta (PMAs)');
+    expect(htmlPrerenderizado).toContain('Propostas de Melhoria do Aresta');
     expect(htmlPrerenderizado).toContain('https://github.com/orgs/aresta-climb/discussions');
-    expect(htmlPrerenderizado).toContain('https://github.com/aresta-climb/aresta_api/tree/main/peas');
+    expect(htmlPrerenderizado).toContain('https://github.com/aresta-climb/aresta_api/tree/main/pmas');
+    expect(htmlPrerenderizado).not.toContain('Propostas de Evolução do Aresta');
   });
 });
 
