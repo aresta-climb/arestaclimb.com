@@ -118,6 +118,7 @@ les politiques de confidentialité des fournisseurs utilisés :
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (stockage de sauvegardes chiffrées pour la protection contre les pannes techniques)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -181,6 +182,12 @@ par e-mail à **contato@arestaclimb.com**, selon le même délai de rétractatio
   `+1`**). Une fois la suppression achevée, un unique e-mail de confirmation est
   envoyé dans la langue choisie, sans conserver votre adresse e-mail après
   l'envoi.
+- **Sauvegardes Chiffrées (Conservation Jusqu'à 30 Jours) :** Pour protéger les
+  données contre les pannes techniques ou les pertes accidentelles, nous
+  conservons des sauvegardes automatiques et chiffrées pendant une durée
+  maximale de **30 jours**. Après la suppression définitive de votre compte
+  (effectuée à l'issue du délai de grâce de 7 jours), toute copie de sauvegarde
+  antérieure est automatiquement effacée au terme de ce cycle de 30 jours.
 - **Éléments Exclus de la Suppression :** Les collaborations publiques déjà
   enregistrées sur GitHub — en particulier les Pull Requests de topos intégrés
   au dépôt ouvert du projet sous licence **ODbL 1.0**, les contributions de code
@@ -214,4 +221,4 @@ l'adresse suivante : **contato@arestaclimb.com**.
 
 ## Entrée en Vigueur
 
-Cette politique entre en vigueur à compter du 24 décembre 2026.
+Cette politique entre en vigueur à compter du 28 décembre 2026.

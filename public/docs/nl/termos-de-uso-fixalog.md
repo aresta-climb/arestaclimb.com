@@ -18,4 +18,4 @@ Voordat je de app gebruikt, dien je de volgende voorwaarden volledig te lezen en
 
 **6. Privacybeleid en Diensten van Derden:** De verwerking van lokale toestemmingen, apparaatgegevens en anonieme stabiliteitsdiagnostiek (zoals Firebase Crashlytics en Sentry) volgt strikt ons [Privacybeleid](#privacy-policy), waarin ook het privacybeleid van de gebruikte externe dienstverleners is opgenomen ([Apple](https://www.apple.com/legal/privacy/), [Google Play Services](https://policies.google.com/privacy), [Firebase](https://firebase.google.com/support/privacy), [Sentry](https://sentry.io/privacy/), [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) en [Supabase](https://supabase.com/privacy)).
 
-**7. Inwerkingtreding:** Deze voorwaarden treden in werking op 24 december 2026.
+**7. Inwerkingtreding:** Deze voorwaarden treden in werking op 28 december 2026.

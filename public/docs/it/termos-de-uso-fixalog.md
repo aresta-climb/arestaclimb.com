@@ -18,4 +18,4 @@ Prima di utilizzare l'applicazione, è obbligatorio leggere e accettare integral
 
 **6. Informativa sulla Privacy e Servizi di Terze Parti:** Il trattamento dei permessi locali, dei dati del dispositivo e della diagnostica anonima di stabilità (come Firebase Crashlytics e Sentry) segue rigorosamente la nostra [Informativa sulla Privacy](#privacy-policy), in cui sono elencate anche le informative sulla privacy dei fornitori di servizi di terze parti utilizzati ([Apple](https://www.apple.com/legal/privacy/), [Google Play Services](https://policies.google.com/privacy), [Firebase](https://firebase.google.com/support/privacy), [Sentry](https://sentry.io/privacy/), [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) e [Supabase](https://supabase.com/privacy)).
 
-**7. Decorrenza:** Questi termini entrano in vigore a partire dal 24 dicembre 2026.
+**7. Decorrenza:** Questi termini entrano in vigore a partire dal 28 dicembre 2026.

@@ -113,6 +113,7 @@ privacy dei fornitori utilizzati:
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (archiviazione di copie di sicurezza crittografate a protezione da guasti tecnici)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -172,6 +173,12 @@ periodo di grazia di 7 giorni):
   beta, avvisi di sicurezza e conferme `+1`). Al completamento inviamo una sola
   e-mail di conferma nella lingua scelta, senza conservare il tuo indirizzo
   e-mail dopo l'invio.
+- **Copie di Sicurezza Crittografate (Conservazione fino a 30 Giorni):** Per
+  proteggere i dati da guasti tecnici o perdite accidentali, conserviamo copie
+  di sicurezza automatiche e crittografate con una durata massima fino a **30
+  giorni**. Dopo l'eliminazione definitiva del tuo account (al termine dei 7
+  giorni di grazia), eventuali copie di sicurezza precedenti vengono eliminate
+  automaticamente alla conclusione di tale ciclo di 30 giorni.
 - **Contributi Pubblici su GitHub:** Eventuali collaborazioni pubbliche inviate
   direttamente tramite GitHub (come Pull Request di guide sotto la licenza
   aperta **ODbL 1.0**, contributi di codice sorgente sotto la licenza **MPL
@@ -204,4 +211,4 @@ Informativa sulla Privacy, contattaci via e-mail all'indirizzo:
 
 ## Decorrenza
 
-Questa informativa entra in vigore a partire dal 24 dicembre 2026.
+Questa informativa entra in vigore a partire dal 28 dicembre 2026.

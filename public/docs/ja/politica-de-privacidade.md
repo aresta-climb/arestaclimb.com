@@ -93,6 +93,7 @@ Aresta Climb は主に **オフライン** で動作するよう設計されて�
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy)（技術障害からの保護を目的とした暗号化バックアップの保管）
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -143,6 +144,10 @@ Aresta Climb は主に **オフライン** で動作するよう設計されて�
   （グレード投票、ベータコメント、安全アラート、`+1` 確認）を永久的かつ取り消し不能
   な形で削除します。削除完了時には選択された言語で確認メールを 1 通のみ送信し、送信後
   にメールアドレスを保持することはありません。
+- **暗号化バックアップ（最大 30 日間の保持）：** 技術障害や偶発的なデータ消失から
+  保護するため、最大 **30日間** 保持される自動暗号化バックアップを運用しています。
+  7日間の猶予期間後にアカウントが完全削除された場合、それ以前のバックアップコピーは
+  この最大 30 日間のサイクル終了時に自動的に消去されます。
 - **GitHub 上の公開貢献：** GitHub を通じて直接提出された公開貢献（オープン
   ライセンス **ODbL 1.0** に基づくトポの Pull Request、ライセンス **MPL 2.0**
   に基づくソースコード貢献、公開フィードバック Issue など）は GitHub の履歴および
@@ -170,4 +175,4 @@ Aresta Climb は主に **オフライン** で動作するよう設計されて�
 
 ## 発効日
 
-本ポリシーは 2026年12月24日 より発効します。
+本ポリシーは 2026年12月28日 より発効します。

@@ -112,6 +112,7 @@ Anbieter:
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (Speicherung verschlüsselter Sicherheitskopien zum Schutz vor technischen Ausfällen)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -173,6 +174,13 @@ erforderlich ist. Wenn Sie ein Konto erstellt haben, können Sie jederzeit über
   (**Kommentare, Bewertungen, Sicherheitswarnungen und `+1`-Bestätigungen**)
   endgültig. Nach Abschluss senden wir eine einmalige Bestätigungs-E-Mail in der
   von Ihnen gewählten Sprache, ohne Ihre E-Mail-Adresse anschließend zu speichern.
+- **Verschlüsselte Sicherheitskopien (Aufbewahrung bis zu 30 Tagen):** Zum
+  Schutz vor technischen Ausfällen oder versehentlichem Datenverlust erstellen
+  wir automatische, verschlüsselte Sicherheitskopien mit einer maximalen
+  Aufbewahrungsdauer von bis zu **30 Tagen**. Nach der endgültigen Löschung
+  Ihres Kontos (im Anschluss an die 7-tägige Frist) werden etwaige ältere
+  Sicherheitskopien automatisch am Ende dieses Zyklus von bis zu 30 Tagen
+  gelöscht.
 - **Was von der Kontolöschung ausgenommen bleibt:** Bereits öffentlich auf
   GitHub eingetragene Beiträge — insbesondere Topo-Pull-Requests im offenen
   Projektbestand unter der Lizenz **ODbL 1.0**, Quellcode-Beiträge unter der
@@ -206,4 +214,4 @@ Datenschutzerklärung ausüben möchten, kontaktieren Sie uns per E-Mail unter:
 
 ## Inkrafttreten
 
-Diese Datenschutzerklärung tritt am 24. Dezember 2026 in Kraft.
+Diese Datenschutzerklärung tritt am 28. Dezember 2026 in Kraft.

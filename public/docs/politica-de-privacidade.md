@@ -110,6 +110,7 @@ privacidade dos provedores utilizados pelo aplicativo:
 
 - [Apple](https://www.apple.com/legal/privacy/)
 - [Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Google Drive](https://policies.google.com/privacy) (armazenamento de cópias de segurança criptografadas para proteção contra falhas técnicas)
 - [Google Play Services](https://policies.google.com/privacy)
 - [Google Analytics for Firebase](https://firebase.google.com/policies/analytics)
 - [Firebase Crashlytics](https://firebase.google.com/support/privacy)
@@ -171,6 +172,12 @@ em *Dados e Privacidade* no aplicativo Aresta Climb (ou pelo e-mail
   segurança e confirmações `+1`**). Ao concluir a remoção, enviamos um único
   e-mail de confirmação no idioma escolhido por você, sem guardar o seu
   endereço de e-mail após o envio.
+- **Cópias de Segurança Criptografadas (Retenção de até 30 Dias):** Para
+  proteger os dados contra falhas técnicas ou perda acidental, mantemos cópias
+  de segurança automáticas e criptografadas com retenção máxima de até **30
+  dias**. Após a exclusão definitiva da sua conta (concluída depois dos 7 dias
+  de carência), eventuais cópias de segurança anteriores são eliminadas
+  automaticamente ao término desse ciclo de até 30 dias.
 - **O que Permanece Fora da Exclusão:** Colaborações públicas já registradas no
   GitHub — especificamente Pull Requests de croquis integrados ao acervo aberto
   do projeto sob a licença **ODbL 1.0**, contribuições de código-fonte sob a
@@ -201,4 +208,4 @@ para: **contato@arestaclimb.com**.
 
 ## Vigência
 
-Esta política entra em vigor a partir de 24 de Dezembro de 2026.
+Esta política entra em vigor a partir de 28 de Dezembro de 2026.

@@ -3,22 +3,36 @@ import fs from 'fs';
 import path from 'path';
 import { IDIOMAS_OFICIAIS_ARESTA } from '../aresta_api/openapi/generated/ts/idiomas_oficiais.ts';
 
+const CABECALHO_SERVICOS_TERCEIROS =
+  /^(?:\d+\.\s+)?(?:Compartilhamento e\s+)?(?:Serviços de Terceiros|Third-Party Services|Servicios de Terceros|Services Tiers|Drittanbieterdienste|Servizi di Terze Parti|Diensten van Derden|خدمات الطرف الثالث|第三者サービス)$/i;
+
 /**
  * Remove a seção de Serviços de Terceiros (onde constam apenas os links obrigatórios
  * das políticas de privacidade de provedores externos) para validar que o corpo
  * descritivo da política não vaza nomes internos de infraestrutura como Supabase.
  */
 function removerSecaoServicosTerceiros(conteudo) {
-  const cabecalhoTerceiros =
-    /^(?:\d+\.\s+)?(?:Compartilhamento e\s+)?(?:Serviços de Terceiros|Third-Party Services|Servicios de Terceros|Services Tiers|Drittanbieterdienste|Servizi di Terze Parti|Diensten van Derden|خدمات الطرف الثالث|第三者サービス)$/i;
-
   return conteudo
     .split(/\r?\n(?=##\s+)/)
     .filter((secao) => {
       const titulo = secao.split(/\r?\n/, 1)[0].replace(/^##\s+/, '').trim();
-      return !cabecalhoTerceiros.test(titulo);
+      return !CABECALHO_SERVICOS_TERCEIROS.test(titulo);
     })
     .join('\n');
+}
+
+/**
+ * Extrai exclusivamente o bloco da seção de Serviços de Terceiros para auditar
+ * provedores obrigatórios (como Google Drive) sem falsos positivos do restante do texto.
+ */
+function extrairSecaoServicosTerceiros(conteudo) {
+  const encontrada = normalizarEol(conteudo)
+    .split(/\n(?=##\s+)/)
+    .find((secao) => {
+      const titulo = secao.split('\n', 1)[0].replace(/^##\s+/, '').trim();
+      return CABECALHO_SERVICOS_TERCEIROS.test(titulo);
+    });
+  return encontrada || '';
 }
 
 function normalizarEol(texto) {
@@ -166,6 +180,8 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     { descricao: 'formato/dimensões técnicas de mídia (WebP/512x512/512 KB)', regex: /\bWebP\b|512x512|512\s*KB/i },
     { descricao: 'referência técnica a Supabase Auth ou banco no Supabase', regex: /Supabase\s+Auth|no\s+Supabase|Backend de Autenticação/i },
     { descricao: 'identificadores internos da PEA-0036 (colunas, RPCs, funções ou rotas)', regex: /\bexclusao_agendada_em\b|\bidioma_preferido\b|\bagendar_exclusao_minha_conta\b|\bcancelar_exclusao_minha_conta\b|\bpurgar_conta_agendada\b|processar-exclusoes-agendadas|\bpg_cron\b|\/rest\/v1\/|\/functions\/v1\//i },
+    { descricao: 'ferramentas, criptografia ou formatos internos de backup (PMA-0058)', regex: /pg_dump|pg_restore|age1pq1|ML-KEM|X-Wing|X25519|\bzstd\b|manifesto\.json/i },
+    { descricao: 'nomes internos de buckets, pastas ou infraestrutura de backup (PMA-0058)', regex: /aresta-backups|aresta-perfil|fixalog-laudos|feedback_anexos|aresta-catalogo|_quarentena|Cloudflare\s+D1|Supabase\s+Storage|Session\s+Pooler|Sentry\s+Crons/i },
   ];
 
   it('idiomas dos documentos legais do Aresta Climb e do Fixalog devem manter paridade exata 1:1 com IDIOMAS_OFICIAIS_ARESTA de aresta_api', () => {
@@ -195,6 +211,15 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       [...IDIOMAS_TRADUZIDOS_ARESTA].sort(),
     );
     expect(Object.keys(regexPrazo7DiasPorLocale).sort()).toEqual(
+      [...IDIOMAS_OFICIAIS_ARESTA].sort(),
+    );
+    expect(Object.keys(regexPrazoBackup30DiasPorLocale).sort()).toEqual(
+      [...IDIOMAS_OFICIAIS_ARESTA].sort(),
+    );
+    expect(Object.keys(regexBackupContinuoFixalogPorLocale).sort()).toEqual(
+      [...IDIOMAS_OFICIAIS_ARESTA].sort(),
+    );
+    expect(Object.keys(regexRemocaoImediataFixalogPorLocale).sort()).toEqual(
       [...IDIOMAS_OFICIAIS_ARESTA].sort(),
     );
   });
@@ -342,8 +367,8 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     );
     expect(
       dataCanonicaAresta,
-      'public/docs/politica-de-privacidade.md deve declarar data de vigência válida',
-    ).not.toBeNull();
+      'public/docs/politica-de-privacidade.md deve declarar vigência canônica 2026-12-28',
+    ).toBe('2026-12-28');
 
     for (const locale of IDIOMAS_OFICIAIS_ARESTA) {
       const prefixo = locale === 'pt' ? 'public/docs' : `public/docs/${locale}`;
@@ -379,8 +404,17 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     );
     expect(
       dataCanonicaFixalog,
-      'public/docs/politica-de-privacidade-fixalog.md deve declarar data de vigência válida',
-    ).not.toBeNull();
+      'public/docs/politica-de-privacidade-fixalog.md deve declarar vigência canônica 2026-12-28',
+    ).toBe('2026-12-28');
+
+    const dataCanonicaEditor = extrairDataVigenciaIso(
+      fs.readFileSync(path.resolve('public/docs/politica-de-privacidade-editor.md'), 'utf8'),
+      'pt',
+    );
+    expect(
+      dataCanonicaEditor,
+      'public/docs/politica-de-privacidade-editor.md deve declarar vigência canônica 2026-12-28',
+    ).toBe('2026-12-28');
 
     for (const locale of IDIOMAS_OFICIAIS_ARESTA) {
       const prefixo = locale === 'pt' ? 'public/docs' : `public/docs/${locale}`;
@@ -412,9 +446,9 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
   });
 
   const regexVigenciaAtual =
-    /24(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+24|2026年12月24日/i;
+    /28(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+28|2026年12月28日/i;
   const regexDatasAntigas =
-    /(?:13(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+13|2026年12月13日|25(?:\.\s*|\s+)(?:de\s+Outubro|de\s+octubre|octobre|Oktober|ottobre|oktober|أكتوبر)|October\s+25|2026年10月25日)/i;
+    /(?:24(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+24|2026年12月24日|13(?:\.\s*|\s+)(?:de\s+Dezembro|de\s+diciembre|décembre|Dezember|dicembre|december|ديسمبر)|December\s+13|2026年12月13日|25(?:\.\s*|\s+)(?:de\s+Outubro|de\s+octubre|octobre|Oktober|ottobre|oktober|أكتوبر)|October\s+25|2026年10月25日)/i;
   const regexPrazo7DiasPorLocale = {
     pt: /7\s+dias/i,
     en: /7(?:\s+days|-day)/i,
@@ -426,6 +460,41 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     ja: /7日間/,
     ar: /7\s+أيام/,
   };
+  const regexPrazoBackup30DiasPorLocale = {
+    pt: /30\s+dias/i,
+    en: /30(?:\s+days|-day)/i,
+    es: /30\s+días/i,
+    fr: /30\s+jours/i,
+    de: /30\s+Tagen?/i,
+    it: /30\s+giorni/i,
+    nl: /30\s+dagen/i,
+    ja: /30\s*日/,
+    ar: /30\s*يوم(?:اً|ًا)?/,
+  };
+  const regexBackupContinuoFixalogPorLocale = {
+    pt: /c[oó]pia(?:s)?\s+de\s+seguran[cç]a[^\n.]*cont[ií]nu/i,
+    en: /continuous\s+encrypted\s+backup/i,
+    es: /copia(?:s)?\s+de\s+seguridad\s+cifrada(?:s)?\s+continua/i,
+    fr: /sauvegarde\s+chiffr[ée]e\s+continue/i,
+    de: /kontinuierliche(?:n|r)?\s+verschl[üu]sselte(?:n|r)?\s+Sicherheitskopie/i,
+    it: /copia\s+di\s+sicurezza\s+crittografata\s+continua/i,
+    nl: /continue\s+versleutelde\s+back-?up/i,
+    ja: /継続的な暗号化バックアップ/,
+    ar: /نسخ[ةه]\s+احتياطي[ةه]\s+مشفر[ةه]\s+مستمر[ةه]/,
+  };
+  const regexRemocaoImediataFixalogPorLocale = {
+    pt: /(?:imediatamente|remo[cç][aã]o\s+imediata)[^\n.]*(?:lei|obriga[cç][aã]o\s+legal|modera[cç][aã]o)/i,
+    en: /(?:immediately|immediate\s+removal)[^\n.]*(?:legal\s+obligation|law|moderation)/i,
+    es: /(?:inmediatamente|eliminaci[oó]n\s+inmediata)[^\n.]*(?:obligaci[oó]n\s+legal|ley|moderaci[oó]n)/i,
+    fr: /(?:imm[ée]diatement|suppression\s+imm[ée]diate)[^\n.]*(?:obligation\s+l[ée]gale|loi|mod[ée]ration)/i,
+    de: /(?:unverz[üu]glich|sofort(?:ige)?\s+(?:Entfernung|L[öo]schung)?)[^\n.]*(?:gesetzliche(?:n|r)?\s+Pflicht|Recht|Moderation)/i,
+    it: /(?:immediatamente|rimozione\s+immediata)[^\n.]*(?:obbligo\s+di\s+legge|legge|moderazione)/i,
+    nl: /(?:onmiddellijk|onmiddellijke\s+verwijdering)[^\n.]*(?:wettelijke\s+verplichting|wet|moderatie)/i,
+    ja: /(?:法的義務|モデレーション)[^\n。]*直ちに/,
+    ar: /(?:فورًا|فوراً)[^\n.]*(?:(?:ال)?التزام\s+(?:ال)?قانوني|القانون|الإشراف)/,
+  };
+  const regexGoogleDriveEmTerceiros =
+    /\[Google Drive\]\(https:\/\/policies\.google\.com\/privacy\)/;
   const regexPrazoOcultacao30MinutosPorLocale = {
     pt: /em até 30 minutos/i,
     en: /within 30 minutes/i,
@@ -451,6 +520,7 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
   ];
   const urlsTerceirosEditor = [
     'https://www.cloudflare.com/privacypolicy/',
+    'https://policies.google.com/privacy',
     'https://sentry.io/privacy/',
     'https://supabase.com/privacy',
     'https://resend.com/legal/privacy-policy',
@@ -475,17 +545,48 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     { locale: 'pt', caminho: 'public/docs/politica-de-privacidade-editor.md' },
   ];
 
-  it('todas as 19 políticas de privacidade (incluindo raízes pt-BR) devem registrar vigência de 24 de Dezembro de 2026 sem datas antigas', () => {
+  it('todas as 19 políticas de privacidade (incluindo raízes pt-BR) devem registrar vigência de 28 de Dezembro de 2026 sem datas antigas', () => {
     for (const { caminho } of politicasComLocale) {
       const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
       expect(
         regexVigenciaAtual.test(conteudo),
-        `${caminho} deve registrar vigência de 24 de Dezembro de 2026`,
+        `${caminho} deve registrar vigência de 28 de Dezembro de 2026`,
       ).toBe(true);
       expect(
         regexDatasAntigas.test(conteudo),
-        `${caminho} não deve manter data antiga de 13/12/2026 ou Outubro/2026`,
+        `${caminho} não deve manter data antiga de 24/12/2026, 13/12/2026 ou Outubro/2026`,
       ).toBe(false);
+    }
+  });
+
+  it('todas as 19 políticas de privacidade devem listar Google Drive em Serviços de Terceiros e documentar cópias de segurança criptografadas com ciclo de até 30 dias (PMA-0058)', () => {
+    for (const { locale, caminho } of politicasComLocale) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
+      const secaoTerceiros = extrairSecaoServicosTerceiros(conteudo);
+      expect(
+        secaoTerceiros.length,
+        `${caminho} deve conter seção identificável de Serviços de Terceiros`,
+      ).toBeGreaterThan(0);
+      expect(
+        regexGoogleDriveEmTerceiros.test(secaoTerceiros),
+        `${caminho} deve listar [Google Drive](https://policies.google.com/privacy) na seção Serviços de Terceiros`,
+      ).toBe(true);
+      expect(
+        regexPrazoBackup30DiasPorLocale[locale].test(conteudo),
+        `${caminho} deve informar retenção máxima de até 30 dias em cópias de segurança no idioma ${locale}`,
+      ).toBe(true);
+    }
+
+    for (const { locale, caminho } of politicasFixalogTodas) {
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
+      expect(
+        regexBackupContinuoFixalogPorLocale[locale].test(conteudo),
+        `${caminho} deve informar cópia de segurança criptografada contínua dos laudos publicados no idioma ${locale}`,
+      ).toBe(true);
+      expect(
+        regexRemocaoImediataFixalogPorLocale[locale].test(conteudo),
+        `${caminho} deve informar remoção imediata em casos de obrigação legal ou moderação no idioma ${locale}`,
+      ).toBe(true);
     }
   });
 
