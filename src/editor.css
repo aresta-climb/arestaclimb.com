@@ -114,18 +114,22 @@ a {
   font-weight: 850;
   letter-spacing: -0.04em;
   font-size: 1.15rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand img {
   border-radius: 8px;
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .theme-toggle {
@@ -139,6 +143,7 @@ a {
   place-items: center;
   font-size: 1.1rem;
   cursor: pointer;
+  flex-shrink: 0;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
@@ -155,6 +160,8 @@ a {
   color: var(--text);
   font-size: 0.88rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -750,4 +757,14 @@ footer.site-footer {
   .workflow-grid { grid-template-columns: 1fr; }
   .workflow-section { padding: 28px 20px; }
   .final-banner { padding: 36px 20px; }
+}
+
+@media (max-width: 600px) {
+  .topbar-content { padding: 0.75rem 1rem; gap: 8px; }
+  .brand { gap: 8px; font-size: 0.95rem; }
+  .brand img { width: 28px; height: 28px; }
+  .topbar-actions { gap: 6px; }
+  .theme-toggle { width: 34px; height: 34px; font-size: 0.95rem; }
+  .btn-nav-back { padding: 6px 10px; font-size: 0.78rem; }
+  .topbar-content:has(.btn-nav-back + .btn-nav-back) .brand > span:not(.badge-beta) { display: none; }
 }

@@ -114,7 +114,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 
 .logo {
@@ -124,21 +124,30 @@ img {
   font-weight: 850;
   letter-spacing: -0.04em;
   font-size: 1.15rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .logo-img {
   width: 34px;
   height: 34px;
   border-radius: 8px;
+  flex-shrink: 0;
 }
 
 .navlinks {
   display: flex;
   align-items: center;
-  gap: 28px;
-  font-size: 0.92rem;
+  gap: clamp(14px, 1.5vw, 22px);
+  font-size: 0.9rem;
   font-weight: 550;
   color: var(--muted);
+  min-width: 0;
+}
+
+.navlinks a {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .navlinks a:hover {
@@ -149,6 +158,22 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn-primary {
+  padding: 10px 18px;
+  font-size: 0.88rem;
+}
+
+.nav-actions .btn-secondary {
+  padding: 8px 18px;
+  font-size: 0.85rem;
 }
 
 .theme-toggle {
@@ -161,6 +186,7 @@ img {
   display: grid;
   place-items: center;
   font-size: 1.1rem;
+  flex-shrink: 0;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1231,8 +1257,11 @@ html[data-theme="dark"] .section-offline {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .navlinks { display: none; }
+}
+
+@media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; padding-top: 48px; min-height: auto; }
   .hero-visual { min-height: 480px; }
   .section-head, .showcase-layout, .editor-layout, .governance-panel { grid-template-columns: 1fr; }
@@ -1247,7 +1276,14 @@ html[data-theme="dark"] .section-offline {
 
 @media (max-width: 600px) {
   .container { width: calc(100% - 32px); }
-  .nav { height: 64px; }
+  .nav { height: 64px; gap: 8px; }
+  .logo { gap: 8px; font-size: 0.95rem; }
+  .logo-img { width: 28px; height: 28px; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .btn-primary { padding: 8px 14px; font-size: 0.82rem; }
+  .nav-actions .btn-secondary { padding: 6px 10px; font-size: 0.78rem; }
+  .theme-toggle { width: 34px; height: 34px; font-size: 0.95rem; }
+  .nav:has(.nav-actions .btn + .btn) .logo span { display: none; }
   .hero { padding: 48px 0 52px; gap: 36px; }
   .hero h1 { font-size: clamp(42px, 11vw, 54px); }
   .hero-lead { font-size: 1.1rem; margin-bottom: 24px; }
