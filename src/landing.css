@@ -114,16 +114,16 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-weight: 850;
   letter-spacing: -0.04em;
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -138,11 +138,10 @@ img {
 .navlinks {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.5vw, 22px);
-  font-size: 0.9rem;
+  gap: clamp(10px, 1.15vw, 18px);
+  font-size: 0.85rem;
   font-weight: 550;
   color: var(--muted);
-  min-width: 0;
 }
 
 .navlinks a {
@@ -157,7 +156,7 @@ img {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -167,8 +166,8 @@ img {
 }
 
 .nav-actions .btn-primary {
-  padding: 10px 18px;
-  font-size: 0.88rem;
+  padding: 9px 16px;
+  font-size: 0.85rem;
 }
 
 .nav-actions .btn-secondary {
@@ -177,8 +176,8 @@ img {
 }
 
 .theme-toggle {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -1257,7 +1256,7 @@ html[data-theme="dark"] .section-offline {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .navlinks { display: none; }
 }
 
