@@ -285,4 +285,125 @@ test.describe('Smoke E2E do Portal com CSP Real e Acessibilidade', () => {
       await contextoEn.close();
     }
   });
+
+  test('mantém todos os itens do cabeçalho em linha única sem quebra ou overflow em desktop, tablet e mobile', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'chromium-desktop', 'Matriz de viewports executada uma única vez no projeto desktop');
+    await prepararInterceptacaoTelemetria(page);
+
+    const viewports = [
+      { largura: 1440, altura: 900, exigeMenuDesktop: true },
+      { largura: 1280, altura: 800, exigeMenuDesktop: true },
+      { largura: 1180, altura: 800, exigeMenuDesktop: true },
+      { largura: 1161, altura: 800, exigeMenuDesktop: true },
+      { largura: 1160, altura: 800, exigeMenuDesktop: false },
+      { largura: 1024, altura: 800, exigeMenuDesktop: false },
+      { largura: 961, altura: 800, exigeMenuDesktop: false },
+      { largura: 768, altura: 1024, exigeMenuDesktop: false },
+      { largura: 390, altura: 844, exigeMenuDesktop: false },
+      { largura: 360, altura: 800, exigeMenuDesktop: false },
+    ];
+
+    const rotasCabecalho = [
+      '/',
+      '/app',
+      '/editor',
+      '/editor/beta/',
+      '/editor/beta/certificado-instalado/',
+      '/termos-de-uso',
+    ];
+
+    for (const rota of rotasCabecalho) {
+      await page.goto(`${urlBase}${rota}`, { waitUntil: 'networkidle' });
+
+      for (const vp of viewports) {
+        await page.setViewportSize({ width: vp.largura, height: vp.altura });
+
+        if (rota === '/' && vp.exigeMenuDesktop) {
+          await expect(
+            page.locator('.navlinks'),
+            `Menu principal deve ficar visível em ${rota} (${vp.largura}px)`,
+          ).toBeVisible();
+        }
+
+        const problemas = await page.evaluate(() => {
+          const header = document.querySelector('header');
+          if (!header) return ['Cabeçalho <header> ausente'];
+
+          const listaProblemas = [];
+          const larguraViewport = window.innerWidth;
+
+          if (header.scrollWidth > header.clientWidth + 1) {
+            listaProblemas.push(
+              `Overflow horizontal no header: scrollWidth=${header.scrollWidth} > clientWidth=${header.clientWidth}`,
+            );
+          }
+
+          const itens = Array.from(header.querySelectorAll('a, button'));
+          const visiveis = [];
+
+          for (const el of itens) {
+            const estilo = window.getComputedStyle(el);
+            if (estilo.display === 'none' || estilo.visibility === 'hidden') continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 && rect.height === 0) continue;
+
+            const rotulo = el.textContent.trim().replace(/\s+/g, ' ');
+
+            if (rect.left < -1 || rect.right > larguraViewport + 1) {
+              listaProblemas.push(
+                `Item fora da viewport: "${rotulo}" (left=${Math.round(rect.left)}, right=${Math.round(rect.right)}, viewport=${larguraViewport})`,
+              );
+            }
+
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+            const linhasY = [];
+            let no;
+            while ((no = walker.nextNode())) {
+              if (!no.textContent || !no.textContent.trim()) continue;
+              const range = document.createRange();
+              range.selectNodeContents(no);
+              const rects = Array.from(range.getClientRects()).filter((r) => r.width > 0 && r.height > 0);
+              for (const r of rects) {
+                if (!linhasY.some((y) => Math.abs(y - r.top) <= 6)) {
+                  linhasY.push(r.top);
+                }
+              }
+            }
+
+            if (linhasY.length > 1) {
+              listaProblemas.push(`Texto quebrado em ${linhasY.length} linhas em "${rotulo}"`);
+            }
+
+            visiveis.push({ rotulo, rect });
+          }
+
+          for (let i = 0; i < visiveis.length; i++) {
+            for (let j = i + 1; j < visiveis.length; j++) {
+              const a = visiveis[i];
+              const b = visiveis[j];
+              const sobrepoeX = a.rect.left < b.rect.right - 1 && a.rect.right > b.rect.left + 1;
+              const sobrepoeY = a.rect.top < b.rect.bottom - 1 && a.rect.bottom > b.rect.top + 1;
+              if (sobrepoeX && sobrepoeY) {
+                listaProblemas.push(`Sobreposição entre "${a.rotulo}" e "${b.rotulo}"`);
+              }
+            }
+          }
+
+          if (visiveis.length > 1) {
+            const centrosY = visiveis.map((x) => x.rect.top + x.rect.height / 2);
+            const diferencaY = Math.max(...centrosY) - Math.min(...centrosY);
+            if (diferencaY > 12) {
+              listaProblemas.push(
+                `Itens do cabeçalho em múltiplas fileiras (diferença vertical de centros: ${Math.round(diferencaY)}px)`,
+              );
+            }
+          }
+
+          return listaProblemas;
+        });
+
+        expect(problemas, `Problemas de layout no cabeçalho em ${rota} (${vp.largura}px)`).toEqual([]);
+      }
+    }
+  });
 });
