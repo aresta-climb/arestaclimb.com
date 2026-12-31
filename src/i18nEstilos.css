@@ -69,6 +69,7 @@ html[dir="rtl"] * {
 .seletor-idioma {
   position: relative;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .seletor-idioma-gatilho {
@@ -79,13 +80,15 @@ html[dir="rtl"] * {
   gap: 4px;
   min-width: 44px;
   height: 40px;
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: var(--radius-full);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
   font-size: 0.82rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   user-select: none;
   transition: border-color 0.2s ease, transform 0.2s ease;
@@ -110,6 +113,10 @@ html[dir="rtl"] * {
   border-color: var(--accent);
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.seletor-idioma:not([open]) > .seletor-idioma-menu {
+  display: none;
 }
 
 .seletor-idioma-menu {
@@ -226,4 +233,25 @@ html[dir="rtl"] * {
 .banner-idioma-fechar:hover,
 .banner-idioma-fechar:focus-visible {
   border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .seletor-idioma-gatilho {
+    min-width: 36px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 0.76rem;
+    gap: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav:has(.seletor-idioma) .logo span,
+  .topbar-content:has(.seletor-idioma) .brand > span:not(.badge-beta) {
+    display: none;
+  }
+
+  .topbar-content:has(.seletor-idioma):has(.btn-nav-back + .btn-nav-back) .badge-beta {
+    display: none;
+  }
 }
