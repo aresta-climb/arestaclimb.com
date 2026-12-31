@@ -5,9 +5,27 @@ import path from 'node:path';
 import {
   injetarMarkdownPrerenderizado,
   pluginMarkdownSsg,
+  reescreverAncoraPrivacidadeWeb,
 } from './vitePluginMarkdownSsg.js';
 
 describe('vitePluginMarkdownSsg — Pré-renderização Estática de Páginas Markdown', () => {
+  it('reescreve href="#privacy-policy" apenas em termos-de-uso*.md conforme produto e idioma', () => {
+    const htmlEntrada = '<p>Leia a <a href="#privacy-policy">Política</a> e <a href="#outra">Outra</a>.</p>';
+    expect(reescreverAncoraPrivacidadeWeb(htmlEntrada, '/docs/en/termos-de-uso.md', 'en')).toBe(
+      '<p>Leia a <a href="/en/politica-de-privacidade">Política</a> e <a href="#outra">Outra</a>.</p>',
+    );
+    expect(
+      reescreverAncoraPrivacidadeWeb(htmlEntrada, 'docs/ar/termos-de-uso-fixalog.md', 'ar'),
+    ).toBe(
+      '<p>Leia a <a href="/ar/politica-de-privacidade-fixalog">Política</a> e <a href="#outra">Outra</a>.</p>',
+    );
+    expect(reescreverAncoraPrivacidadeWeb(htmlEntrada, '/docs/termos-de-uso.md', 'pt')).toBe(
+      '<p>Leia a <a href="/politica-de-privacidade">Política</a> e <a href="#outra">Outra</a>.</p>',
+    );
+    expect(reescreverAncoraPrivacidadeWeb(htmlEntrada, '/docs/en/contato.md', 'en')).toBe(
+      htmlEntrada,
+    );
+  });
   it('retorna o HTML intacto quando não possui atributo data-doc', () => {
     const htmlLanding = '<!doctype html><html><body><main>Início</main></body></html>';
     expect(injetarMarkdownPrerenderizado(htmlLanding, path.resolve('public'))).toBe(htmlLanding);

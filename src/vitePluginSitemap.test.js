@@ -51,7 +51,7 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
   });
 
   describe('gerarSitemapXml', () => {
-    it('deve gerar XML válido no protocolo Sitemap 0.9 com as 12 páginas públicas ordenadas e ignorar as 4 páginas noindex', () => {
+    it('deve gerar XML válido no protocolo Sitemap 0.9 com xmlns:xhtml, 108 URLs (12 rotas × 9 idiomas) + x-default e ignorar as 4 páginas noindex', () => {
       const todosOsArquivosHtml = [
         path.resolve('index.html'),
         path.resolve('termos-de-uso.html'),
@@ -74,20 +74,28 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
       const xml = gerarSitemapXml(todosOsArquivosHtml);
 
       expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
-      expect(xml).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+      expect(xml).toContain(
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+      );
 
       const urlsEsperadas = [
         'https://arestaclimb.com/',
+        'https://arestaclimb.com/en/',
+        'https://arestaclimb.com/ja/',
+        'https://arestaclimb.com/ar/',
         'https://arestaclimb.com/app',
+        'https://arestaclimb.com/en/app',
         'https://arestaclimb.com/contato',
         'https://arestaclimb.com/contribuir',
         'https://arestaclimb.com/editor',
         'https://arestaclimb.com/editor/beta/',
+        'https://arestaclimb.com/ar/editor/beta/',
         'https://arestaclimb.com/politica-de-privacidade',
         'https://arestaclimb.com/politica-de-privacidade-editor',
         'https://arestaclimb.com/politica-de-privacidade-fixalog',
         'https://arestaclimb.com/privacidade-contribuidores',
         'https://arestaclimb.com/termos-de-uso',
+        'https://arestaclimb.com/en/termos-de-uso',
         'https://arestaclimb.com/termos-de-uso-fixalog'
       ];
 
@@ -96,9 +104,15 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
       }
 
       const ocorrenciasLoc = xml.match(/<loc>/g) || [];
-      expect(ocorrenciasLoc).toHaveLength(12);
-      expect(xml.indexOf('<loc>https://arestaclimb.com/</loc>')).toBeLessThan(
-        xml.indexOf('<loc>https://arestaclimb.com/app</loc>')
+      expect(ocorrenciasLoc).toHaveLength(108);
+      expect(xml).toContain(
+        '<xhtml:link rel="alternate" hreflang="x-default" href="https://arestaclimb.com/"/>',
+      );
+      expect(xml).toContain(
+        '<xhtml:link rel="alternate" hreflang="pt-BR" href="https://arestaclimb.com/"/>',
+      );
+      expect(xml).toContain(
+        '<xhtml:link rel="alternate" hreflang="ar" href="https://arestaclimb.com/ar/"/>',
       );
       expect(xml).not.toContain('/404');
       expect(xml).not.toContain('/download');
@@ -177,7 +191,9 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
       expect(chamouProximo).toBe(false);
       expect(resposta.statusCode).toBe(200);
       expect(cabecalhos['Content-Type']).toBe('application/xml; charset=utf-8');
-      expect(corpoResposta).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+      expect(corpoResposta).toContain(
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+      );
 
       let chamouProximoPreview = false;
       middlewaresPreview[0]({ method: 'GET', url: '/outra-rota' }, resposta, () => {

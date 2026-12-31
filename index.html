@@ -4,30 +4,27 @@
   <script>try{const t=localStorage.getItem('aresta-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aresta Climb — Croquis de Escalada Offline</title>
-  <meta name="description" content="Croquis interativos de escalada em rocha, setores, vias, acessos e regras locais. Leve no bolso e consulte 100% offline.">
-  <meta name="keywords" content="croqui de escalada, escalada em rocha, vias de escalada, offline first, Minas Gerais, Serra do Cipó, Aresta Climb">
+  <title data-i18n="index.meta.titulo">Aresta Climb — Croquis de Escalada Offline</title>
+  <meta name="description" content="Croquis interativos de escalada em rocha, setores, vias, acessos e regras locais. Leve no bolso e consulte 100% offline." data-i18n-attr="content:index.meta.descricao">
+  <meta name="keywords" content="croqui de escalada, escalada em rocha, vias de escalada, offline first, Minas Gerais, Serra do Cipó, Aresta Climb" data-i18n-attr="content:index.meta.palavras_chave">
   <link rel="canonical" href="https://arestaclimb.com/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Aresta Climb">
-  <!-- Open Graph / WhatsApp / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Aresta Climb">
   <meta property="og:url" content="https://arestaclimb.com/">
-  <meta property="og:title" content="Aresta Climb — Quer um Beta? Use o Aresta!">
-  <meta property="og:description" content="Croquis interativos, setores e vias 100% offline no iOS e Android.">
+  <meta property="og:title" content="Aresta Climb — Quer um Beta? Use o Aresta!" data-i18n-attr="content:index.meta.og_titulo">
+  <meta property="og:description" content="Croquis interativos, setores e vias 100% offline no iOS e Android." data-i18n-attr="content:index.meta.og_descricao">
   <meta property="og:image" content="https://arestaclimb.com/og.png">
   <meta property="og:image:secure_url" content="https://arestaclimb.com/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aresta Climb — Aplicativo de Croquis de Escalada Offline">
+  <meta property="og:image:alt" content="Aresta Climb — Aplicativo de Croquis de Escalada Offline" data-i18n-attr="content:index.meta.og_img_alt">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Aresta Climb — Quer um Beta? Use o Aresta!">
-  <meta name="twitter:description" content="Croquis interativos, setores e vias 100% offline no iOS e Android.">
+  <meta name="twitter:title" content="Aresta Climb — Quer um Beta? Use o Aresta!" data-i18n-attr="content:index.meta.og_titulo">
+  <meta name="twitter:description" content="Croquis interativos, setores e vias 100% offline no iOS e Android." data-i18n-attr="content:index.meta.og_descricao">
   <meta name="twitter:image" content="https://arestaclimb.com/og.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/assets/logo_app.png">
@@ -40,24 +37,24 @@
   <!-- Header / Barra de Navegação -->
   <header class="header">
     <div class="container nav">
-      <a href="#inicio" class="logo" aria-label="Aresta Climb - Início">
-        <img src="/assets/logo_app.png" alt="Aresta Climb Logo" class="logo-img" width="34" height="34">
+      <a href="#inicio" class="logo" aria-label="Aresta Climb - Início" data-i18n-attr="aria-label:comum.marca_aria">
+        <img src="/assets/logo_app.png" alt="Aresta Climb Logo" class="logo-img" width="34" height="34" data-i18n-attr="alt:comum.logo_alt">
         <span>ARESTA CLIMB</span>
       </a>
-      <nav class="navlinks" aria-label="Navegação principal">
-        <a href="/croquis">Croquis</a>
-        <a href="#app">Aplicativo</a>
-        <a href="#offline">Offline</a>
-        <a href="#cobertura">Cobertura</a>
-        <a href="#autoria">Autoria</a>
-        <a href="#editor">Editor</a>
-        <a href="#codigo-aberto">Código Aberto</a>
-        <a href="#faq">FAQ</a>
-        <a href="#comunidade">Comunidade</a>
+      <nav class="navlinks" aria-label="Navegação principal" data-i18n-attr="aria-label:index.nav.aria">
+        <a href="/croquis" data-i18n="comum.croquis">Croquis</a>
+        <a href="#app" data-i18n="index.nav.aplicativo">Aplicativo</a>
+        <a href="#offline" data-i18n="index.nav.offline">Offline</a>
+        <a href="#cobertura" data-i18n="index.nav.cobertura">Cobertura</a>
+        <a href="#autoria" data-i18n="index.nav.autoria">Autoria</a>
+        <a href="#editor" data-i18n="index.nav.editor">Editor</a>
+        <a href="#codigo-aberto" data-i18n="index.nav.codigo_aberto">Código Aberto</a>
+        <a href="#faq" data-i18n="index.nav.faq">FAQ</a>
+        <a href="#comunidade" data-i18n="index.nav.comunidade">Comunidade</a>
       </nav>
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro">◐</button>
-        <a href="/app" class="btn btn-primary" data-umami-event="download-app-header">Baixar App</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" data-i18n-attr="aria-label:comum.alternar_tema_aria">◐</button>
+        <a href="/app" class="btn btn-primary" data-umami-event="download-app-header" data-i18n="index.nav.baixar_app">Baixar App</a>
       </div>
     </div>
   </header>
@@ -66,9 +63,9 @@
     <!-- Hero Section -->
     <section class="container hero">
       <div class="hero-copy">
-        <div class="eyebrow mono">ESCALADA EM ROCHA · CROQUIS · 100% OFFLINE</div>
-        <h1>Quer um Beta?<br><em>Use o Aresta!</em></h1>
-        <p class="hero-lead">
+        <div class="eyebrow mono" data-i18n="index.hero.eyebrow">ESCALADA EM ROCHA · CROQUIS · 100% OFFLINE</div>
+        <h1 data-i18n-html="index.hero.h1_html">Quer um Beta?<br><em>Use o Aresta!</em></h1>
+        <p class="hero-lead" data-i18n="index.hero.lead">
           Encontre a via, navegue pela parede e leve o croqui interativo para o campo — pronto para funcionar quando o sinal fica pelo caminho.
         </p>
         <div class="hero-actions">
@@ -76,7 +73,7 @@
             <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" class="store-badge" data-umami-event="download-click" data-umami-event-plataforma="ios">
               <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
               <span class="store-badge-text">
-                <small>Disponível na</small>
+                <small data-i18n="comum.disponivel_na">Disponível na</small>
                 <strong>App Store</strong>
               </span>
             </a>
@@ -84,7 +81,7 @@
             <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" class="store-badge" data-umami-event="download-click" data-umami-event-plataforma="android">
               <svg viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
               <span class="store-badge-text">
-                <small>Disponível no</small>
+                <small data-i18n="comum.disponivel_no">Disponível no</small>
                 <strong>Google Play</strong>
               </span>
             </a>
@@ -93,22 +90,22 @@
           <div class="hero-subactions">
             <button id="open-qr-modal" class="btn-qr-trigger" data-umami-event="visualizou-qr" data-umami-event-origem="hero">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              Escanear QR Code no celular
+              <span data-i18n="index.hero.escanear_qr">Escanear QR Code no celular</span>
             </button>
-            <a href="/croquis" class="btn-qr-trigger" data-umami-event="explorar-croquis" data-umami-event-origem="hero">Explorar Croquis na Web ↗</a>
-            <a href="/editor" class="btn-qr-trigger" data-umami-event="conhecer-editor" data-umami-event-origem="hero">Conhecer o Editor Desktop ↗</a>
+            <a href="/croquis" class="btn-qr-trigger" data-umami-event="explorar-croquis" data-umami-event-origem="hero" data-i18n="index.hero.explorar_croquis">Explorar Croquis na Web ↗</a>
+            <a href="/editor" class="btn-qr-trigger" data-umami-event="conhecer-editor" data-umami-event-origem="hero" data-i18n="index.hero.conhecer_editor">Conhecer o Editor Desktop ↗</a>
           </div>
         </div>
-        <div class="hero-note mono">OFFLINE FIRST / DADOS ORGANIZADOS / CONSTRUÇÃO COLETIVA</div>
+        <div class="hero-note mono" data-i18n="index.hero.nota">OFFLINE FIRST / DADOS ORGANIZADOS / CONSTRUÇÃO COLETIVA</div>
       </div>
 
       <div class="hero-visual">
         <div class="rock-backdrop"></div>
         <div class="phone-mockup">
-          <img src="/assets/app/croqui-interativo.png" alt="Tela real do aplicativo Aresta mostrando croqui interativo">
+          <img src="/assets/app/croqui-interativo.png" alt="Tela real do aplicativo Aresta mostrando croqui interativo" data-i18n-attr="alt:index.hero.img_alt">
         </div>
-        <span class="phone-pill pill-1 mono">✓ 100% OFFLINE EM CAMPO</span>
-        <span class="phone-pill pill-2 mono">PICOS · SETORES · VIAS</span>
+        <span class="phone-pill pill-1 mono" data-i18n="index.hero.pill_1">✓ 100% OFFLINE EM CAMPO</span>
+        <span class="phone-pill pill-2 mono" data-i18n="index.hero.pill_2">PICOS · SETORES · VIAS</span>
       </div>
     </section>
 
@@ -116,33 +113,33 @@
     <section class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <h2>Menos caça à informação.<br>Mais tempo na parede.</h2>
-          <p>
+          <h2 data-i18n-html="index.dor.h2_html">Menos caça à informação.<br>Mais tempo na parede.</h2>
+          <p data-i18n="index.dor.p">
             Uma interface pensada para juntar aquilo que costuma estar fragmentado em PDFs pesados, mensagens de WhatsApp, fotos de fotos e anotações perdidas.
           </p>
         </div>
         <div class="cards-triad">
           <article class="card-item">
             <div>
-              <span class="num mono">01 / CROQUI INTERATIVO</span>
-              <h3>O que escalar?</h3>
-              <p>Toque nas linhas desenhadas sobre a foto da parede para abrir a via, graduação, proteções e histórico.</p>
+              <span class="num mono" data-i18n="index.dor.c1_num">01 / CROQUI INTERATIVO</span>
+              <h3 data-i18n="index.dor.c1_h3">O que escalar?</h3>
+              <p data-i18n="index.dor.c1_p">Toque nas linhas desenhadas sobre a foto da parede para abrir a via, graduação, proteções e histórico.</p>
             </div>
             <div class="card-trace"></div>
           </article>
           <article class="card-item">
             <div>
-              <span class="num mono">02 / ACESSOS E MAPAS</span>
-              <h3>Como chegar?</h3>
-              <p>Mapas de setores, trilhas e pontos de referência no bolso antes da estrada terminar e o sinal sumir.</p>
+              <span class="num mono" data-i18n="index.dor.c2_num">02 / ACESSOS E MAPAS</span>
+              <h3 data-i18n="index.dor.c2_h3">Como chegar?</h3>
+              <p data-i18n="index.dor.c2_p">Mapas de setores, trilhas e pontos de referência no bolso antes da estrada terminar e o sinal sumir.</p>
             </div>
             <div class="card-trace"></div>
           </article>
           <article class="card-item">
             <div>
-              <span class="num mono">03 / CONTEXTO E REGRAS</span>
-              <h3>O que saber?</h3>
-              <p>Recomendações locais, ética de mínimo impacto, estado das paradas e avisos dos mantenedores do pico.</p>
+              <span class="num mono" data-i18n="index.dor.c3_num">03 / CONTEXTO E REGRAS</span>
+              <h3 data-i18n="index.dor.c3_h3">O que saber?</h3>
+              <p data-i18n="index.dor.c3_p">Recomendações locais, ética de mínimo impacto, estado das paradas e avisos dos mantenedores do pico.</p>
             </div>
             <div class="card-trace"></div>
           </article>
@@ -154,47 +151,47 @@
     <section id="app" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>O Aresta na palma da mão.</h2>
-          <p>
+          <h2 data-i18n="index.vitrine.h2">O Aresta na palma da mão.</h2>
+          <p data-i18n="index.vitrine.p">
             Explore os recursos desenhados especificamente para a rotina de quem escala: visual escuro de alto contraste, navegação direta e foco no conteúdo da rocha.
           </p>
         </div>
         <div class="showcase-layout">
-          <div class="showcase-tab-list" role="tablist" aria-label="Recursos do aplicativo">
-            <button class="showcase-tab active" role="tab" aria-selected="true" data-index="0">
+          <div class="showcase-tab-list" role="tablist" aria-label="Recursos do aplicativo" data-i18n-attr="aria-label:index.vitrine.tablist_aria">
+            <button class="showcase-tab active" role="tab" aria-selected="true" data-index="0" data-titulo="Croqui Interativo na Foto" data-selo="Toque na linha e abra a via" data-i18n-attr="data-titulo:index.vitrine.t1_h3;data-selo:index.vitrine.t1_selo">
               <span class="tab-icon">01</span>
               <div>
-                <h3>Croqui Interativo na Foto</h3>
-                <p>Navegue pelas paredes e toque nas linhas para abrir os dados no contexto da rocha.</p>
+                <h3 data-i18n="index.vitrine.t1_h3">Croqui Interativo na Foto</h3>
+                <p data-i18n="index.vitrine.t1_p">Navegue pelas paredes e toque nas linhas para abrir os dados no contexto da rocha.</p>
               </div>
             </button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-index="1">
+            <button class="showcase-tab" role="tab" aria-selected="false" data-index="1" data-titulo="Explorar Setores e Picos" data-selo="Todos os picos organizados" data-i18n-attr="data-titulo:index.vitrine.t2_h3;data-selo:index.vitrine.t2_selo">
               <span class="tab-icon">02</span>
               <div>
-                <h3>Explorar Setores e Picos</h3>
-                <p>Descubra picos esportivos, tradicionais e boulders com localização e acessos.</p>
+                <h3 data-i18n="index.vitrine.t2_h3">Explorar Setores e Picos</h3>
+                <p data-i18n="index.vitrine.t2_p">Descubra picos esportivos, tradicionais e boulders com localização e acessos.</p>
               </div>
             </button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-index="2">
+            <button class="showcase-tab" role="tab" aria-selected="false" data-index="2" data-titulo="Ficha da Via & Beta" data-selo="Grau, proteção e história" data-i18n-attr="data-titulo:index.vitrine.t3_h3;data-selo:index.vitrine.t3_selo">
               <span class="tab-icon">03</span>
               <div>
-                <h3>Ficha da Via & Beta</h3>
-                <p>Consulte grau, quantidade de costuras, conquistadores e dicas de segurança.</p>
+                <h3 data-i18n="index.vitrine.t3_h3">Ficha da Via & Beta</h3>
+                <p data-i18n="index.vitrine.t3_p">Consulte grau, quantidade de costuras, conquistadores e dicas de segurança.</p>
               </div>
             </button>
-            <button class="showcase-tab" role="tab" aria-selected="false" data-index="3">
+            <button class="showcase-tab" role="tab" aria-selected="false" data-index="3" data-titulo="100% Salvo Offline" data-selo="Disponível mesmo sem sinal" data-i18n-attr="data-titulo:index.vitrine.t4_h3;data-selo:index.vitrine.t4_selo">
               <span class="tab-icon">04</span>
               <div>
-                <h3>100% Salvo Offline</h3>
-                <p>Baixe o pacote do pico em casa e consulte tudo na rocha sem depender de sinal.</p>
+                <h3 data-i18n="index.vitrine.t4_h3">100% Salvo Offline</h3>
+                <p data-i18n="index.vitrine.t4_p">Baixe o pacote do pico em casa e consulte tudo na rocha sem depender de sinal.</p>
               </div>
             </button>
           </div>
 
           <div class="showcase-visual">
             <div class="showcase-phone-frame">
-              <img id="showcase-screen" src="/assets/app/croqui-interativo.png" alt="Croqui Interativo no Aplicativo Aresta">
-              <span id="showcase-badge" class="showcase-badge-pill mono">Toque na linha e abra a via</span>
+              <img id="showcase-screen" src="/assets/app/croqui-interativo.png" alt="Croqui Interativo no Aplicativo Aresta" data-i18n-attr="alt:index.vitrine.img_alt">
+              <span id="showcase-badge" class="showcase-badge-pill mono" data-i18n="index.vitrine.t1_selo">Toque na linha e abra a via</span>
             </div>
           </div>
         </div>
@@ -205,8 +202,8 @@
     <section id="offline" class="section section-offline">
       <div class="container">
         <div class="section-head">
-          <h2>Funciona offline. De verdade.</h2>
-          <p>
+          <h2 data-i18n="index.offline.h2">Funciona offline. De verdade.</h2>
+          <p data-i18n="index.offline.p">
             O sinal acaba, mas o croqui continua funcionando. Baixe as informações antes de sair da cidade e leve a segurança dos dados para a base da via.
           </p>
         </div>
@@ -214,33 +211,33 @@
           <div class="offline-step-card">
             <div class="glyph">⬇</div>
             <div>
-              <b>01. Baixe na cidade</b>
-              <span>Salve o pico completo com fotos, croquis e mapas enquanto estiver no Wi-Fi ou 4G.</span>
+              <b data-i18n="index.offline.p1_b">01. Baixe na cidade</b>
+              <span data-i18n="index.offline.p1_s">Salve o pico completo com fotos, croquis e mapas enquanto estiver no Wi-Fi ou 4G.</span>
             </div>
           </div>
           <div class="offline-step-card">
             <div class="glyph">⛰</div>
             <div>
-              <b>02. Vá para a rocha</b>
-              <span>Acesse a trilha e o setor com tranquilidade, sem depender de cobertura de operadora.</span>
+              <b data-i18n="index.offline.p2_b">02. Vá para a rocha</b>
+              <span data-i18n="index.offline.p2_s">Acesse a trilha e o setor com tranquilidade, sem depender de cobertura de operadora.</span>
             </div>
           </div>
           <div class="offline-step-card">
             <div class="glyph">⚡</div>
             <div>
-              <b>03. Consulte no setor</b>
-              <span>Toque nas vias, confira o grau e as proteções instantaneamente no pé da parede.</span>
+              <b data-i18n="index.offline.p3_b">03. Consulte no setor</b>
+              <span data-i18n="index.offline.p3_s">Toque nas vias, confira o grau e as proteções instantaneamente no pé da parede.</span>
             </div>
           </div>
           <div class="offline-step-card">
             <div class="glyph">↻</div>
             <div>
-              <b>04. Atualize na volta</b>
-              <span>Envie sugestões de correções, novas conquistas e mudanças de acesso quando reconectar.</span>
+              <b data-i18n="index.offline.p4_b">04. Atualize na volta</b>
+              <span data-i18n="index.offline.p4_s">Envie sugestões de correções, novas conquistas e mudanças de acesso quando reconectar.</span>
             </div>
           </div>
         </div>
-        <div class="offline-signal-badge mono">● ● ▰ SEM SINAL NÃO SIGNIFICA SEM INFORMAÇÃO</div>
+        <div class="offline-signal-badge mono" data-i18n="index.offline.badge">● ● ▰ SEM SINAL NÃO SIGNIFICA SEM INFORMAÇÃO</div>
       </div>
     </section>
 
@@ -248,27 +245,27 @@
     <section id="cobertura" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Uma base real para começar a explorar.</h2>
-          <p>
+          <h2 data-i18n="index.cobertura.h2">Uma base real para começar a explorar.</h2>
+          <p data-i18n="index.cobertura.p">
             O Aresta já reúne milhares de vias e centenas de setores organizados e disponíveis para consulta imediata no aplicativo.
           </p>
         </div>
         <div class="metrics-grid">
           <div class="metric-box">
             <strong>25+</strong>
-            <span>croquis publicados</span>
+            <span data-i18n="index.cobertura.m1">croquis publicados</span>
           </div>
           <div class="metric-box">
             <strong>2.500+</strong>
-            <span>vias e boulders</span>
+            <span data-i18n="index.cobertura.m2">vias e boulders</span>
           </div>
           <div class="metric-box">
             <strong>250+</strong>
-            <span>setores catalogados</span>
+            <span data-i18n="index.cobertura.m3">setores catalogados</span>
           </div>
           <div class="metric-box">
             <strong>MG</strong>
-            <span>e expansão Brasil</span>
+            <span data-i18n="index.cobertura.m4">e expansão Brasil</span>
           </div>
         </div>
       </div>
@@ -279,31 +276,31 @@
       <div class="container">
         <div class="governance-panel">
           <div class="governance-copy">
-            <div class="eyebrow mono">GOVERNANÇA & AUTORIA</div>
-            <h3>Um croqui é patrimônio coletivo.</h3>
-            <p>
+            <div class="eyebrow mono" data-i18n="index.autoria.eyebrow">GOVERNANÇA & AUTORIA</div>
+            <h3 data-i18n="index.autoria.h3">Um croqui é patrimônio coletivo.</h3>
+            <p data-i18n="index.autoria.p1">
               Reunimos o trabalho de autores, conquistadores, equipadores e mantenedores locais. Fonte, data, versão e histórico de quem abriu a via são preservados com clareza.
             </p>
-            <p style="font-size: 0.95rem;">
+            <p style="font-size: 0.95rem;" data-i18n-html="index.autoria.p2_html">
               Crédito não equivale a apropriação: autores de croquis possuem canal direto e autonomia plena para <strong>aprovar ou rejeitar mudanças nos próprios croquis</strong>, garantindo fidelidade técnica e respeito à conquista.
             </p>
           </div>
           <div class="governance-network">
             <div class="gov-node accent">
-              <strong>Autores & Conquistadores</strong>
-              <small>Autonomia para aprovar ou rejeitar mudanças nos próprios croquis e respeito integral ao histórico</small>
+              <strong data-i18n="index.autoria.n1_t">Autores & Conquistadores</strong>
+              <small data-i18n="index.autoria.n1_d">Autonomia para aprovar ou rejeitar mudanças nos próprios croquis e respeito integral ao histórico</small>
             </div>
             <div class="gov-node">
-              <strong>Associações & Clubes</strong>
-              <small>Preservação e regras de acesso ao território</small>
+              <strong data-i18n="index.autoria.n2_t">Associações & Clubes</strong>
+              <small data-i18n="index.autoria.n2_d">Preservação e regras de acesso ao território</small>
             </div>
             <div class="gov-node">
-              <strong>Escaladores</strong>
-              <small>Uso responsável e envio de correções</small>
+              <strong data-i18n="index.autoria.n3_t">Escaladores</strong>
+              <small data-i18n="index.autoria.n3_d">Uso responsável e envio de correções</small>
             </div>
             <div class="gov-node">
-              <strong>Código Aberto</strong>
-              <small>Transparência total sem venda de dados</small>
+              <strong data-i18n="index.autoria.n4_t">Código Aberto</strong>
+              <small data-i18n="index.autoria.n4_d">Transparência total sem venda de dados</small>
             </div>
           </div>
         </div>
@@ -319,32 +316,32 @@
               <span class="window-dot dot-red"></span>
               <span class="window-dot dot-yellow"></span>
               <span class="window-dot dot-green"></span>
-              <span class="window-title">Editor Aresta — Setor Igarameca · Complexo Pedra Grande</span>
+              <span class="window-title" data-i18n="index.editor.janela_titulo">Editor Aresta — Setor Igarameca · Complexo Pedra Grande</span>
             </div>
-            <img src="/brand/editor-screenshot.png" alt="Editor Aresta Desktop para traçado vetorial de croquis">
+            <img src="/brand/editor-screenshot.png" alt="Editor Aresta Desktop para traçado vetorial de croquis" data-i18n-attr="alt:index.editor.img_alt">
           </div>
           <div class="editor-copy">
-            <div class="eyebrow mono">FERRAMENTA DESKTOP</div>
-            <h2>Quem conhece o pico constrói o Aresta.</h2>
-            <p>
+            <div class="eyebrow mono" data-i18n="index.editor.eyebrow">FERRAMENTA DESKTOP</div>
+            <h2 data-i18n="index.editor.h2">Quem conhece o pico constrói o Aresta.</h2>
+            <p data-i18n-html="index.editor.p_html">
               O <strong>Editor Aresta</strong> é o aplicativo desktop oficial para desenhar linhas de vias sobre fotos de alta resolução, cadastrar graus e publicar atualizações em minutos.
             </p>
             <div class="editor-features-list">
               <div class="editor-feature-row">
-                <b>Vetor na foto:</b>
-                <span>Traçado preciso de linhas, paradas e chapeletas sobre a imagem da rocha.</span>
+                <b data-i18n="index.editor.f1_b">Vetor na foto:</b>
+                <span data-i18n="index.editor.f1_s">Traçado preciso de linhas, paradas e chapeletas sobre a imagem da rocha.</span>
               </div>
               <div class="editor-feature-row">
-                <b>Micro-melhorias:</b>
-                <span>Chega de esperar anos por um PDF. Abriu uma via nova? Publique instantaneamente.</span>
+                <b data-i18n="index.editor.f2_b">Micro-melhorias:</b>
+                <span data-i18n="index.editor.f2_s">Chega de esperar anos por um PDF. Abriu uma via nova? Publique instantaneamente.</span>
               </div>
               <div class="editor-feature-row">
-                <b>Sincronização:</b>
-                <span>As alterações são distribuídas diretamente para os usuários do app Aresta Climb.</span>
+                <b data-i18n="index.editor.f3_b">Sincronização:</b>
+                <span data-i18n="index.editor.f3_s">As alterações são distribuídas diretamente para os usuários do app Aresta Climb.</span>
               </div>
             </div>
             <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-              <a href="/editor" class="btn btn-primary" aria-label="Conhecer o Editor (Windows, Mac OS e Linux)">Conhecer o Editor (Windows, Mac OS e Linux) ↗</a>
+              <a href="/editor" class="btn btn-primary" aria-label="Conhecer o Editor (Windows, Mac OS e Linux)" data-i18n="index.editor.cta" data-i18n-attr="aria-label:index.editor.cta_aria">Conhecer o Editor (Windows, Mac OS e Linux) ↗</a>
             </div>
           </div>
         </div>
@@ -356,10 +353,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="eyebrow mono">CÓDIGO ABERTO · CONSTRUÇÃO COLETIVA</div>
-            <h2>Feito pela comunidade.<br>Aberto para o mundo.</h2>
+            <div class="eyebrow mono" data-i18n="index.opensource.eyebrow">CÓDIGO ABERTO · CONSTRUÇÃO COLETIVA</div>
+            <h2 data-i18n-html="index.opensource.h2_html">Feito pela comunidade.<br>Aberto para o mundo.</h2>
           </div>
-          <p>
+          <p data-i18n="index.opensource.p">
             O Aresta Climb não tranca dados em paywalls nem cria monopólios sobre a rocha. Nosso aplicativo móvel e nosso banco de dados estruturado são projetos 100% de código aberto, mantidos com transparência e livres para quem quiser auditar, integrar ou contribuir.
           </p>
         </div>
@@ -369,17 +366,17 @@
             <div class="opensource-card-body">
               <div class="opensource-tag mono">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>REPOSITÓRIO MOBILE</span>
+                <span data-i18n="index.opensource.c1_tag">REPOSITÓRIO MOBILE</span>
               </div>
               <h3>aresta_app</h3>
-              <p>
+              <p data-i18n-html="index.opensource.c1_p_html">
                 O aplicativo oficial para iOS e Android em Flutter. Focado em alta performance, renderização de traçados vetoriais sobre fotos de alta resolução e funcionamento 100% offline no setor. Todo o código vai ser da comunidade para sempre devido à licença <strong>Mozilla Public License 2.0</strong>.
               </p>
             </div>
             <div class="opensource-card-action">
-              <a href="https://github.com/aresta-climb/aresta_app" target="_blank" rel="noopener" class="btn btn-secondary btn-repo" aria-label="Ver repositório aresta_app no GitHub">
+              <a href="https://github.com/aresta-climb/aresta_app" target="_blank" rel="noopener" class="btn btn-secondary btn-repo" aria-label="Ver repositório aresta_app no GitHub" data-i18n-attr="aria-label:index.opensource.c1_aria">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>Ver repositório aresta_app ↗</span>
+                <span data-i18n="index.opensource.c1_btn">Ver repositório aresta_app ↗</span>
               </a>
             </div>
           </article>
@@ -388,17 +385,17 @@
             <div class="opensource-card-body">
               <div class="opensource-tag mono">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>BASE DE DADOS & MOTOR</span>
+                <span data-i18n="index.opensource.c2_tag">BASE DE DADOS & MOTOR</span>
               </div>
               <h3>aresta_db</h3>
-              <p>
+              <p data-i18n-html="index.opensource.c2_p_html">
                 O repositório aberto e pipeline de dados da escalada. Ferramentas em Python para processamento de croquis, validação de regras de acesso e compilação para o app. Todos os metadados vão ser da comunidade para sempre devido à licença <strong>Open Database License 1.0</strong>.
               </p>
             </div>
             <div class="opensource-card-action">
-              <a href="https://github.com/aresta-climb/aresta_db" target="_blank" rel="noopener" class="btn btn-secondary btn-repo" aria-label="Ver repositório aresta_db no GitHub">
+              <a href="https://github.com/aresta-climb/aresta_db" target="_blank" rel="noopener" class="btn btn-secondary btn-repo" aria-label="Ver repositório aresta_db no GitHub" data-i18n-attr="aria-label:index.opensource.c2_aria">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                <span>Ver repositório aresta_db ↗</span>
+                <span data-i18n="index.opensource.c2_btn">Ver repositório aresta_db ↗</span>
               </a>
             </div>
           </article>
@@ -406,14 +403,14 @@
 
         <div class="opensource-banner">
           <div class="opensource-banner-content">
-            <strong>Participe do ecossistema Aresta no GitHub</strong>
-            <span>Escaladores, desenvolvedores, cartógrafos e equipadores: ajude a construir o futuro da documentação da escalada.</span>
+            <strong data-i18n="index.opensource.banner_t">Participe do ecossistema Aresta no GitHub</strong>
+            <span data-i18n="index.opensource.banner_d">Escaladores, desenvolvedores, cartógrafos e equipadores: ajude a construir o futuro da documentação da escalada.</span>
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-            <a href="/contribuir" class="btn btn-secondary" aria-label="Ler o guia oficial de como contribuir">Como Contribuir</a>
+            <a href="/contribuir" class="btn btn-secondary" aria-label="Ler o guia oficial de como contribuir" data-i18n="index.opensource.contribuir" data-i18n-attr="aria-label:index.opensource.contribuir_aria">Como Contribuir</a>
             <a href="https://github.com/aresta-climb" target="_blank" rel="noopener" class="btn btn-primary">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              <span>Conhecer Organização ↗</span>
+              <span data-i18n="index.opensource.org">Conhecer Organização ↗</span>
             </a>
           </div>
         </div>
@@ -424,57 +421,57 @@
     <section id="faq" class="section">
       <div class="container faq-container">
         <div class="section-head" style="grid-template-columns: 1fr; text-align: center; margin-bottom: 40px;">
-          <div class="eyebrow mono" style="justify-content: center;">DÚVIDAS FREQUENTES</div>
-          <h2>Perguntas que importam antes de ir pra rocha</h2>
+          <div class="eyebrow mono" style="justify-content: center;" data-i18n="index.faq.eyebrow">DÚVIDAS FREQUENTES</div>
+          <h2 data-i18n="index.faq.h2">Perguntas que importam antes de ir pra rocha</h2>
         </div>
         <div class="faq-list">
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
-              <span>O Aresta Climb funciona sem internet?</span>
+              <span data-i18n="index.faq.q1">O Aresta Climb funciona sem internet?</span>
               <span class="faq-icon">+</span>
             </button>
             <div id="faq-ans-1" class="faq-answer" hidden>
-              <p>Sim! Você pode baixar o pacote completo de qualquer pico publicado. Fotos, croquis, graduações e instruções de acesso ficam salvos no seu aparelho e funcionam perfeitamente offline.</p>
+              <p data-i18n="index.faq.a1">Sim! Você pode baixar o pacote completo de qualquer pico publicado. Fotos, croquis, graduações e instruções de acesso ficam salvos no seu aparelho e funcionam perfeitamente offline.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
-              <span>O aplicativo é gratuito?</span>
+              <span data-i18n="index.faq.q2">O aplicativo é gratuito?</span>
               <span class="faq-icon">+</span>
             </button>
             <div id="faq-ans-2" class="faq-answer" hidden>
-              <p>Sim. A consulta de croquis e informações de acesso é gratuita para toda a comunidade da escalada.</p>
+              <p data-i18n="index.faq.a2">Sim. A consulta de croquis e informações de acesso é gratuita para toda a comunidade da escalada.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
-              <span>Como faço para sugerir uma correção ou nova via?</span>
+              <span data-i18n="index.faq.q3">Como faço para sugerir uma correção ou nova via?</span>
               <span class="faq-icon">+</span>
             </button>
             <div id="faq-ans-3" class="faq-answer" hidden>
-              <p>Você pode enviar feedbacks diretamente dentro do aplicativo ou entrar em contato através da nossa comunidade oficial no WhatsApp.</p>
+              <p data-i18n="index.faq.a3">Você pode enviar feedbacks diretamente dentro do aplicativo ou entrar em contato através da nossa comunidade oficial no WhatsApp.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
-              <span>Sou autor ou conquistador. Como gerenciar meu croqui?</span>
+              <span data-i18n="index.faq.q4">Sou autor ou conquistador. Como gerenciar meu croqui?</span>
               <span class="faq-icon">+</span>
             </button>
             <div id="faq-ans-4" class="faq-answer" hidden>
-              <p>Você pode utilizar o Editor Aresta para diagramar e atualizar seus croquis, além de manter contato com a curadoria para validação de créditos e histórico. Autores têm autonomia total para aprovar ou rejeitar mudanças nos próprios croquis.</p>
+              <p data-i18n="index.faq.a4">Você pode utilizar o Editor Aresta para diagramar e atualizar seus croquis, além de manter contato com a curadoria para validação de créditos e histórico. Autores têm autonomia total para aprovar ou rejeitar mudanças nos próprios croquis.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-5">
-              <span>O aplicativo substitui equipamentos ou formação de segurança?</span>
+              <span data-i18n="index.faq.q5">O aplicativo substitui equipamentos ou formação de segurança?</span>
               <span class="faq-icon">+</span>
             </button>
             <div id="faq-ans-5" class="faq-answer" hidden>
-              <p>Não. O Aresta organiza informações técnicas e croquis. A avaliação das condições reais, uso de equipamentos homologados e decisões de segurança são de responsabilidade dos escaladores.</p>
+              <p data-i18n="index.faq.a5">Não. O Aresta organiza informações técnicas e croquis. A avaliação das condições reais, uso de equipamentos homologados e decisões de segurança são de responsabilidade dos escaladores.</p>
             </div>
           </div>
         </div>
@@ -485,17 +482,17 @@
     <section id="comunidade" class="section" style="padding-bottom: 80px;"><span id="usar"></span>
       <div class="container">
         <div class="community-cta-box">
-          <div class="eyebrow mono" style="color: #ffb7a8;">COMUNIDADE & DOWNLOAD</div>
-          <h2>O próximo beta está no seu bolso.</h2>
-          <p>
+          <div class="eyebrow mono" style="color: #ffb7a8;" data-i18n="index.comunidade.eyebrow">COMUNIDADE & DOWNLOAD</div>
+          <h2 data-i18n="index.comunidade.h2">O próximo beta está no seu bolso.</h2>
+          <p data-i18n="index.comunidade.p">
             Baixe o aplicativo para iOS ou Android e entre na comunidade oficial no WhatsApp para trocar betas, sugerir novos picos e acompanhar o desenvolvimento.
           </p>
           <div class="community-cta-actions">
-            <a href="https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA" target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="Entrar na Comunidade do WhatsApp" data-umami-event="comunidade-whatsapp-click" data-umami-event-origem="cta-final">
+            <a href="https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA" target="_blank" rel="noopener" class="btn btn-whatsapp" aria-label="Entrar na Comunidade do WhatsApp" data-i18n-attr="aria-label:index.comunidade.whatsapp" data-umami-event="comunidade-whatsapp-click" data-umami-event-origem="cta-final">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086.159.058 1.011.477 1.184.564.173.087.289.13.332.202.043.073.043.419-.101.824z"/></svg>
-              Entrar na Comunidade do WhatsApp
+              <span data-i18n="index.comunidade.whatsapp">Entrar na Comunidade do WhatsApp</span>
             </a>
-            <a href="/app" class="btn btn-secondary" data-umami-event="download-app-comunidade">Baixar o Aplicativo</a>
+            <a href="/app" class="btn btn-secondary" data-umami-event="download-app-comunidade" data-i18n="index.comunidade.baixar">Baixar o Aplicativo</a>
           </div>
         </div>
       </div>
@@ -505,13 +502,13 @@
   <!-- Modal / Popover de QR Code no Desktop -->
   <div id="qr-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
     <div class="modal-card">
-      <button id="close-qr-modal" class="modal-close-btn" aria-label="Fechar modal">✕</button>
-      <h3 id="qr-modal-title" style="margin-top: 0; font-size: 1.4rem;">Baixar Aresta Climb</h3>
-      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 0;">
+      <button id="close-qr-modal" class="modal-close-btn" aria-label="Fechar modal" data-i18n-attr="aria-label:index.modal_qr.fechar_aria">✕</button>
+      <h3 id="qr-modal-title" style="margin-top: 0; font-size: 1.4rem;" data-i18n="index.modal_qr.titulo">Baixar Aresta Climb</h3>
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 0;" data-i18n="index.modal_qr.desc">
         Aponte a câmera do seu celular para abrir o app na loja correspondente:
       </p>
       <div class="modal-qr-frame">
-        <img src="/assets/qr_arestaclimb.svg" alt="QR Code para baixar o app Aresta Climb">
+        <img src="/assets/qr_arestaclimb.svg" alt="QR Code para baixar o app Aresta Climb" data-i18n-attr="alt:index.modal_qr.img_alt">
       </div>
       <div style="display: flex; justify-content: center; gap: 8px;">
         <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 14px;">App Store</a>
@@ -526,56 +523,56 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="footer-brand-lockup">
-            <img src="/assets/logo_app.png" alt="Aresta Logo" width="28" height="28" style="border-radius: 6px;">
+            <img src="/assets/logo_app.png" alt="Aresta Climb Logo" width="28" height="28" style="border-radius: 6px;" data-i18n-attr="alt:comum.logo_alt">
             <span>ARESTA CLIMB</span>
           </div>
-          <p style="margin: 0; font-size: 0.9rem;">
+          <p style="margin: 0; font-size: 0.9rem;" data-i18n="index.rodape.desc">
             Plataforma aberta e offline para croquis de escalada em rocha, preservação de fontes e valorização do território.
           </p>
         </div>
         <div class="footer-links-grid">
           <div class="footer-links-col">
-            <h4>Produto</h4>
+            <h4 data-i18n="index.rodape.col_produto">Produto</h4>
             <ul>
-              <li><a href="/croquis">Explorar Croquis</a></li>
-              <li><a href="/app">Baixar App</a></li>
+              <li><a href="/croquis" data-i18n="index.rodape.explorar_croquis">Explorar Croquis</a></li>
+              <li><a href="/app" data-i18n="index.rodape.baixar_app">Baixar App</a></li>
               <li><a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener">App Store (iOS)</a></li>
               <li><a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener">Google Play (Android)</a></li>
-              <li><a href="/editor">Editor Aresta</a></li>
-              <li><a href="/editor/beta/">Editor Aresta (Beta)</a></li>
-              <li><a href="https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA" target="_blank" rel="noopener">Comunidade WhatsApp</a></li>
+              <li><a href="/editor" data-i18n="index.rodape.editor_aresta">Editor Aresta</a></li>
+              <li><a href="/editor/beta/" data-i18n="index.rodape.editor_beta">Editor Aresta (Beta)</a></li>
+              <li><a href="https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA" target="_blank" rel="noopener" data-i18n="index.rodape.comunidade_whatsapp">Comunidade WhatsApp</a></li>
             </ul>
           </div>
           <div class="footer-links-col">
-            <h4>Documentação</h4>
+            <h4 data-i18n="index.rodape.col_doc">Documentação</h4>
             <ul>
-              <li><a href="/termos-de-uso">Termos de Uso</a></li>
-              <li><a href="/politica-de-privacidade">Privacidade (App)</a></li>
-              <li><a href="/politica-de-privacidade-editor">Privacidade (Editor)</a></li>
-              <li><a href="/privacidade-contribuidores">Privacidade (Contribuidores)</a></li>
-              <li><a href="/termos-de-uso-fixalog">Termos (Fixalog)</a></li>
-              <li><a href="/politica-de-privacidade-fixalog">Privacidade (Fixalog)</a></li>
+              <li><a href="/termos-de-uso" data-i18n="index.rodape.termos">Termos de Uso</a></li>
+              <li><a href="/politica-de-privacidade" data-i18n="index.rodape.priv_app">Privacidade (App)</a></li>
+              <li><a href="/politica-de-privacidade-editor" data-i18n="index.rodape.priv_editor">Privacidade (Editor)</a></li>
+              <li><a href="/privacidade-contribuidores" data-i18n="index.rodape.priv_contrib">Privacidade (Contribuidores)</a></li>
+              <li><a href="/termos-de-uso-fixalog" data-i18n="index.rodape.termos_fixalog">Termos (Fixalog)</a></li>
+              <li><a href="/politica-de-privacidade-fixalog" data-i18n="index.rodape.priv_fixalog">Privacidade (Fixalog)</a></li>
             </ul>
           </div>
           <div class="footer-links-col">
-            <h4>Projeto</h4>
+            <h4 data-i18n="index.rodape.col_projeto">Projeto</h4>
             <ul>
-              <li><a href="https://github.com/aresta-climb" target="_blank" rel="noopener">Organização no GitHub</a></li>
-              <li><a href="https://github.com/aresta-climb/aresta_app" target="_blank" rel="noopener">aresta_app (Mobile)</a></li>
-              <li><a href="https://github.com/aresta-climb/aresta_db" target="_blank" rel="noopener">aresta_db (Base & Dados)</a></li>
-              <li><a href="/contato">Contato & Canais</a></li>
-              <li><!--email_off--><a href="mailto:contato@arestaclimb.com">Contato por E-mail</a><!--/email_off--></li>
+              <li><a href="https://github.com/aresta-climb" target="_blank" rel="noopener" data-i18n="index.rodape.org_github">Organização no GitHub</a></li>
+              <li><a href="https://github.com/aresta-climb/aresta_app" target="_blank" rel="noopener" data-i18n="index.rodape.repo_app">aresta_app (Mobile)</a></li>
+              <li><a href="https://github.com/aresta-climb/aresta_db" target="_blank" rel="noopener" data-i18n="index.rodape.repo_db">aresta_db (Base & Dados)</a></li>
+              <li><a href="/contato" data-i18n="index.rodape.contato_canais">Contato & Canais</a></li>
+              <li><!--email_off--><a href="mailto:contato@arestaclimb.com" data-i18n="index.rodape.contato_email">Contato por E-mail</a><!--/email_off--></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Aresta Climb · Liberdade com responsabilidade no outdoor.</span>
+        <span data-i18n="comum.rodape_direitos">© 2026 Aresta Climb · Liberdade com responsabilidade no outdoor.</span>
         <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-          <span>Feito com foco na comunidade da escalada.</span>
-          <a href="https://sentry.io/?utm_source=arestaclimb.com&utm_medium=referral" target="_blank" rel="noopener" aria-label="Monitorado com Sentry (Sponsored Business Plan)" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.78rem; font-weight: 600; text-decoration: none;">
+          <span data-i18n="index.rodape.feito_comunidade">Feito com foco na comunidade da escalada.</span>
+          <a href="https://sentry.io/?utm_source=arestaclimb.com&utm_medium=referral" target="_blank" rel="noopener" aria-label="Monitorado com Sentry (Sponsored Business Plan)" data-i18n-attr="aria-label:index.rodape.sentry_aria" style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 0.78rem; font-weight: 600; text-decoration: none;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.91 2.505c-.873-1.514-3.058-1.514-3.93 0L6.935 7.78c4.693 2.518 8.037 7.252 8.515 12.847h-2.322c-.465-4.462-3.226-8.268-7.108-10.172l-2.99 5.18c2.193 1.24 3.743 3.49 4.027 6.136H1.964a.296.296 0 0 1-.256-.444l1.482-2.567a6.038 6.038 0 0 0-1.933-.954L.3 19.63a2.268 2.268 0 0 0 1.964 3.402h6.893c-.114-3.525-2.063-6.597-4.96-8.172l1.161-2.012c3.524 1.986 5.952 5.66 6.096 9.93h4.525c-.148-6.433-3.79-12.017-9.152-14.79l2.01-3.482a.296.296 0 0 1 .512 0l10.39 17.996a.296.296 0 0 1-.256.444h-2.46a14.47 14.47 0 0 1 0 1.95h2.46a2.268 2.268 0 0 0 1.965-3.402L13.91 2.505z"/></svg>
-            <span>Monitorado com Sentry</span>
+            <span data-i18n="index.rodape.sentry">Monitorado com Sentry</span>
           </a>
         </div>
       </div>

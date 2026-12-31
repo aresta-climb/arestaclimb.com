@@ -60,19 +60,35 @@ describe('validadorDistWeb.js — Auditoria Pós-Build do Artefato dist/', () =>
       `  Content-Security-Policy: default-src 'self'; script-src 'self' https://analytics.arestaclimb.com ${hash}; connect-src 'self' https://analytics.arestaclimb.com https://*.ingest.us.sentry.io; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`,
     ].join('\n');
 
+    const hreflangsCompletos = [
+      'pt-BR',
+      'en',
+      'es',
+      'fr',
+      'de',
+      'it',
+      'nl',
+      'ja',
+      'ar',
+      'x-default',
+    ]
+      .map((hl) => `<link rel="alternate" hreflang="${hl}" href="https://arestaclimb.com/">`)
+      .join('');
+
     const dirValido = criarDistTemp({
       '_headers': headersValidos,
       '_redirects': '/atalho / 301\n',
       'robots.txt': 'User-agent: *\nAllow: /\n',
-      '404.html': '<!doctype html><html><body>404</body></html>',
+      '404.html': '<!doctype html><html><head><meta name="robots" content="noindex, nofollow"></head><body>404</body></html>',
       '.well-known/apple-app-site-association': '{"applinks":{"details":[{"appID":"X"}]}}',
       '.well-known/assetlinks.json': '[{"target":{"package_name":"app","sha256_cert_fingerprints":["AA"]}}]',
       '.well-known/security.txt': 'Contact: mailto:sec@arestaclimb.com\nExpires: 2030-01-01T00:00:00.000Z\n',
       '.well-known/org.flathub.VerifiedApps.txt': 'token-ok\n',
-      'sitemap.xml': '<urlset><url><loc>https://arestaclimb.com/</loc></url><url><loc>https://arestaclimb.com/termos</loc></url></urlset>',
+      'sitemap.xml': '<urlset><url><loc>https://arestaclimb.com/</loc></url><url><loc>https://arestaclimb.com/termos</loc></url><url><loc>https://arestaclimb.com/ar/</loc></url></urlset>',
       'assets/logo.png': 'png',
-      'index.html': `<!doctype html><html><head><script>${scriptInline}</script></head><body><a href="/termos">Termos</a><a href="/atalho">Atalho</a><a href="/croquis">Croquis</a><a href="https://externo.com">Ext</a><a href="#topo">Topo</a><img src="/assets/logo.png"></body></html>`,
-      'termos.html': '<!doctype html><html><body><main data-doc="/docs/t.md" data-prerenderizado="true"><div id="markdown-container"><h1>Termos</h1></div></main></body></html>',
+      'index.html': `<!doctype html><html lang="pt-BR" dir="ltr"><head><link rel="canonical" href="https://arestaclimb.com/">${hreflangsCompletos}<script>${scriptInline}</script></head><body><a href="/termos">Termos</a><a href="/atalho">Atalho</a><a href="/croquis">Croquis</a><a href="/en/croquis">Croquis EN</a><a href="https://externo.com">Ext</a><a href="#topo">Topo</a><img src="/assets/logo.png"></body></html>`,
+      'ar/index.html': `<!doctype html><html lang="ar" dir="rtl"><head><link rel="canonical" href="https://arestaclimb.com/ar/">${hreflangsCompletos}</head><body><a href="/ar/croquis">Croquis AR</a></body></html>`,
+      'termos.html': `<!doctype html><html lang="pt-BR"><head><link rel="canonical" href="https://arestaclimb.com/termos">${hreflangsCompletos}</head><body><main data-doc="/docs/t.md" data-prerenderizado="true"><div id="markdown-container"><h1>Termos</h1></div></main></body></html>`,
     });
 
     try {
@@ -85,7 +101,8 @@ describe('validadorDistWeb.js — Auditoria Pós-Build do Artefato dist/', () =>
       '_headers': '/*\n  X-Frame-Options: DENY\n',
       '_redirects': '',
       'sitemap.xml': '<urlset><url><loc>https://arestaclimb.com/fantasma</loc></url></urlset>',
-      'index.html': '<!doctype html><html><body><a href="/link-quebrado">X</a><img src="/assets/sumiu.png"></body></html>',
+      'index.html': '<!doctype html><html><head><link rel="canonical" href="https://arestaclimb.com/"></head><body><span data-i18n="sobra">X</span><a href="/link-quebrado">X</a><img src="/assets/sumiu.png"></body></html>',
+      'ar/index.html': '<!doctype html><html lang="pt-BR" dir="ltr"><head><link rel="canonical" href="https://arestaclimb.com/ar/"></head><body>AR sem rtl</body></html>',
       'doc.html': '<!doctype html><html><body><main data-doc="/docs/t.md"><div id="markdown-container"><div class="loader">Carregando...</div></div></main></body></html>',
     });
 
@@ -97,6 +114,9 @@ describe('validadorDistWeb.js — Auditoria Pós-Build do Artefato dist/', () =>
       expect(erros.some((e) => e.includes('/assets/sumiu.png'))).toBe(true);
       expect(erros.some((e) => e.includes('data-prerenderizado'))).toBe(true);
       expect(erros.some((e) => e.includes('loader'))).toBe(true);
+      expect(erros.some((e) => e.includes('data-i18n'))).toBe(true);
+      expect(erros.some((e) => e.includes('ar/index.html') && e.includes('RTL'))).toBe(true);
+      expect(erros.some((e) => e.includes('hreflang'))).toBe(true);
       expect(erros.some((e) => e.includes('Content-Security-Policy'))).toBe(true);
     } finally {
       fs.rmSync(dirQuebrado, { recursive: true, force: true });

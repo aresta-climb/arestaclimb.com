@@ -267,8 +267,8 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(robots).toContain('Sitemap: https://arestaclimb.com/croquis/sitemap.xml');
 
     const indexHtml = fs.readFileSync('index.html', 'utf8');
-    expect(indexHtml).toContain(
-      '<!--email_off--><a href="mailto:contato@arestaclimb.com">Contato por E-mail</a><!--/email_off-->'
+    expect(indexHtml).toMatch(
+      /<!--email_off--><a href="mailto:contato@arestaclimb\.com"[^>]*>Contato por E-mail<\/a><!--\/email_off-->/,
     );
   });
 

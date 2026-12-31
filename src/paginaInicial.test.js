@@ -93,6 +93,13 @@ describe('paginaInicial.js — Lógica e Interatividade da Página Inicial', () 
     abas[2].click();
     expect(img.getAttribute('src')).toBe(ITENS_VITRINE[2].imagem);
 
+    // Respeita rótulos traduzidos via data-selo e data-titulo quando presentes na aba
+    abas[1].setAttribute('data-selo', 'All crags organized');
+    abas[1].setAttribute('data-titulo', 'Explore Crags');
+    abas[1].click();
+    expect(selo.textContent).toBe('All crags organized');
+    expect(img.alt).toBe('Explore Crags');
+
     abas[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
     expect(abas[1].classList.contains('active')).toBe(true);
     abas[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' }));

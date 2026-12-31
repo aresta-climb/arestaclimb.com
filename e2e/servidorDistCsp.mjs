@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { extrairCabecalhosGlobais } from '../src/validadorSegurancaWeb.js';
+import { CODIGO_IDIOMA_CANONICO, extrairIdiomaDoCaminho } from '../src/dicionariosI18n.js';
 
 const MIME_POR_EXTENSAO = {
   '.html': 'text/html; charset=utf-8',
@@ -13,6 +14,8 @@ const MIME_POR_EXTENSAO = {
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.ico': 'image/x-icon',
+  '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2',
   '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
@@ -33,6 +36,14 @@ function resolverArquivo(diretorioDist, pathname) {
     }
     if (fs.existsSync(absoluto) && fs.statSync(absoluto).isFile()) {
       return { arquivo: absoluto, status: 200 };
+    }
+  }
+
+  const idioma = extrairIdiomaDoCaminho(pathname);
+  if (idioma !== CODIGO_IDIOMA_CANONICO) {
+    const erroLocalizado = path.join(diretorioDist, idioma, '404.html');
+    if (fs.existsSync(erroLocalizado) && fs.statSync(erroLocalizado).isFile()) {
+      return { arquivo: erroLocalizado, status: 404 };
     }
   }
 

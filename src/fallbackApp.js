@@ -1,4 +1,6 @@
 import { LINKS_LOJAS } from './redirecionamentoApp.js';
+import { escaparHtml } from './sanitizadorMarkdown.js';
+import { removerPrefixoIdiomaWeb } from './seletorIdioma.js';
 
 /**
  * Lista de rotas reservadas do site que não devem ser tratadas como deep links de croquis.
@@ -11,7 +13,11 @@ export const ROTAS_RESERVADAS = [
   '/app',
   '/download',
   '/editor',
+  '/editor/beta',
+  '/editor/beta/certificado-instalado',
+  '/croquis',
   '/contato',
+  '/contribuir',
   '/comunidade',
   '/termos-de-uso',
   '/politica-de-privacidade',
@@ -61,12 +67,13 @@ export function detectarDeepLink(pathname, hostname = '') {
     return false;
   }
 
-  const caminhoLimpo = pathname.replace(/\/+$/, '') || '/';
+  const caminhoSemIdioma = removerPrefixoIdiomaWeb(pathname);
+  const caminhoLimpo = caminhoSemIdioma.replace(/\/+$/, '') || '/';
   if (ROTAS_RESERVADAS.includes(caminhoLimpo)) {
     return false;
   }
 
-  const segmentos = pathname.split('/').filter(Boolean);
+  const segmentos = caminhoSemIdioma.split('/').filter(Boolean);
   const ehHostApp = Boolean(hostname && (hostname === 'app.arestaclimb.com' || hostname.startsWith('app.')));
   const ehPadraoPico = segmentos.length > 0 && segmentos[0].startsWith('br_');
 
@@ -79,7 +86,7 @@ export function detectarDeepLink(pathname, hostname = '') {
  * @param {string} pathname
  */
 export function extrairInfoDeepLink(pathname) {
-  const segmentos = (pathname || '').split('/').filter(Boolean);
+  const segmentos = removerPrefixoIdiomaWeb(pathname).split('/').filter(Boolean);
 
   if (segmentos.length === 0) {
     return {
@@ -147,7 +154,13 @@ export function extrairInfoDeepLink(pathname) {
  */
 export function formatarUrlAberturaApp(url) {
   if (!url || typeof url !== 'string') return '';
-  return url.replace(/^https?:\/\//i, 'aresta://');
+  const matchHttp = url.match(/^https?:\/\/([^/?#]+)([^?#]*)([?#][\s\S]*)?$/i);
+  if (!matchHttp) {
+    return url;
+  }
+  const [, host, caminho, sufixo = ''] = matchHttp;
+  const caminhoSemIdioma = removerPrefixoIdiomaWeb(caminho || '/');
+  return `aresta://${host}${caminhoSemIdioma}${sufixo}`;
 }
 
 /**
@@ -164,17 +177,31 @@ export function renderizarCardSetor(elementoAlvo, info, urlOriginal = '') {
   const trilhaHtml = itensTrilha
     .map((item, indice) =>
       indice === itensTrilha.length - 1
-        ? `<span class="breadcrumb-current">${item}</span>`
-        : `<span class="breadcrumb-item">${item}</span>`,
+        ? `<span class="breadcrumb-current">${escaparHtml(item)}</span>`
+        : `<span class="breadcrumb-item">${escaparHtml(item)}</span>`,
     )
     .join(' &rsaquo; ');
 
+  const origemMensagens = elementoAlvo.ownerDocument?.getElementById('not-found-default');
+  const lerMsg = (attr, padrao) => escaparHtml(origemMensagens?.getAttribute(attr) || padrao);
+
   const rotuloTipo =
     info.tipo === 'via'
-      ? 'Via de Escalada'
+      ? lerMsg('data-msg-tipo-via', 'Via de Escalada')
       : info.tipo === 'setor'
-        ? 'Setor de Croqui'
-        : 'Pico de Escalada';
+        ? lerMsg('data-msg-tipo-setor', 'Setor de Croqui')
+        : lerMsg('data-msg-tipo-pico', 'Pico de Escalada');
+
+  const descTexto = lerMsg(
+    'data-msg-fallback-desc',
+    'Você acessou este croqui diretamente. Para visualizar as fotos de parede, linhas de vias, graduações e utilizar a navegação 100% offline na rocha, baixe o aplicativo Aresta Climb no seu aparelho.',
+  );
+  const appStoreAria = lerMsg('data-msg-baixar-appstore-aria', 'Baixar na Apple App Store');
+  const baixarNa = lerMsg('data-msg-baixar-na', 'Baixar na');
+  const googlePlayAria = lerMsg('data-msg-baixar-googleplay-aria', 'Baixar no Google Play');
+  const disponivelNo = lerMsg('data-msg-disponivel-no', 'Disponível no');
+  const jaTemApp = lerMsg('data-msg-ja-tem-app', 'Já possui o app instalado?');
+  const abrirNoApp = lerMsg('data-msg-abrir-no-app', 'Toque aqui para abrir no aplicativo');
 
   const urlApp = formatarUrlAberturaApp(urlOriginal);
 
@@ -182,24 +209,24 @@ export function renderizarCardSetor(elementoAlvo, info, urlOriginal = '') {
     <div class="sector-fallback-card glass-panel">
       <div class="eyebrow mono" style="color: var(--accent); margin-bottom: 8px;">ARESTA CLIMB · ${rotuloTipo.toUpperCase()}</div>
       <div class="breadcrumb-trail" style="margin-bottom: 12px; font-size: 0.85rem; color: var(--muted);">${trilhaHtml}</div>
-      <h1 class="sector-title" style="font-size: clamp(28px, 4vw, 40px); margin: 0 0 16px; line-height: 1.1;">${info.titulo}</h1>
+      <h1 class="sector-title" style="font-size: clamp(28px, 4vw, 40px); margin: 0 0 16px; line-height: 1.1;">${escaparHtml(info.titulo)}</h1>
       <p class="sector-desc" style="color: var(--muted); max-width: 540px; margin: 0 auto 28px; line-height: 1.5;">
-        Você acessou este croqui diretamente. Para visualizar as fotos de parede, linhas de vias, graduações e utilizar a navegação 100% offline na rocha, baixe o aplicativo Aresta Climb no seu aparelho.
+        ${descTexto}
       </p>
 
       <div class="download-buttons" style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
-        <a id="btn-ios-fallback" href="${LINKS_LOJAS.ios}" target="_blank" rel="noopener" class="store-badge" aria-label="Baixar na Apple App Store">
+        <a id="btn-ios-fallback" href="${LINKS_LOJAS.ios}" target="_blank" rel="noopener" class="store-badge" aria-label="${appStoreAria}">
           <svg viewBox="0 0 384 512" style="width: 24px; height: 24px; fill: currentColor;"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
           <span class="store-badge-text">
-            <small>Baixar na</small>
+            <small>${baixarNa}</small>
             <strong>App Store</strong>
           </span>
         </a>
 
-        <a id="btn-android-fallback" href="${LINKS_LOJAS.android}" target="_blank" rel="noopener" class="store-badge" aria-label="Baixar no Google Play">
+        <a id="btn-android-fallback" href="${LINKS_LOJAS.android}" target="_blank" rel="noopener" class="store-badge" aria-label="${googlePlayAria}">
           <svg viewBox="0 0 512 512" style="width: 24px; height: 24px; fill: currentColor;"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
           <span class="store-badge-text">
-            <small>Disponível no</small>
+            <small>${disponivelNo}</small>
             <strong>Google Play</strong>
           </span>
         </a>
@@ -207,7 +234,7 @@ export function renderizarCardSetor(elementoAlvo, info, urlOriginal = '') {
 
       ${urlApp ? `
         <div style="font-size: 0.85rem; color: var(--muted);">
-          Já possui o app instalado? <a id="link-abrir-app" href="${urlApp}" style="color: var(--accent); font-weight: 600;">Toque aqui para abrir no aplicativo</a>
+          ${jaTemApp} <a id="link-abrir-app" href="${urlApp}" style="color: var(--accent); font-weight: 600;">${abrirNoApp}</a>
         </div>
       ` : ''}
     </div>

@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Aresta Climb — Estilos de Internacionalização, Seletor de Idioma, Banner e RTL
+   Fonte árabe 100% self-hosted (font-src 'self'), propriedades CSS lógicas e
+   contraste acessível em temas claro e escuro.
+   ========================================================================== */
+
+@font-face {
+  font-family: "NotoSansArabic";
+  src: url("/fonts/NotoSansArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NotoSansArabic";
+  src: url("/fonts/NotoSansArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  font-family: "NotoSansArabic", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Impede quebra de ligaduras cursivas no árabe (anula letter-spacing positivo e negativo) */
+html[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+/* Classes lógicas substituindo estilos inline físicos em templates HTML */
+.footer-links-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.store-badge-copy {
+  text-align: start;
+}
+
+.store-badge-kicker {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+  display: block;
+}
+
+.store-badge-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.link-inline-muted {
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.link-beta-email {
+  color: var(--beta-blue);
+  text-decoration: underline;
+}
+
+/* Seletor de Idioma (<details class="seletor-idioma">) */
+.seletor-idioma {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.seletor-idioma-gatilho {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.seletor-idioma-gatilho::-webkit-details-marker {
+  display: none;
+}
+
+.seletor-idioma-gatilho::after {
+  content: "▾";
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.seletor-idioma[open] > .seletor-idioma-gatilho::after {
+  content: "▴";
+}
+
+.seletor-idioma-gatilho:hover,
+.seletor-idioma-gatilho:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.seletor-idioma:not([open]) > .seletor-idioma-menu {
+  display: none;
+}
+
+.seletor-idioma-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  z-index: 200;
+  min-width: 196px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+.seletor-idioma-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.seletor-idioma-menu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  text-align: start;
+}
+
+.seletor-idioma-menu a:hover,
+.seletor-idioma-menu a:focus-visible {
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.seletor-idioma-menu a.ativo {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  border-inline-start: 3px solid var(--accent);
+}
+
+/* Banner Discreto de Sugestão de Idioma (exclusivo da raiz /) */
+.banner-idioma {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.banner-idioma[hidden] {
+  display: none;
+}
+
+.banner-idioma-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  flex-wrap: wrap;
+}
+
+.banner-idioma-texto {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.banner-idioma-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.banner-idioma-acao {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--accent-2);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.banner-idioma-acao:hover,
+.banner-idioma-acao:focus-visible {
+  background: var(--accent-deep);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.banner-idioma-fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.banner-idioma-fechar:hover,
+.banner-idioma-fechar:focus-visible {
+  border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .seletor-idioma-gatilho {
+    min-width: 36px;
+    height: 34px;
+    padding: 0 8px;
+    font-size: 0.76rem;
+    gap: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav:has(.seletor-idioma) .logo span,
+  .topbar-content:has(.seletor-idioma) .brand > span:not(.badge-beta) {
+    display: none;
+  }
+
+  .topbar-content:has(.seletor-idioma):has(.btn-nav-back + .btn-nav-back) .badge-beta {
+    display: none;
+  }
+}

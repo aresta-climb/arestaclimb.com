@@ -4,13 +4,13 @@
   <script>try{const t=localStorage.getItem('aresta-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aresta Climb — 404 Página Não Encontrada</title>
+    <title data-i18n="erro404.meta.titulo">Aresta Climb — 404 Página Não Encontrada</title>
     <meta name="robots" content="noindex, nofollow">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Aresta Climb">
     <meta property="og:url" content="https://arestaclimb.com/404">
-    <meta property="og:title" content="Aresta Climb — 404 Página Não Encontrada">
-    <meta property="og:description" content="A via ou página que você tentou acessar não existe ou foi removida.">
+    <meta property="og:title" content="Aresta Climb — 404 Página Não Encontrada" data-i18n-attr="content:erro404.meta.titulo">
+    <meta property="og:description" content="A via ou página que você tentou acessar não existe ou foi removida." data-i18n-attr="content:erro404.meta.descricao">
     <meta property="og:image" content="https://arestaclimb.com/og.png">
     <meta property="og:image:secure_url" content="https://arestaclimb.com/og.png">
     <meta property="og:image:type" content="image/png">
@@ -18,8 +18,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Aresta Climb">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Aresta Climb — 404 Página Não Encontrada">
-    <meta name="twitter:description" content="A via ou página que você tentou acessar não existe ou foi removida.">
+    <meta name="twitter:title" content="Aresta Climb — 404 Página Não Encontrada" data-i18n-attr="content:erro404.meta.titulo">
+    <meta name="twitter:description" content="A via ou página que você tentou acessar não existe ou foi removida." data-i18n-attr="content:erro404.meta.descricao">
     <meta name="twitter:image" content="https://arestaclimb.com/og.png">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/logo_app.png">
@@ -30,31 +30,45 @@
   <body>
     <header class="topbar">
       <div class="topbar-content">
-        <a href="/" class="brand" aria-label="Aresta Climb - Início">
-          <img src="/assets/logo_app.png" alt="Aresta Logo" width="32" height="32" />
+        <a href="/" class="brand" aria-label="Aresta Climb - Início" data-i18n-attr="aria-label:comum.marca_aria">
+          <img src="/assets/logo_app.png" alt="Aresta Climb Logo" width="32" height="32" data-i18n-attr="alt:comum.logo_alt" />
           <span>ARESTA CLIMB</span>
         </a>
         <div class="topbar-actions">
-          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro">◐</button>
-          <a href="/" class="btn-nav-back">Voltar ao Início</a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" data-i18n-attr="aria-label:comum.alternar_tema_aria">◐</button>
+          <a href="/" class="btn-nav-back" data-i18n="comum.voltar_inicio">Voltar ao Início</a>
         </div>
       </div>
     </header>
 
     <div class="app-container">
-      <main class="content-area glass-panel not-found-card" id="not-found-default">
+      <main
+        class="content-area glass-panel not-found-card"
+        id="not-found-default"
+        data-msg-tipo-via="Via de Escalada"
+        data-msg-tipo-setor="Setor de Croqui"
+        data-msg-tipo-pico="Pico de Escalada"
+        data-msg-fallback-desc="Você acessou este croqui diretamente. Para visualizar as fotos de parede, linhas de vias, graduações e utilizar a navegação 100% offline na rocha, baixe o aplicativo Aresta Climb no seu aparelho."
+        data-msg-baixar-appstore-aria="Baixar na Apple App Store"
+        data-msg-baixar-na="Baixar na"
+        data-msg-baixar-googleplay-aria="Baixar no Google Play"
+        data-msg-disponivel-no="Disponível no"
+        data-msg-ja-tem-app="Já possui o app instalado?"
+        data-msg-abrir-no-app="Toque aqui para abrir no aplicativo"
+        data-i18n-attr="data-msg-tipo-via:erro404.fallback.tipo_via;data-msg-tipo-setor:erro404.fallback.tipo_setor;data-msg-tipo-pico:erro404.fallback.tipo_pico;data-msg-fallback-desc:erro404.fallback.desc;data-msg-baixar-appstore-aria:erro404.fallback.appstore_aria;data-msg-baixar-na:comum.baixar_na;data-msg-baixar-googleplay-aria:erro404.fallback.googleplay_aria;data-msg-disponivel-no:comum.disponivel_no;data-msg-ja-tem-app:erro404.fallback.ja_tem_app;data-msg-abrir-no-app:erro404.fallback.abrir_no_app"
+      >
         <span class="error-badge">404</span>
-        <h1>Página não encontrada</h1>
-        <p class="error-desc">
+        <h1 data-i18n="erro404.h1">Página não encontrada</h1>
+        <p class="error-desc" data-i18n="erro404.desc">
           A via ou trilha que você tentou acessar não existe, foi desequipada ou mudou de endereço na rocha.
         </p>
 
         <div class="not-found-actions">
-          <a href="/" class="btn-primary" id="btn-home">Voltar ao Início</a>
+          <a href="/" class="btn-primary" id="btn-home" data-i18n="comum.voltar_inicio">Voltar ao Início</a>
 
-          <div class="redirect-notice" id="redirect-notice">
-            Redirecionando para a página inicial em <strong id="countdown">5</strong>s...
-            <button type="button" class="btn-secondary" id="btn-cancelar">Cancelar</button>
+          <div class="redirect-notice" id="redirect-notice" data-msg-cancelado="Redirecionamento automático cancelado." data-i18n-attr="data-msg-cancelado:erro404.cancelado">
+            <span><span data-i18n="erro404.redirecionando_prefixo">Redirecionando para a página inicial em </span><strong id="countdown">5</strong><span data-i18n="erro404.redirecionando_sufixo">s...</span></span>
+            <button type="button" class="btn-secondary" id="btn-cancelar" data-i18n="erro404.cancelar">Cancelar</button>
           </div>
         </div>
       </main>
@@ -62,13 +76,13 @@
 
     <footer class="site-footer">
       <div class="footer-content">
-        <span>© 2026 Aresta Climb · Liberdade com responsabilidade no outdoor.</span>
-        <div>
-          <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" style="margin-right: 16px;">App Store</a>
-          <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" style="margin-right: 16px;">Google Play</a>
-          <a href="/termos-de-uso" style="margin-right: 16px;">Termos</a>
-          <a href="/politica-de-privacidade" style="margin-right: 16px;">Privacidade</a>
-          <a href="/editor">Editor</a>
+        <span data-i18n="comum.rodape_direitos">© 2026 Aresta Climb · Liberdade com responsabilidade no outdoor.</span>
+        <div class="footer-links-inline">
+          <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener">App Store</a>
+          <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener">Google Play</a>
+          <a href="/termos-de-uso" data-i18n="comum.termos">Termos</a>
+          <a href="/politica-de-privacidade" data-i18n="comum.privacidade">Privacidade</a>
+          <a href="/editor" data-i18n="comum.editor">Editor</a>
         </div>
       </div>
     </footer>

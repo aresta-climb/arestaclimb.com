@@ -58,9 +58,13 @@ describe('vitePlugin404 — Tratamento de 404 com Filesystem Real (Zero Spies)',
       expect(existeArquivoOuRota(raiz, '/favicon.ico')).toBe(true);
       expect(existeArquivoOuRota(raiz, '/termos-de-uso')).toBe(true);
       expect(existeArquivoOuRota(raiz, '/editor/beta')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/en/')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/en/termos-de-uso')).toBe(true);
+      expect(existeArquivoOuRota(raiz, '/ar/editor/beta')).toBe(true);
       expect(existeArquivoOuRota(raiz, '/docs/termos-de-uso.md')).toBe(true);
       expect(existeArquivoOuRota(raiz, '/docs/termos-de-uso.md', true)).toBe(false);
       expect(existeArquivoOuRota(raiz, '/rota-inexistente')).toBe(false);
+      expect(existeArquivoOuRota(raiz, '/en/rota-inexistente')).toBe(false);
     } finally {
       fs.rmSync(raiz, { recursive: true, force: true });
     }
@@ -87,6 +91,8 @@ describe('vitePlugin404 — Tratamento de 404 com Filesystem Real (Zero Spies)',
       expect(normalizarRotaSubdiretorio(raiz, '/src/tema.js')).toBe('/src/tema.js');
       expect(normalizarRotaSubdiretorio(raiz, '/editor/desconhecido')).toBe('/editor/desconhecido');
       expect(normalizarRotaSubdiretorio(raiz, '/editor/beta', true)).toBe('/editor/beta/');
+      expect(normalizarRotaSubdiretorio(raiz, '/en/editor/beta')).toBe('/en/editor/beta/');
+      expect(normalizarRotaSubdiretorio(raiz, '/en')).toBe('/en/');
       expect(normalizarRotaSubdiretorio(raiz, '')).toBe('');
     } finally {
       fs.rmSync(raiz, { recursive: true, force: true });
@@ -184,6 +190,7 @@ describe('vitePlugin404 — Tratamento de 404 com Filesystem Real (Zero Spies)',
     const raiz = criarProjetoTemporario({
       'dist/index.html': '<html>Dist Inicio</html>',
       'dist/404.html': '<html>Preview 404</html>',
+      'dist/en/404.html': '<html>Preview 404 EN</html>',
       'dist/editor/beta/index.html': '<html>Dist Beta</html>',
     });
     try {
@@ -219,6 +226,17 @@ describe('vitePlugin404 — Tratamento de 404 com Filesystem Real (Zero Spies)',
       expect(resp404.res.statusCode).toBe(404);
       expect(resp404.cabecalhos['Content-Type']).toBe('text/html; charset=utf-8');
       expect(resp404.obterCorpo()).toBe('<html>Preview 404</html>');
+
+      const resp404En = criarRespostaHttpEmMemoria();
+      pos({ method: 'GET', url: '/en/inexistente', headers: { accept: 'text/html' } }, resp404En.res, () => {});
+      expect(resp404En.res.statusCode).toBe(404);
+      expect(resp404En.obterCorpo()).toBe('<html>Preview 404 EN</html>');
+
+      // Idioma sem dist/<lang>/404.html recorre ao dist/404.html raiz
+      const resp404Ja = criarRespostaHttpEmMemoria();
+      pos({ method: 'GET', url: '/ja/inexistente', headers: { accept: 'text/html' } }, resp404Ja.res, () => {});
+      expect(resp404Ja.res.statusCode).toBe(404);
+      expect(resp404Ja.obterCorpo()).toBe('<html>Preview 404</html>');
 
       const respVazio = criarRespostaHttpEmMemoria();
       let passouVazio = false;

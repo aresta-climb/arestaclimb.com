@@ -165,7 +165,7 @@ export function configurarCopiaAreaTransferencia(opcoes = {}) {
         const spanTexto = botao.querySelector('.btn-copy-text');
         if (spanTexto) {
           const textoOriginal = spanTexto.textContent;
-          spanTexto.textContent = '✓ Copiado!';
+          spanTexto.textContent = botao.getAttribute('data-msg-copiado') || '✓ Copiado!';
           botao.classList.add('copied');
 
           setTimeout(() => {

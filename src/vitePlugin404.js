@@ -1,5 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  CODIGO_IDIOMA_CANONICO,
+  extrairIdiomaDoCaminho,
+  prefixarRotaComIdioma,
+  removerPrefixoIdioma,
+} from './dicionariosI18n.js';
 
 function ehArquivoRegular(caminho) {
   return fs.existsSync(caminho) && fs.statSync(caminho).isFile();
@@ -7,7 +13,8 @@ function ehArquivoRegular(caminho) {
 
 /**
  * Verifica se a URL requisitada corresponde a um arquivo estático real,
- * uma página HTML MPA mapeada, um arquivo na pasta public ou recurso interno do Vite.
+ * uma página HTML MPA mapeada (inclusive sob prefixo `/<lang>/` em dev),
+ * um arquivo na pasta public ou recurso interno do Vite.
  *
  * @param {string} raiz
  * @param {string} urlRequisicao
@@ -16,7 +23,8 @@ function ehArquivoRegular(caminho) {
  */
 export function existeArquivoOuRota(raiz, urlRequisicao, ehPreview = false) {
   const pastaBase = ehPreview ? path.resolve(raiz, 'dist') : raiz;
-  const pathname = decodeURI(new URL(urlRequisicao, 'http://localhost').pathname);
+  const pathnameBruto = decodeURI(new URL(urlRequisicao, 'http://localhost').pathname);
+  const pathname = ehPreview ? pathnameBruto : removerPrefixoIdioma(pathnameBruto);
 
   if (
     !ehPreview &&
@@ -48,7 +56,8 @@ export function existeArquivoOuRota(raiz, urlRequisicao, ehPreview = false) {
 }
 
 /**
- * Normaliza URLs de subdiretórios que possuem index.html mas foram requisitadas sem barra final.
+ * Normaliza URLs de subdiretórios que possuem index.html (inclusive `/<lang>` e `/<lang>/editor/beta`)
+ * mas foram requisitadas sem barra final.
  *
  * @param {string} raiz
  * @param {string} urlRequisicao
@@ -61,7 +70,12 @@ export function normalizarRotaSubdiretorio(raiz, urlRequisicao, ehPreview = fals
 
   if (!pathname.endsWith('/') && !path.extname(pathname)) {
     const pastaBase = ehPreview ? path.resolve(raiz, 'dist') : raiz;
-    const caminhoRelativo = pathname.replace(/^\/+/, '');
+    const idioma = extrairIdiomaDoCaminho(pathname);
+    if (!ehPreview && idioma !== CODIGO_IDIOMA_CANONICO && pathname === `/${idioma}`) {
+      return `${pathname}/${urlObj.search}`;
+    }
+    const caminhoBase = ehPreview ? pathname : removerPrefixoIdioma(pathname);
+    const caminhoRelativo = caminhoBase.replace(/^\/+/, '');
     if (ehArquivoRegular(path.resolve(pastaBase, caminhoRelativo, 'index.html'))) {
       return `${pathname}/${urlObj.search}`;
     }
@@ -77,6 +91,17 @@ function deveInterceptar404(req, res) {
   const cabecalhoAccept = req.headers['accept'] || '';
   const extensao = path.extname(req.url || '');
   return cabecalhoAccept.includes('text/html') || !extensao;
+}
+
+function resolverCaminho404Preview(raiz, urlAtual) {
+  const idioma = extrairIdiomaDoCaminho(urlAtual);
+  if (idioma !== CODIGO_IDIOMA_CANONICO) {
+    const localizado = path.resolve(raiz, 'dist', idioma, '404.html');
+    if (fs.existsSync(localizado)) {
+      return localizado;
+    }
+  }
+  return path.resolve(raiz, 'dist', '404.html');
 }
 
 /**
@@ -107,8 +132,12 @@ export function plugin404(raiz = process.cwd()) {
               const caminho404 = path.resolve(raiz, '404.html');
               if (fs.existsSync(caminho404)) {
                 const conteudoHtml = fs.readFileSync(caminho404, 'utf-8');
+                const rota404Virtual = prefixarRotaComIdioma(
+                  '/404.html',
+                  extrairIdiomaDoCaminho(urlAtual),
+                );
                 const transformado = server.transformIndexHtml
-                  ? await server.transformIndexHtml(urlAtual, conteudoHtml)
+                  ? await server.transformIndexHtml(rota404Virtual, conteudoHtml, urlAtual)
                   : conteudoHtml;
 
                 res.statusCode = 404;
@@ -141,7 +170,7 @@ export function plugin404(raiz = process.cwd()) {
             }
 
             try {
-              const caminho404Dist = path.resolve(raiz, 'dist', '404.html');
+              const caminho404Dist = resolverCaminho404Preview(raiz, urlAtual);
               if (fs.existsSync(caminho404Dist)) {
                 res.statusCode = 404;
                 res.setHeader('Content-Type', 'text/html; charset=utf-8');

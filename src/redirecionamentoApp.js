@@ -1,5 +1,6 @@
 import './tema.js';
 import { registrarEvento } from './analiticosUmami.js';
+import { removerPrefixoIdiomaWeb } from './seletorIdioma.js';
 
 /**
  * Roteamento e Redirecionamento Inteligente para Download do Aplicativo Aresta Climb.
@@ -38,7 +39,8 @@ export function analisarDeepLink(pathname) {
     return null;
   }
 
-  const caminhoLimpo = pathname.replace(/^\/(app|download)/, '');
+  const semIdioma = removerPrefixoIdiomaWeb(pathname);
+  const caminhoLimpo = semIdioma.replace(/^\/(app|download)/, '');
   const match = caminhoLimpo.match(
     /^\/?(via|vias|setor|setores|croqui|croquis|pico|picos)\/([a-zA-Z0-9_-]+)/i,
   );
@@ -192,9 +194,16 @@ export function configurarPaginaApp(opcoes = {}) {
     const plataforma = detectarPlataforma(userAgent);
     if (plataforma !== 'desktop') {
       if (statusRedirecionamento) {
+        const nomeLoja = plataforma === 'ios' ? 'Apple App Store' : 'Google Play Store';
+        const modeloDeepLink =
+          statusRedirecionamento.getAttribute('data-msg-abrindo-deeplink') ||
+          'Abrindo {tipo} no aplicativo Aresta Climb...';
+        const modeloLoja =
+          statusRedirecionamento.getAttribute('data-msg-redirecionando-loja') ||
+          'Redirecionando para a {loja}...';
         statusRedirecionamento.textContent = deepLink
-          ? `Abrindo ${deepLink.tipo} no aplicativo Aresta Climb...`
-          : `Redirecionando para a ${plataforma === 'ios' ? 'Apple App Store' : 'Google Play Store'}...`;
+          ? modeloDeepLink.replace('{tipo}', deepLink.tipo)
+          : modeloLoja.replace('{loja}', nomeLoja);
       }
       executarRedirecionamento(userAgent, janela.location, { pathname, janela });
     }

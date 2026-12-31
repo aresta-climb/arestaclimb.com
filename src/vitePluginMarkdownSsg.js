@@ -1,10 +1,35 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderizarMarkdownSeguro } from './sanitizadorMarkdown.js';
+import { prefixarRotaComIdioma } from './dicionariosI18n.js';
 
 const REGEX_MAIN_DATA_DOC = /(<main\b[^>]*\bdata-doc=["']([^"']+)["'][^>]*)>/i;
 const REGEX_CONTAINER_LOADER =
   /(<div\s+id=["']markdown-container["'][^>]*>)\s*<div\s+class=["']loader["'][^>]*>[\s\S]*?<\/div>\s*(<\/div>)/i;
+const REGEX_ANCORA_PRIVACIDADE = /href=["']#privacy-policy["']/gi;
+
+/**
+ * Reescreve `href="#privacy-policy"` no HTML compilado de `termos-de-uso*.md`
+ * para a rota web localizada da Política de Privacidade correspondente, mantendo
+ * os arquivos `.md` de origem intactos para consumo pelos aplicativos móveis.
+ *
+ * @param {string} htmlCompilado
+ * @param {string} caminhoDoc
+ * @param {string} [codigoIdioma='pt']
+ * @returns {string}
+ */
+export function reescreverAncoraPrivacidadeWeb(htmlCompilado, caminhoDoc, codigoIdioma = 'pt') {
+  const nomeArquivo = path.basename(caminhoDoc);
+  if (nomeArquivo === 'termos-de-uso-fixalog.md') {
+    const destino = prefixarRotaComIdioma('/politica-de-privacidade-fixalog', codigoIdioma);
+    return htmlCompilado.replace(REGEX_ANCORA_PRIVACIDADE, `href="${destino}"`);
+  }
+  if (nomeArquivo === 'termos-de-uso.md') {
+    const destino = prefixarRotaComIdioma('/politica-de-privacidade', codigoIdioma);
+    return htmlCompilado.replace(REGEX_ANCORA_PRIVACIDADE, `href="${destino}"`);
+  }
+  return htmlCompilado;
+}
 
 /**
  * Injeta o HTML compilado a partir do arquivo Markdown referenciado em `data-doc`
@@ -37,7 +62,11 @@ export function injetarMarkdownPrerenderizado(conteudoHtml, diretorioPublico) {
   }
 
   const textoMarkdown = fs.readFileSync(caminhoArquivoMd, 'utf-8');
-  const htmlRenderizado = renderizarMarkdownSeguro(textoMarkdown).trim();
+  const htmlRenderizado = reescreverAncoraPrivacidadeWeb(
+    renderizarMarkdownSeguro(textoMarkdown).trim(),
+    atributoDataDoc,
+    'pt',
+  );
 
   return conteudoHtml
     .replace(REGEX_MAIN_DATA_DOC, '$1 data-prerenderizado="true">')

@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import { CATALOGO_IDIOMAS_OFICIAIS_ARESTA } from '../aresta_api/openapi/generated/ts/idiomas_oficiais.ts';
+import { prefixarRotaComIdioma } from './dicionariosI18n.js';
 
 /**
  * Extrai a URL canônica de um documento HTML caso a página seja pública e indexável.
@@ -22,33 +24,54 @@ export function extrairUrlCanonicaIndexavel(conteudoHtml) {
 }
 
 /**
- * Gera o documento XML completo no protocolo Sitemap 0.9 a partir de uma lista de arquivos HTML.
+ * Gera o documento XML completo no protocolo Sitemap 0.9 com extensão `xmlns:xhtml`
+ * listando todas as páginas públicas indexáveis nos 9 idiomas oficiais de `aresta_api`,
+ * com links alternativos cruzados (`hreflang`) e `x-default` apontando para `pt-BR`.
  *
  * @param {string[]} caminhosHtml - Lista de caminhos absolutos dos arquivos HTML de entrada.
- * @returns {string} Conteúdo XML formatado do sitemap.
+ * @returns {string} Conteúdo XML formatado do sitemap multilíngue.
  */
 export function gerarSitemapXml(caminhosHtml) {
-  const urlsUnicas = new Set();
+  const urlsBaseUnicas = new Set();
 
   for (const caminho of caminhosHtml) {
     const conteudoHtml = fs.readFileSync(caminho, 'utf-8');
     const urlCanonica = extrairUrlCanonicaIndexavel(conteudoHtml);
     if (urlCanonica) {
-      urlsUnicas.add(urlCanonica);
+      urlsBaseUnicas.add(urlCanonica);
     }
   }
 
-  const urlsOrdenadas = Array.from(urlsUnicas).sort();
-  const blocosUrl = urlsOrdenadas
-    .map((url) => `  <url>\n    <loc>${url}</loc>\n  </url>`)
-    .join('\n');
+  const urlsBaseOrdenadas = Array.from(urlsBaseUnicas).sort();
+  const blocosUrl = [];
+
+  for (const urlBase of urlsBaseOrdenadas) {
+    const urlObj = new URL(urlBase);
+    const origem = urlObj.origin;
+    const rotaBase = urlObj.pathname;
+
+    const linksAlternativos = [
+      ...CATALOGO_IDIOMAS_OFICIAIS_ARESTA.map((idioma) => {
+        const href = `${origem}${prefixarRotaComIdioma(rotaBase, idioma.codigo_base)}`;
+        return `    <xhtml:link rel="alternate" hreflang="${idioma.codigo_bcp47}" href="${href}"/>`;
+      }),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${origem}${rotaBase}"/>`,
+    ].join('\n');
+
+    for (const idioma of CATALOGO_IDIOMAS_OFICIAIS_ARESTA) {
+      const urlLocalizada = `${origem}${prefixarRotaComIdioma(rotaBase, idioma.codigo_base)}`;
+      blocosUrl.push(
+        `  <url>\n    <loc>${urlLocalizada}</loc>\n${linksAlternativos}\n  </url>`,
+      );
+    }
+  }
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    blocosUrl,
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    blocosUrl.join('\n'),
     '</urlset>',
-    ''
+    '',
   ].join('\n');
 }
 

@@ -8,14 +8,15 @@
         // Redirecionamento precoce no head para evitar flash visual se aberto sem parâmetros
         const params = new URLSearchParams(window.location.search);
         if ((!params.has('origem') && !params.has('thumbprint')) || params.get('origem') !== 'instalador') {
-          window.location.replace('/editor/beta');
+          const m = window.location.pathname.match(/^\/(en|es|fr|de|it|nl|ja|ar)(\/|$)/);
+          window.location.replace((m ? '/' + m[1] : '') + '/editor/beta/');
         }
       } catch (e) {}
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aresta Climb — Certificado Beta Instalado</title>
-    <meta name="description" content="Status da configuração do certificado digital do Editor Aresta Beta no Windows.">
+    <title data-i18n="certificado.meta.titulo">Aresta Climb — Certificado Beta Instalado</title>
+    <meta name="description" content="Status da configuração do certificado digital do Editor Aresta Beta no Windows." data-i18n-attr="content:certificado.meta.descricao">
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/assets/logo_app.png">
@@ -27,14 +28,14 @@
     <!-- Topbar -->
     <header class="topbar">
       <div class="topbar-content">
-        <a href="/" class="brand" aria-label="Aresta Climb - Início">
-          <img src="/assets/logo_app.png" alt="Aresta Logo" width="32" height="32" />
+        <a href="/" class="brand" aria-label="Aresta Climb - Início" data-i18n-attr="aria-label:comum.marca_aria">
+          <img src="/assets/logo_app.png" alt="Aresta Climb Logo" width="32" height="32" data-i18n-attr="alt:comum.logo_alt" />
           <span>ARESTA CLIMB</span>
           <span class="badge-beta">Beta</span>
         </a>
         <div class="topbar-actions">
-          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro">◐</button>
-          <a href="/editor/beta" class="btn-nav-back">Instruções do Beta</a>
+          <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" data-i18n-attr="aria-label:comum.alternar_tema_aria">◐</button>
+          <a href="/editor/beta/" class="btn-nav-back" data-i18n="certificado.nav_instrucoes">Instruções do Beta</a>
         </div>
       </div>
     </header>
@@ -42,8 +43,8 @@
     <main class="container">
       <!-- Estado de Carregamento Inicial -->
       <div id="loading-state" class="status-card">
-        <div class="status-title">Verificando certificado...</div>
-        <p class="status-desc">Aguarde enquanto confirmamos a instalação no seu sistema operacional.</p>
+        <div class="status-title" data-i18n="certificado.carregando_titulo">Verificando certificado...</div>
+        <p class="status-desc" data-i18n="certificado.carregando_desc">Aguarde enquanto confirmamos a instalação no seu sistema operacional.</p>
       </div>
 
       <!-- Estado de Sucesso (Validação Positiva) -->
@@ -51,19 +52,19 @@
         <div class="status-icon-wrap success">
           <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
         </div>
-        <h1 class="status-title">Certificado Instalado com Sucesso!</h1>
-        <p class="status-desc">
+        <h1 class="status-title" data-i18n="certificado.sucesso_titulo">Certificado Instalado com Sucesso!</h1>
+        <p class="status-desc" data-i18n="certificado.sucesso_desc">
           O ambiente do Windows foi configurado com sucesso. O certificado oficial de testes do Editor Aresta já está reconhecido pela sua máquina.
         </p>
 
-        <div class="info-notice" style="margin-top: 24px;">
+        <div class="info-notice" style="margin-top: 24px;" data-i18n-html="certificado.proximo_passo_html">
           <strong>Próximo Passo:</strong> Baixe o arquivo do instalador oficial do Windows abaixo. Ao abri-lo, o Windows App Installer iniciará a instalação. As futuras versões serão atualizadas de forma 100% automática.
         </div>
 
         <div style="margin-top: 24px;">
           <a id="btn-instalar-appinstaller" href="https://serving.arestaclimb.com/editor-beta/EditorArestaBeta.appinstaller" rel="nofollow" download class="btn-beta-primary" style="width: 100%;">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Baixar e Instalar Editor Aresta Beta
+            <span data-i18n="beta.p2_btn">Baixar e Instalar Editor Aresta Beta</span>
           </a>
         </div>
       </div>
@@ -73,22 +74,22 @@
         <div class="status-icon-wrap error">
           <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
         </div>
-        <h1 class="status-title">Certificado Não Reconhecido</h1>
-        <p class="status-desc">
+        <h1 class="status-title" data-i18n="certificado.erro_titulo">Certificado Não Reconhecido</h1>
+        <p class="status-desc" data-i18n="certificado.erro_desc">
           A assinatura do certificado instalado não corresponde à chave oficial autorizada para o Canal Beta do Editor Aresta.
         </p>
 
         <div class="thumbprint-box">
-          <strong>Impressão Digital Detectada:</strong><br>
-          <code id="error-thumbprint-display" class="mono"></code>
+          <strong data-i18n="certificado.impressao_rotulo">Impressão Digital Detectada:</strong><br>
+          <code id="error-thumbprint-display" class="mono" dir="ltr" data-msg-sem-thumbprint="(nenhuma impressão digital fornecida)" data-i18n-attr="data-msg-sem-thumbprint:certificado.sem_thumbprint"></code>
         </div>
 
-        <p class="status-desc" style="font-size: 0.95rem;">
-          Recomendamos baixar o script atualizado na página de instruções do Beta. Se o problema persistir, entre em contato através de <a href="mailto:contato@arestaclimb.com" style="color: var(--beta-blue); text-decoration: underline;">contato@arestaclimb.com</a>.
+        <p class="status-desc" style="font-size: 0.95rem;" data-i18n-html="certificado.erro_ajuda_html">
+          Recomendamos baixar o script atualizado na página de instruções do Beta. Se o problema persistir, entre em contato através de <a href="mailto:contato@arestaclimb.com" class="link-beta-email">contato@arestaclimb.com</a>.
         </p>
 
         <div style="margin-top: 24px;">
-          <a id="btn-voltar-instrucoes" href="/editor/beta" class="btn-beta-secondary" style="width: 100%;">
+          <a id="btn-voltar-instrucoes" href="/editor/beta" class="btn-beta-secondary" style="width: 100%;" data-i18n="certificado.voltar_instrucoes">
             Voltar para Instruções de Instalação
           </a>
         </div>
@@ -102,7 +103,7 @@
           <a href="https://apps.apple.com/app/id6776467893" target="_blank" rel="noopener" style="margin: 0 10px;">App Store (iOS)</a> &middot;
           <a href="https://play.google.com/store/apps/details?id=app.escalada.croquis" target="_blank" rel="noopener" style="margin: 0 10px;">Google Play (Android)</a>
         </p>
-        <p>&copy; 2026 Aresta Climb. Todos os direitos reservados. &middot; <a href="/contato" style="text-decoration: underline;">Contato & Suporte</a></p>
+        <p><span data-i18n="comum.rodape_direitos_reservados">© 2026 Aresta Climb. Todos os direitos reservados.</span> &middot; <a href="/contato" style="text-decoration: underline;" data-i18n="comum.contato_suporte">Contato & Suporte</a></p>
       </div>
     </footer>
 

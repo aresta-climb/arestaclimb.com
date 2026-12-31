@@ -78,5 +78,30 @@ describe('renderizadorMarkdown.js — Carregamento e Renderização Real com Mar
 
     expect(container.innerHTML).toContain('Erro de conexão ao tentar carregar o documento.');
     expect(fetchFake.requisicoes).toHaveLength(2);
+
+    // Respeita mensagens traduzidas via data-msg-erro-http e data-msg-erro-conexao
+    container.setAttribute('data-msg-erro-http', 'Document load error: {status}');
+    container.setAttribute('data-msg-erro-conexao', 'Network error loading document.');
+    fetchFake.registrarRota('/docs/falha-en.md', { status: 500, statusText: 'Server Error' });
+    await carregarERenderizarMarkdown('/docs/falha-en.md', container, {
+      fetchImpl: fetchFake.fetch,
+      opcoesSentry: {
+        dsn: 'https://pub@o1.ingest.sentry.io/99',
+        estaOnline: true,
+        fetchImpl: fetchFake.fetch,
+      },
+    });
+    expect(container.textContent).toContain('Document load error: Server Error');
+
+    fetchFake.registrarErroRede('/docs/offline-en.md', new Error('Offline'));
+    await carregarERenderizarMarkdown('/docs/offline-en.md', container, {
+      fetchImpl: fetchFake.fetch,
+      opcoesSentry: {
+        dsn: 'https://pub@o1.ingest.sentry.io/99',
+        estaOnline: true,
+        fetchImpl: fetchFake.fetch,
+      },
+    });
+    expect(container.textContent).toContain('Network error loading document.');
   });
 });

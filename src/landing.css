@@ -1,3 +1,5 @@
+@import './i18nEstilos.css';
+
 /* ==========================================================================
    Aresta Climb — Landing Page Design System & Stylesheet
    Paleta: Arenito mineral, Terracota queimada, Sálvia de montanha, Obsidian escuro.
@@ -138,8 +140,8 @@ img {
 .navlinks {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.15vw, 18px);
-  font-size: 0.85rem;
+  gap: clamp(8px, 1vw, 15px);
+  font-size: 0.83rem;
   font-weight: 550;
   color: var(--muted);
 }

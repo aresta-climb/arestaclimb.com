@@ -121,6 +121,25 @@ describe('redirecionamentoApp.js — Detecção de Plataforma e Redirecionamento
       { nome: 'deep-link-redirect', dados: { plataforma: 'ios', tipo: 'via', id: 'diedro-pacoca' } },
     ]);
 
+    const statusEl = document.getElementById('redirect-status');
+    statusEl.setAttribute('data-msg-abrindo-deeplink', 'Opening {tipo} in Aresta Climb...');
+    statusEl.setAttribute('data-msg-redirecionando-loja', 'Redirecting to {loja}...');
+    const navEnLoja = criarNavegacaoFake({ href: 'https://arestaclimb.com/en/app' });
+    configurarPaginaApp({
+      userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)',
+      pathname: '/en/app',
+      janela: { ...navEnLoja.janela, umami: umamiFake.umami },
+    });
+    expect(statusEl.textContent).toBe('Redirecting to Apple App Store...');
+
+    const navEnDeep = criarNavegacaoFake({ href: 'https://arestaclimb.com/en/app/via/diedro' });
+    configurarPaginaApp({
+      userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0)',
+      pathname: '/en/app/via/diedro',
+      janela: { ...navEnDeep.janela, umami: umamiFake.umami },
+    });
+    expect(statusEl.textContent).toBe('Opening via in Aresta Climb...');
+
     document.body.innerHTML = '<div>Sem elementos</div>';
     configurarPaginaApp({ userAgent: 'Mozilla/5.0 (Linux; Android 14)', janela: navAndroid.janela });
     configurarPaginaApp();
@@ -172,6 +191,14 @@ describe('redirecionamentoApp.js — Detecção de Plataforma e Redirecionamento
       'aresta://setor/falesia-dos-olhos',
     );
     expect(analisarDeepLink('/download/croqui/croqui-123').uri).toBe('aresta://croqui/croqui-123');
+    expect(analisarDeepLink('/en/app/via/pedra-do-bau')).toEqual({
+      tipo: 'via',
+      id: 'pedra-do-bau',
+      uri: 'aresta://via/pedra-do-bau',
+    });
+    expect(analisarDeepLink('/ja/setor/falesia-dos-olhos').uri).toBe(
+      'aresta://setor/falesia-dos-olhos',
+    );
     expect(analisarDeepLink('/')).toBeNull();
     expect(analisarDeepLink(null)).toBeNull();
 

@@ -10,7 +10,7 @@ import { IDIOMAS_OFICIAIS_ARESTA } from '../aresta_api/openapi/generated/ts/idio
  */
 function removerSecaoServicosTerceiros(conteudo) {
   const cabecalhoTerceiros =
-    /^(?:\d+\.\s+)?(?:Compartilhamento e\s+)?(?:Serviços de Terceiros|Third-Party Services|Servicios de Terceros|Services Tiers|Drittanbieterdienste|Servizi di Terze Parti|Diensten van Derden|خدمات الطرف الثالث|第三者サービス)$/i;
+    /^(?:\d+\.\s+)?(?:(?:Compartilhamento e|Sharing and|Compartición y|Partage et|Weitergabe und|Condivisione e|Delen en|共有および|المشاركة و)\s*)?(?:Serviços de Terceiros|Third-Party Services|Servicios de Terceros|Services Tiers|Drittanbieterdienste|Servizi di Terze Parti|Diensten van Derden|خدمات الطرف الثالث|第三者サービス)$/i;
 
   return conteudo
     .split(/\r?\n(?=##\s+)/)
@@ -142,6 +142,9 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     'public/docs/politica-de-privacidade-editor.md',
     'public/docs/politica-de-privacidade-fixalog.md',
     ...politicasArestaLocalizadas,
+    ...IDIOMAS_TRADUZIDOS_ARESTA.map(
+      (locale) => `public/docs/${locale}/politica-de-privacidade-editor.md`,
+    ),
     ...IDIOMAS_TRADUZIDOS_ARESTA.map(
       (locale) => `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
     ),
@@ -469,13 +472,20 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       caminho: `public/docs/${locale}/politica-de-privacidade-fixalog.md`,
     })),
   ];
+  const politicasEditorTodas = [
+    { locale: 'pt', caminho: 'public/docs/politica-de-privacidade-editor.md' },
+    ...IDIOMAS_TRADUZIDOS_ARESTA.map((locale) => ({
+      locale,
+      caminho: `public/docs/${locale}/politica-de-privacidade-editor.md`,
+    })),
+  ];
   const politicasComLocale = [
     ...politicasArestaTodas,
     ...politicasFixalogTodas,
-    { locale: 'pt', caminho: 'public/docs/politica-de-privacidade-editor.md' },
+    ...politicasEditorTodas,
   ];
 
-  it('todas as 19 políticas de privacidade (incluindo raízes pt-BR) devem registrar vigência de 24 de Dezembro de 2026 sem datas antigas', () => {
+  it('todas as 27 políticas de privacidade (Aresta, Fixalog e Editor nos 9 idiomas) devem registrar vigência de 24 de Dezembro de 2026 sem datas antigas', () => {
     for (const { caminho } of politicasComLocale) {
       const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
       expect(
@@ -553,20 +563,108 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
       ).toBe(true);
     }
 
-    const caminhoEditor = 'public/docs/politica-de-privacidade-editor.md';
-    const conteudoEditor = normalizarEol(fs.readFileSync(path.resolve(caminhoEditor), 'utf8'));
-    expect(conteudoEditor, `${caminhoEditor} deve conter contato@arestaclimb.com`).toContain('contato@arestaclimb.com');
-    expect(conteudoEditor, `${caminhoEditor} deve mencionar ODbL 1.0`).toContain('ODbL 1.0');
-    expect(conteudoEditor, `${caminhoEditor} deve mencionar MPL 2.0`).toMatch(/MPL\s+2\.0/);
-    for (const url of urlsTerceirosEditor) {
-      expect(conteudoEditor, `${caminhoEditor} deve listar ${url}`).toContain(url);
+    const totalSecoesEditor = (
+      normalizarEol(
+        fs.readFileSync(path.resolve('public/docs/politica-de-privacidade-editor.md'), 'utf8'),
+      ).match(/^##\s+/gm) || []
+    ).length;
+
+    for (const { locale, caminho: caminhoEditor } of politicasEditorTodas) {
+      const conteudoEditor = normalizarEol(fs.readFileSync(path.resolve(caminhoEditor), 'utf8'));
+      const secoes = (conteudoEditor.match(/^##\s+/gm) || []).length;
+      expect(secoes, `${caminhoEditor} deve possuir exatamente ${totalSecoesEditor} seções (##)`).toBe(totalSecoesEditor);
+      expect(conteudoEditor, `${caminhoEditor} deve conter contato@arestaclimb.com`).toContain('contato@arestaclimb.com');
+      expect(conteudoEditor, `${caminhoEditor} deve mencionar ODbL 1.0`).toContain('ODbL 1.0');
+      expect(conteudoEditor, `${caminhoEditor} deve mencionar MPL 2.0`).toMatch(/MPL\s+2\.0/);
+      if (locale !== 'pt') {
+        expect(
+          conteudoEditor,
+          `${caminhoEditor} deve conter o aviso de prevalência da versão original em pt-BR`,
+        ).toContain(AVISOS_PREVALENCIA_PT_BR[locale]);
+      }
+      for (const url of urlsTerceirosEditor) {
+        expect(conteudoEditor, `${caminhoEditor} deve listar ${url}`).toContain(url);
+      }
+      expect(
+        /https:\/\/docs\.github\.com\/[a-z]{2}\/site-policy\/privacy-policies\/github-general-privacy-statement/.test(
+          conteudoEditor,
+        ),
+        `${caminhoEditor} deve listar a política de privacidade oficial do GitHub`,
+      ).toBe(true);
     }
-    expect(
-      /https:\/\/docs\.github\.com\/[a-z]{2}\/site-policy\/privacy-policies\/github-general-privacy-statement/.test(
-        conteudoEditor,
-      ),
-      `${caminhoEditor} deve listar a política de privacidade oficial do GitHub`,
-    ).toBe(true);
+  });
+
+  it('todas as 8 traduções monolíngues de privacidade-contribuidores.md devem conter aviso de prevalência, 5 cláusulas, contato oficial e zero jargão proibido ou Supabase', () => {
+    for (const locale of IDIOMAS_TRADUZIDOS_ARESTA) {
+      const caminho = `public/docs/${locale}/privacidade-contribuidores.md`;
+      expect(fs.existsSync(path.resolve(caminho)), `Arquivo ausente: ${caminho}`).toBe(true);
+      const conteudo = normalizarEol(fs.readFileSync(path.resolve(caminho), 'utf8'));
+      expect(conteudo, `${caminho} deve conter o aviso de prevalência pt-BR`).toContain(
+        AVISOS_PREVALENCIA_PT_BR[locale],
+      );
+      expect(conteudo, `${caminho} deve conter contato@arestaclimb.com`).toContain(
+        'contato@arestaclimb.com',
+      );
+      expect(/\bsupabase\b/i.test(conteudo), `${caminho} não deve mencionar Supabase`).toBe(false);
+      for (const { descricao, regex } of padroesTecnicosProibidos) {
+        expect(regex.test(conteudo), `${caminho} não deve conter ${descricao}`).toBe(false);
+      }
+      for (const numero of ['1.', '2.', '3.', '4.', '5.']) {
+        expect(conteudo, `${caminho} deve conter a cláusula ### ${numero}`).toContain(
+          `### ${numero}`,
+        );
+      }
+    }
+  });
+
+  it('todos os 8 documentos Markdown da raiz devem possuir paridade 1:1 nas 8 subpastas traduzidas (72 arquivos ao todo) preservando links e licenças obrigatórios', () => {
+    const arquivosRaiz = [
+      'contato.md',
+      'contribuir.md',
+      'politica-de-privacidade.md',
+      'politica-de-privacidade-editor.md',
+      'politica-de-privacidade-fixalog.md',
+      'privacidade-contribuidores.md',
+      'termos-de-uso.md',
+      'termos-de-uso-fixalog.md',
+    ];
+
+    for (const locale of IDIOMAS_TRADUZIDOS_ARESTA) {
+      for (const arquivo of arquivosRaiz) {
+        const caminho = `public/docs/${locale}/${arquivo}`;
+        expect(fs.existsSync(path.resolve(caminho)), `Arquivo ausente: ${caminho}`).toBe(true);
+      }
+
+      const contato = normalizarEol(
+        fs.readFileSync(path.resolve(`public/docs/${locale}/contato.md`), 'utf8'),
+      );
+      expect(contato).toContain('mailto:contato@arestaclimb.com');
+      expect(contato).toContain('https://chat.whatsapp.com/JmxWeLSmGTT66AREtrKyjA');
+      expect(contato).toContain('/termos-de-uso');
+      expect(contato).toContain('/politica-de-privacidade');
+
+      const contribuir = normalizarEol(
+        fs.readFileSync(path.resolve(`public/docs/${locale}/contribuir.md`), 'utf8'),
+      );
+      expect(contribuir).toContain('/editor');
+      expect(contribuir).toContain('ODbL 1.0');
+      expect(contribuir).toContain('MPL 2.0');
+      expect(contribuir).toContain('https://dinamico.arestaclimb.com/LICENCA.txt');
+      expect(contribuir).toContain(
+        'https://github.com/aresta-climb/aresta_db/blob/main/LICENCAS_RESUMO.md',
+      );
+      for (const fonte of [
+        'ECMWF/Open-Meteo',
+        'MET Norway',
+        'CEMADEN',
+        'INMET',
+        'RainViewer',
+        'NASA FIRMS/INPE',
+        'Google DeepMind PARDIG',
+      ]) {
+        expect(contribuir, `${locale}/contribuir.md deve citar ${fonte}`).toContain(fonte);
+      }
+    }
   });
 
   it('nenhuma das 9 políticas do Aresta Climb deve manter a frase legada contraditória sobre contribuições desidentificadas no acervo', () => {
