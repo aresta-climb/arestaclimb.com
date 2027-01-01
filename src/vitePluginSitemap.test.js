@@ -51,7 +51,7 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
   });
 
   describe('gerarSitemapXml', () => {
-    it('deve gerar XML válido no protocolo Sitemap 0.9 com xmlns:xhtml, 108 URLs (12 rotas × 9 idiomas) + x-default e ignorar as 4 páginas noindex', () => {
+    it('deve gerar XML válido no protocolo Sitemap 0.9 com xmlns:xhtml, 117 URLs (13 rotas × 9 idiomas) + x-default e ignorar as 4 páginas noindex', () => {
       const todosOsArquivosHtml = [
         path.resolve('index.html'),
         path.resolve('termos-de-uso.html'),
@@ -60,6 +60,7 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
         path.resolve('privacidade-contribuidores.html'),
         path.resolve('contato.html'),
         path.resolve('contribuir.html'),
+        path.resolve('excluir-conta.html'),
         path.resolve('app.html'),
         path.resolve('download.html'),
         path.resolve('editor.html'),
@@ -87,6 +88,9 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
         'https://arestaclimb.com/en/app',
         'https://arestaclimb.com/contato',
         'https://arestaclimb.com/contribuir',
+        'https://arestaclimb.com/excluir-conta',
+        'https://arestaclimb.com/en/excluir-conta',
+        'https://arestaclimb.com/ar/excluir-conta',
         'https://arestaclimb.com/editor',
         'https://arestaclimb.com/editor/beta/',
         'https://arestaclimb.com/ar/editor/beta/',
@@ -104,7 +108,7 @@ describe('vitePluginSitemap — Geração Automatizada de Sitemap XML', () => {
       }
 
       const ocorrenciasLoc = xml.match(/<loc>/g) || [];
-      expect(ocorrenciasLoc).toHaveLength(108);
+      expect(ocorrenciasLoc).toHaveLength(117);
       expect(xml).toContain(
         '<xhtml:link rel="alternate" hreflang="x-default" href="https://arestaclimb.com/"/>',
       );

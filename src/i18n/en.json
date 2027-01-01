@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "Privacy (Contributors)",
   "index.rodape.termos_fixalog": "Terms (Fixalog)",
   "index.rodape.priv_fixalog": "Privacy (Fixalog)",
+  "index.rodape.excluir_conta": "Delete Account",
   "index.rodape.col_projeto": "Project",
   "index.rodape.org_github": "GitHub Organization",
   "index.rodape.repo_app": "aresta_app (Mobile)",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — Terms of Use (Fixalog)",
   "docs.termos_fixalog.descricao": "Terms of use and technical guidelines for auditing and cataloging fixed protection with Fixalog.",
   "docs.priv_fixalog.titulo": "Aresta Climb — Privacy Policy (Fixalog)",
-  "docs.priv_fixalog.descricao": "Fixalog privacy policy: fixed-gear auditing, data sovereignty, and offline-first architecture."
+  "docs.priv_fixalog.descricao": "Fixalog privacy policy: fixed-gear auditing, data sovereignty, and offline-first architecture.",
+  "docs.excluir_conta.titulo": "Aresta Climb — Delete Account",
+  "docs.excluir_conta.descricao": "How to request permanent deletion of your Aresta Climb account and data, the 7-day grace period, and what gets removed."
 }

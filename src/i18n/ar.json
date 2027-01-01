@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "الخصوصية (المساهمون)",
   "index.rodape.termos_fixalog": "الشروط (Fixalog)",
   "index.rodape.priv_fixalog": "الخصوصية (Fixalog)",
+  "index.rodape.excluir_conta": "حذف الحساب",
   "index.rodape.col_projeto": "المشروع",
   "index.rodape.org_github": "المنظمة على GitHub",
   "index.rodape.repo_app": "aresta_app (الهاتف)",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — شروط الاستخدام (Fixalog)",
   "docs.termos_fixalog.descricao": "شروط الاستخدام والإرشادات الفنية لتدقيق وفهرسة نقاط التثبيت الثابتة باستخدام Fixalog.",
   "docs.priv_fixalog.titulo": "Aresta Climb — سياسة الخصوصية (Fixalog)",
-  "docs.priv_fixalog.descricao": "سياسة الخصوصية لتطبيق Fixalog: تدقيق نقاط التثبيت، وسيادة البيانات، والبنية العاملة دون إنترنت أولًا."
+  "docs.priv_fixalog.descricao": "سياسة الخصوصية لتطبيق Fixalog: تدقيق نقاط التثبيت، وسيادة البيانات، والبنية العاملة دون إنترنت أولًا.",
+  "docs.excluir_conta.titulo": "Aresta Climb — حذف الحساب",
+  "docs.excluir_conta.descricao": "كيفية طلب الحذف النهائي لحسابك وبياناتك في Aresta Climb، وفترة السماح البالغة 7 أيام، والبيانات التي تتم إزالتها."
 }

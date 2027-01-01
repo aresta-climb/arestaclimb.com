@@ -32,7 +32,8 @@ function criarDicionariosTeste() {
 
 describe('tradutorHtmlSsg — Transformação HTML SSG nos 9 idiomas', () => {
   it('mapeia nomes de arquivos para rotas limpas e filtra corretamente links que devem receber prefixo', () => {
-    expect(PAGINAS_PUBLICAS_LOCALIZADAS.size).toBe(14);
+    expect(PAGINAS_PUBLICAS_LOCALIZADAS.size).toBe(15);
+    expect(PAGINAS_PUBLICAS_LOCALIZADAS.has('excluir-conta.html')).toBe(true);
     expect(obterRotaLimpaPorArquivo('index.html')).toBe('/');
     expect(obterRotaLimpaPorArquivo('editor/beta/index.html')).toBe('/editor/beta/');
     expect(obterRotaLimpaPorArquivo('termos-de-uso.html')).toBe('/termos-de-uso');

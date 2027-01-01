@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "Privacy (Collaboratori)",
   "index.rodape.termos_fixalog": "Termini (Fixalog)",
   "index.rodape.priv_fixalog": "Privacy (Fixalog)",
+  "index.rodape.excluir_conta": "Elimina Account",
   "index.rodape.col_projeto": "Progetto",
   "index.rodape.org_github": "Organizzazione su GitHub",
   "index.rodape.repo_app": "aresta_app (Mobile)",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — Termini di Utilizzo (Fixalog)",
   "docs.termos_fixalog.descricao": "Termini di utilizzo e linee guida tecniche per audit e catalogazione delle protezioni fisse con Fixalog.",
   "docs.priv_fixalog.titulo": "Aresta Climb — Informativa sulla Privacy (Fixalog)",
-  "docs.priv_fixalog.descricao": "Informativa sulla privacy di Fixalog: audit delle protezioni, sovranità dei dati e architettura offline-first."
+  "docs.priv_fixalog.descricao": "Informativa sulla privacy di Fixalog: audit delle protezioni, sovranità dei dati e architettura offline-first.",
+  "docs.excluir_conta.titulo": "Aresta Climb — Elimina Account",
+  "docs.excluir_conta.descricao": "Come richiedere l'eliminazione definitiva del tuo account e dei tuoi dati su Aresta Climb, periodo di grazia di 7 giorni e dati rimossi."
 }

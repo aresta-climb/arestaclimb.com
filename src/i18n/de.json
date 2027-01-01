@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "Datenschutz (Mitwirkende)",
   "index.rodape.termos_fixalog": "Nutzungsbedingungen (Fixalog)",
   "index.rodape.priv_fixalog": "Datenschutz (Fixalog)",
+  "index.rodape.excluir_conta": "Konto löschen",
   "index.rodape.col_projeto": "Projekt",
   "index.rodape.org_github": "Organisation auf GitHub",
   "index.rodape.repo_app": "aresta_app (Mobile)",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — Nutzungsbedingungen (Fixalog)",
   "docs.termos_fixalog.descricao": "Nutzungsbedingungen und technische Richtlinien zur Prüfung und Katalogisierung fester Sicherungspunkte mit Fixalog.",
   "docs.priv_fixalog.titulo": "Aresta Climb — Datenschutzerklärung (Fixalog)",
-  "docs.priv_fixalog.descricao": "Datenschutzerklärung von Fixalog: Sicherungsprüfung, Datensouveränität und Offline-first-Architektur."
+  "docs.priv_fixalog.descricao": "Datenschutzerklärung von Fixalog: Sicherungsprüfung, Datensouveränität und Offline-first-Architektur.",
+  "docs.excluir_conta.titulo": "Aresta Climb — Konto löschen",
+  "docs.excluir_conta.descricao": "Wie du die endgültige Löschung deines Aresta Climb-Kontos und deiner Daten beantragst, 7-tägige Widerrufsfrist und Umfang der Löschung."
 }

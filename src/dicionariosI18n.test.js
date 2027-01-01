@@ -107,7 +107,7 @@ describe('dicionariosI18n — Catálogo canônico e paridade dos 9 idiomas', () 
     }
   });
 
-  it('valida paridade 100% dos 9 dicionários reais em src/i18n/ contra todas as 14 páginas HTML públicas', () => {
+  it('valida paridade 100% dos 9 dicionários reais em src/i18n/ contra todas as 15 páginas HTML públicas', () => {
     const dicionariosReais = carregarDicionariosI18n();
     const chavesUsadas = new Set([
       'seletor.aria_rotulo',

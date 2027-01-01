@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "Confidentialité (Contributeurs)",
   "index.rodape.termos_fixalog": "Conditions (Fixalog)",
   "index.rodape.priv_fixalog": "Confidentialité (Fixalog)",
+  "index.rodape.excluir_conta": "Supprimer le Compte",
   "index.rodape.col_projeto": "Projet",
   "index.rodape.org_github": "Organisation sur GitHub",
   "index.rodape.repo_app": "aresta_app (Mobile)",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — Conditions d'Utilisation (Fixalog)",
   "docs.termos_fixalog.descricao": "Conditions d'utilisation et lignes directrices techniques pour l'audit et le catalogage des ancrages fixes avec Fixalog.",
   "docs.priv_fixalog.titulo": "Aresta Climb — Politique de Confidentialité (Fixalog)",
-  "docs.priv_fixalog.descricao": "Politique de confidentialité de Fixalog : audit des ancrages, souveraineté des données et architecture offline-first."
+  "docs.priv_fixalog.descricao": "Politique de confidentialité de Fixalog : audit des ancrages, souveraineté des données et architecture offline-first.",
+  "docs.excluir_conta.titulo": "Aresta Climb — Supprimer le Compte",
+  "docs.excluir_conta.descricao": "Comment demander la suppression définitive de votre compte et de vos données sur Aresta Climb, délai de grâce de 7 jours et données supprimées."
 }
