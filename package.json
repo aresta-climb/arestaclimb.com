@@ -19,7 +19,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@sentry/vite-plugin": "^11.29.0",
-    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/core": "^10.3.0",
     "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
