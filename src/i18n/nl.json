@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "Privacy (Bijdragers)",
   "index.rodape.termos_fixalog": "Voorwaarden (Fixalog)",
   "index.rodape.priv_fixalog": "Privacy (Fixalog)",
+  "index.rodape.excluir_conta": "Account verwijderen",
   "index.rodape.col_projeto": "Project",
   "index.rodape.org_github": "Organisatie op GitHub",
   "index.rodape.repo_app": "aresta_app (Mobiel)",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — Gebruiksvoorwaarden (Fixalog)",
   "docs.termos_fixalog.descricao": "Gebruiksvoorwaarden en technische richtlijnen voor het auditen en catalogiseren van vaste zekeringen met Fixalog.",
   "docs.priv_fixalog.titulo": "Aresta Climb — Privacybeleid (Fixalog)",
-  "docs.priv_fixalog.descricao": "Privacybeleid van Fixalog: audit van zekeringen, gegevenssoevereiniteit en offline-first architectuur."
+  "docs.priv_fixalog.descricao": "Privacybeleid van Fixalog: audit van zekeringen, gegevenssoevereiniteit en offline-first architectuur.",
+  "docs.excluir_conta.titulo": "Aresta Climb — Account verwijderen",
+  "docs.excluir_conta.descricao": "Hoe je definitieve verwijdering van je Aresta Climb-account en gegevens aanvraagt, de bedenktijd van 7 dagen en wat wordt verwijderd."
 }

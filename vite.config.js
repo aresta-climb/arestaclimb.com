@@ -34,6 +34,7 @@ export default defineConfig({
         privacidadeContribuidores: resolve(__dirname, 'privacidade-contribuidores.html'),
         contato: resolve(__dirname, 'contato.html'),
         contribuir: resolve(__dirname, 'contribuir.html'),
+        excluirConta: resolve(__dirname, 'excluir-conta.html'),
         app: resolve(__dirname, 'app.html'),
         download: resolve(__dirname, 'download.html'),
         editor: resolve(__dirname, 'editor.html'),

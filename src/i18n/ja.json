@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "プライバシーポリシー（貢献者）",
   "index.rodape.termos_fixalog": "利用規約（Fixalog）",
   "index.rodape.priv_fixalog": "プライバシーポリシー（Fixalog）",
+  "index.rodape.excluir_conta": "アカウント削除",
   "index.rodape.col_projeto": "プロジェクト",
   "index.rodape.org_github": "GitHub オーガニゼーション",
   "index.rodape.repo_app": "aresta_app（モバイル）",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — 利用規約（Fixalog）",
   "docs.termos_fixalog.descricao": "Fixalog による固定支点の監査および記録に関する利用規約と技術ガイドライン。",
   "docs.priv_fixalog.titulo": "Aresta Climb — プライバシーポリシー（Fixalog）",
-  "docs.priv_fixalog.descricao": "Fixalog のプライバシーポリシー：固定支点監査、データ主権、オフラインファースト設計について。"
+  "docs.priv_fixalog.descricao": "Fixalog のプライバシーポリシー：固定支点監査、データ主権、オフラインファースト設計について。",
+  "docs.excluir_conta.titulo": "Aresta Climb — アカウント削除",
+  "docs.excluir_conta.descricao": "Aresta Climb アカウントおよびデータの完全削除を申請する方法、7日間の猶予期間、削除対象の詳細をご案内します。"
 }

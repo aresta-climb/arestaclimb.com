@@ -81,6 +81,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
       'politica-de-privacidade-editor.html',
       'privacidade-contribuidores.html',
       'contato.html',
+      'excluir-conta.html',
       'termos-de-uso-fixalog.html',
       'politica-de-privacidade-fixalog.html',
       'contribuir.html',
@@ -135,6 +136,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
 
     expect(configContent).toContain('termosDeUsoFixalog:');
     expect(configContent).toContain('politicaDePrivacidadeFixalog:');
+    expect(configContent).toContain('excluirConta:');
     expect(configContent).toContain('contribuir:');
     expect(configContent).toContain('comunidade:');
     expect(configContent).toContain('notFound:');
@@ -155,6 +157,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
       'politica-de-privacidade-editor.html',
       'privacidade-contribuidores.html',
       'contato.html',
+      'excluir-conta.html',
       'termos-de-uso-fixalog.html',
       'politica-de-privacidade-fixalog.html',
       'contribuir.html',
@@ -189,7 +192,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(contatoMd).not.toContain('Ip28rjQj4YbHgPgtN5Arcv');
   });
 
-  it('todas as 12 páginas públicas indexáveis devem declarar <link rel="canonical"> exato sem www e sem noindex', () => {
+  it('todas as 13 páginas públicas indexáveis devem declarar <link rel="canonical"> exato sem www e sem noindex', () => {
     const paginasIndexaveis = [
       { arquivo: 'index.html', urlCanonica: 'https://arestaclimb.com/' },
       { arquivo: 'app.html', urlCanonica: 'https://arestaclimb.com/app' },
@@ -197,6 +200,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
       { arquivo: 'editor/beta/index.html', urlCanonica: 'https://arestaclimb.com/editor/beta/' },
       { arquivo: 'contato.html', urlCanonica: 'https://arestaclimb.com/contato' },
       { arquivo: 'contribuir.html', urlCanonica: 'https://arestaclimb.com/contribuir' },
+      { arquivo: 'excluir-conta.html', urlCanonica: 'https://arestaclimb.com/excluir-conta' },
       { arquivo: 'termos-de-uso.html', urlCanonica: 'https://arestaclimb.com/termos-de-uso' },
       { arquivo: 'politica-de-privacidade.html', urlCanonica: 'https://arestaclimb.com/politica-de-privacidade' },
       { arquivo: 'politica-de-privacidade-editor.html', urlCanonica: 'https://arestaclimb.com/politica-de-privacidade-editor' },
@@ -244,11 +248,12 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     }
   });
 
-  it('o rodapé institucional de index.html deve conter links diretos para /editor/beta/, /privacidade-contribuidores, /contato e badge do Sentry', () => {
+  it('o rodapé institucional de index.html deve conter links diretos para /editor/beta/, /privacidade-contribuidores, /excluir-conta, /contato e badge do Sentry', () => {
     const html = fs.readFileSync('index.html', 'utf8');
 
     expect(html).toContain('href="/editor/beta/"');
     expect(html).toContain('href="/privacidade-contribuidores"');
+    expect(html).toContain('href="/excluir-conta"');
     expect(html).toContain('href="/contato"');
 
     const idxFooter = html.indexOf('<footer class="site-footer">');
@@ -317,7 +322,8 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
       'privacidade-contribuidores.html',
       'termos-de-uso-fixalog.html',
       'politica-de-privacidade-fixalog.html',
-      'contribuir.html'
+      'contribuir.html',
+      'excluir-conta.html'
     ];
 
     for (const arquivo of paginasHtml) {
@@ -328,7 +334,7 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     }
   });
 
-  it('public/favicon.svg, public/favicon.ico e todas as 16 paginas HTML devem usar o simbolo oficial do Aresta', () => {
+  it('public/favicon.svg, public/favicon.ico e todas as 17 paginas HTML devem usar o simbolo oficial do Aresta', () => {
     const faviconSvg = fs.readFileSync('public/favicon.svg', 'utf8');
     expect(faviconSvg).toContain('#ea5341');
     expect(faviconSvg).not.toContain('#863bff');
@@ -350,7 +356,8 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
       'privacidade-contribuidores.html',
       'termos-de-uso-fixalog.html',
       'politica-de-privacidade-fixalog.html',
-      'contribuir.html'
+      'contribuir.html',
+      'excluir-conta.html'
     ];
 
     for (const arquivo of paginasHtml) {
@@ -381,6 +388,20 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(htmlPrerenderizado).toContain('https://github.com/orgs/aresta-climb/discussions');
     expect(htmlPrerenderizado).toContain('https://github.com/aresta-climb/aresta_api/tree/main/pmas');
     expect(htmlPrerenderizado).not.toContain('Propostas de Evolução do Aresta');
+  });
+
+  it('excluir-conta.html e public/docs/excluir-conta.md devem pré-renderizar o fluxo público de exclusão de conta e dados do Aresta Climb', async () => {
+    const { injetarMarkdownPrerenderizado } = await import('./vitePluginMarkdownSsg.js');
+    const htmlBruto = fs.readFileSync('excluir-conta.html', 'utf8');
+    expect(htmlBruto).toContain('data-doc="/docs/excluir-conta.md"');
+    expect(htmlBruto).toContain('id="markdown-container"');
+    expect(htmlBruto).toContain('src="/src/principalDocumentos.js"');
+
+    const htmlPrerenderizado = injetarMarkdownPrerenderizado(htmlBruto, 'public');
+    expect(htmlPrerenderizado).toContain('data-prerenderizado="true"');
+    expect(htmlPrerenderizado).toContain('Exclusão de Conta e Dados');
+    expect(htmlPrerenderizado).toContain('contato@arestaclimb.com');
+    expect(htmlPrerenderizado).toContain('7 dias');
   });
 });
 

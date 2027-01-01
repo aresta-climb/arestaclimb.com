@@ -171,6 +171,7 @@
   "index.rodape.priv_contrib": "Privacidad (Contribuidores)",
   "index.rodape.termos_fixalog": "Términos (Fixalog)",
   "index.rodape.priv_fixalog": "Privacidad (Fixalog)",
+  "index.rodape.excluir_conta": "Eliminar Cuenta",
   "index.rodape.col_projeto": "Proyecto",
   "index.rodape.org_github": "Organización en GitHub",
   "index.rodape.repo_app": "aresta_app (Móvil)",
@@ -313,5 +314,7 @@
   "docs.termos_fixalog.titulo": "Aresta Climb — Términos de Uso (Fixalog)",
   "docs.termos_fixalog.descricao": "Términos de uso y directrices técnicas para la auditoría y catalogación de protecciones fijas con Fixalog.",
   "docs.priv_fixalog.titulo": "Aresta Climb — Política de Privacidad (Fixalog)",
-  "docs.priv_fixalog.descricao": "Política de privacidad de Fixalog: auditoría de protecciones, soberanía de datos y arquitectura offline-first."
+  "docs.priv_fixalog.descricao": "Política de privacidad de Fixalog: auditoría de protecciones, soberanía de datos y arquitectura offline-first.",
+  "docs.excluir_conta.titulo": "Aresta Climb — Eliminar Cuenta",
+  "docs.excluir_conta.descricao": "Cómo solicitar la eliminación definitiva de tu cuenta y datos en Aresta Climb, el período de carencia de 7 días y qué se elimina."
 }

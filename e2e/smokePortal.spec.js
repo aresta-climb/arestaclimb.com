@@ -12,6 +12,7 @@ const ROTAS_PRINCIPAIS = [
   '/editor/beta/',
   '/termos-de-uso',
   '/politica-de-privacidade',
+  '/excluir-conta',
   '/termos-de-uso-fixalog',
   '/contato',
   '/contribuir',
@@ -20,10 +21,12 @@ const ROTAS_PRINCIPAIS = [
   '/ar/',
   '/ar/editor',
   '/en/termos-de-uso',
+  '/en/excluir-conta',
+  '/ar/excluir-conta',
   '/ar/termos-de-uso-fixalog',
 ];
 
-const ROTAS_ACESSIBILIDADE = ['/', '/app', '/editor', '/termos-de-uso', '/en/', '/ja/', '/ar/'];
+const ROTAS_ACESSIBILIDADE = ['/', '/app', '/editor', '/termos-de-uso', '/excluir-conta', '/en/', '/ja/', '/ar/'];
 
 test.beforeAll(async () => {
   const iniciado = await iniciarServidorDistCsp();

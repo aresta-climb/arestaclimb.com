@@ -13,7 +13,7 @@ import { reescreverAncoraPrivacidadeWeb } from './vitePluginMarkdownSsg.js';
 
 const ORIGEM_PUBLICA = 'https://arestaclimb.com';
 
-/** As 14 páginas públicas que possuem variantes estáticas nos 9 idiomas oficiais. */
+/** As 15 páginas públicas que possuem variantes estáticas nos 9 idiomas oficiais. */
 export const PAGINAS_PUBLICAS_LOCALIZADAS = new Set([
   'index.html',
   'app.html',
@@ -22,6 +22,7 @@ export const PAGINAS_PUBLICAS_LOCALIZADAS = new Set([
   'editor/beta/certificado-instalado/index.html',
   'contato.html',
   'contribuir.html',
+  'excluir-conta.html',
   'termos-de-uso.html',
   'politica-de-privacidade.html',
   'politica-de-privacidade-editor.html',
@@ -327,7 +328,7 @@ export function traduzirDocumentoHtml({
     }
   }
 
-  // 4. Injeta seletor de idioma nas 14 páginas públicas (exceto download/comunidade)
+  // 4. Injeta seletor de idioma nas 15 páginas públicas (exceto download/comunidade)
   if (PAGINAS_PUBLICAS_LOCALIZADAS.has(arquivoRelativo)) {
     const containerAcoes = documento.querySelector('.nav-actions, .topbar-actions');
     for (const antigo of containerAcoes.querySelectorAll('.seletor-idioma')) {

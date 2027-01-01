@@ -28,23 +28,24 @@ Este projeto usa a arquitetura de Múltiplas Páginas (MPA) configurada no Vite.
 - `/politica-de-privacidade-fixalog` ➔ Renderiza `politica-de-privacidade-fixalog.md`
 - `/privacidade-contribuidores` ➔ Renderiza `privacidade-contribuidores.md`
 - `/contato` ➔ Renderiza `contato.md`
+- `/excluir-conta` ➔ Página pública de exclusão de conta e dados do Aresta Climb (`excluir-conta.md`, exigida pelas lojas móveis e pré-renderizada nos 9 idiomas)
 - `/contribuir` ➔ Guia unificado de contribuição aberta, PMAs, dados abertos (`ODbL 1.0` em `dinamico.arestaclimb.com`) e licenças (`contribuir.md`, pré-renderizado via SSG)
 - `/comunidade` ➔ Redirecionamento para a comunidade oficial no WhatsApp (`noindex`)
 - `/404` ➔ Página de erro e redirecionamento de rotas inexistentes (`404.html`, `noindex`)
 
-Os documentos de origem ficam na pasta `/public/docs/` (72 arquivos Markdown ao todo: 8 documentos canônicos `pt-BR` na raiz e paridade 1:1 nas 8 subpastas traduzidas `/public/docs/{en,es,fr,de,it,nl,ja,ar}/`, conforme `CATALOGO_IDIOMAS_OFICIAIS_ARESTA` de `aresta_api`). Os 4 documentos legais dos aplicativos (`termos-de-uso*.md` e `politica-de-privacidade*.md`) preservam a âncora canônica `(#privacy-policy)` para navegação offline nos apps móveis, enquanto o plugin SSG reescreve `href="#privacy-policy"` apenas no HTML web compilado para `/<lang>/politica-de-privacidade*`.
+Os documentos de origem ficam na pasta `/public/docs/` (81 arquivos Markdown ao todo: 9 documentos canônicos `pt-BR` na raiz e paridade 1:1 nas 8 subpastas traduzidas `/public/docs/{en,es,fr,de,it,nl,ja,ar}/`, conforme `CATALOGO_IDIOMAS_OFICIAIS_ARESTA` de `aresta_api`). Os 4 documentos legais dos aplicativos (`termos-de-uso*.md` e `politica-de-privacidade*.md`) preservam a âncora canônica `(#privacy-policy)` para navegação offline nos apps móveis, enquanto o plugin SSG reescreve `href="#privacy-policy"` apenas no HTML web compilado para `/<lang>/politica-de-privacidade*`.
 
 ## 🌍 Internacionalização Estática (SSG em 9 Idiomas)
 
-O portal gera estaticamente em tempo de build (`src/vitePluginI18nSsg.js` + `src/tradutorHtmlSsg.js`) todas as 14 páginas públicas nos 9 idiomas oficiais de `aresta_api` (`pt-BR` na raiz `/` e `/en/`, `/es/`, `/fr/`, `/de/`, `/it/`, `/nl/`, `/ja/`, `/ar/` mantendo slugs canônicos idênticos):
+O portal gera estaticamente em tempo de build (`src/vitePluginI18nSsg.js` + `src/tradutorHtmlSsg.js`) todas as 15 páginas públicas nos 9 idiomas oficiais de `aresta_api` (`pt-BR` na raiz `/` e `/en/`, `/es/`, `/fr/`, `/de/`, `/it/`, `/nl/`, `/ja/`, `/ar/` mantendo slugs canônicos idênticos):
 - **Dicionários tipados por paridade (`src/i18n/*.json`):** validados 1:1 em CI contra `CATALOGO_IDIOMAS_OFICIAIS_ARESTA` e contra todos os marcadores `data-i18n*` das páginas HTML (zero chaves faltantes, órfãs ou vazias, e zero bloat de dicionários no JS do navegador).
 - **Seletor acessível e banner discreto (`src/seletorIdioma.js`):** seletor `<details class="seletor-idioma">` sem bandeiras (`ISO · Nome Autônimo`) em todas as páginas públicas preservando a rota atual, e banner discreto opcional apenas na raiz `/` sugerindo o idioma do navegador sem redirecionamento automático.
 - **Árabe RTL com fonte self-hosted:** páginas sob `/ar/` emitem `<html lang="ar" dir="rtl">`, carregam `NotoSansArabic` a partir de `public/fonts/` sob `font-src 'self'` e zeram `letter-spacing` para preservar ligaduras cursivas.
-- **Sitemap e `hreflang`:** `src/vitePluginSitemap.js` emite `dist/sitemap.xml` com `xmlns:xhtml`, 108 URLs canônicas (12 páginas indexáveis × 9 idiomas) e links `<xhtml:link rel="alternate" hreflang="...">` com `x-default` apontando para `pt-BR` na raiz.
+- **Sitemap e `hreflang`:** `src/vitePluginSitemap.js` emite `dist/sitemap.xml` com `xmlns:xhtml`, 117 URLs canônicas (13 páginas indexáveis × 9 idiomas) e links `<xhtml:link rel="alternate" hreflang="...">` com `x-default` apontando para `pt-BR` na raiz.
 
 ## 🔍 SEO, Sitemap Automatizado e Subdomínios
 
-- **Geração Automática de `sitemap.xml` (`src/vitePluginSitemap.js`):** Durante o `npm run build` (e em tempo real em `GET /sitemap.xml` no modo dev/preview), o plugin do Vite gera as 108 URLs indexáveis nos 9 idiomas com `xmlns:xhtml` e `hreflang="x-default"` apontando para `pt-BR`, ignorando páginas `noindex`. O `public/robots.txt` declara tanto `https://arestaclimb.com/sitemap.xml` quanto o sitemap dinâmico da vitrine `https://arestaclimb.com/croquis/sitemap.xml`.
+- **Geração Automática de `sitemap.xml` (`src/vitePluginSitemap.js`):** Durante o `npm run build` (e em tempo real em `GET /sitemap.xml` no modo dev/preview), o plugin do Vite gera as 117 URLs indexáveis nos 9 idiomas com `xmlns:xhtml` e `hreflang="x-default"` apontando para `pt-BR`, ignorando páginas `noindex`. O `public/robots.txt` declara tanto `https://arestaclimb.com/sitemap.xml` quanto o sitemap dinâmico da vitrine `https://arestaclimb.com/croquis/sitemap.xml`.
 - **App Links / Universal Links (`.well-known/`):** `public/.well-known/assetlinks.json` e `public/.well-known/apple-app-site-association` (restrito a `/croquis/?*`) habilitam abertura nativa de URLs `/croquis/<uid>/<slug>` no aplicativo móvel mantendo páginas institucionais (`/`, `/editor`, `/termos-de-uso`) no navegador.
 - **Regras para Subdomínios na Cloudflare / Storage:**
   - **`serving.arestaclimb.com` (Storage / R2):** O arquivo de referência versionado em `public/serving-robots.txt` deve ser publicado como `robots.txt` na raiz do bucket `serving.arestaclimb.com`, permitindo que imagens vinculadas sejam indexadas (`Allow: /`), mas bloqueando arquivos de dados (`*.binarypb`, `*.yaml`, `*.yml`) e pastas de instaladores (`/editor-macos/`, `/editor-beta/`, `/flatpak/`).

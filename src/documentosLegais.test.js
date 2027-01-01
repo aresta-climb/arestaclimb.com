@@ -617,10 +617,11 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
     }
   });
 
-  it('todos os 8 documentos Markdown da raiz devem possuir paridade 1:1 nas 8 subpastas traduzidas (72 arquivos ao todo) preservando links e licenças obrigatórios', () => {
+  it('todos os 9 documentos Markdown da raiz devem possuir paridade 1:1 nas 8 subpastas traduzidas (81 arquivos ao todo) preservando links e licenças obrigatórios', () => {
     const arquivosRaiz = [
       'contato.md',
       'contribuir.md',
+      'excluir-conta.md',
       'politica-de-privacidade.md',
       'politica-de-privacidade-editor.md',
       'politica-de-privacidade-fixalog.md',
@@ -663,6 +664,68 @@ describe('Clareza e Linguagem Acessível dos Documentos Legais', () => {
         'Google DeepMind PARDIG',
       ]) {
         expect(contribuir, `${locale}/contribuir.md deve citar ${fonte}`).toContain(fonte);
+      }
+    }
+  });
+
+  it('todas as 9 versões de excluir-conta.md devem documentar exclusão in-app e por e-mail, carência de 7 dias, ocultação em 30 min, aviso pt-BR e zero jargão técnico ou Supabase', () => {
+    const excluirContaTodos = [
+      { locale: 'pt', caminho: 'public/docs/excluir-conta.md' },
+      ...IDIOMAS_TRADUZIDOS_ARESTA.map((locale) => ({
+        locale,
+        caminho: `public/docs/${locale}/excluir-conta.md`,
+      })),
+    ];
+
+    const caminhoRaiz = path.resolve('public/docs/excluir-conta.md');
+    expect(fs.existsSync(caminhoRaiz), 'Arquivo ausente: public/docs/excluir-conta.md').toBe(true);
+    const totalSecoesRaiz = (
+      normalizarEol(fs.readFileSync(caminhoRaiz, 'utf8')).match(/^##\s+/gm) || []
+    ).length;
+    expect(totalSecoesRaiz).toBeGreaterThanOrEqual(6);
+
+    for (const { locale, caminho } of excluirContaTodos) {
+      const caminhoAbsoluto = path.resolve(caminho);
+      expect(fs.existsSync(caminhoAbsoluto), `Arquivo ausente: ${caminho}`).toBe(true);
+      const conteudo = normalizarEol(fs.readFileSync(caminhoAbsoluto, 'utf8'));
+      const secoes = (conteudo.match(/^##\s+/gm) || []).length;
+
+      expect(secoes, `${caminho} deve possuir exatamente ${totalSecoesRaiz} seções (##)`).toBe(
+        totalSecoesRaiz,
+      );
+      expect(conteudo, `${caminho} deve conter mailto:contato@arestaclimb.com`).toContain(
+        'mailto:contato@arestaclimb.com',
+      );
+      expect(conteudo, `${caminho} deve mencionar a licença ODbL 1.0`).toContain('ODbL 1.0');
+      expect(conteudo, `${caminho} deve mencionar a licença MPL 2.0`).toMatch(/MPL\s+2\.0/);
+      expect(conteudo, `${caminho} deve linkar /politica-de-privacidade`).toContain(
+        '/politica-de-privacidade',
+      );
+      expect(conteudo, `${caminho} deve linkar /termos-de-uso`).toContain('/termos-de-uso');
+      expect(conteudo, `${caminho} deve linkar /contato`).toContain('/contato');
+      expect(
+        regexPrazo7DiasPorLocale[locale].test(conteudo),
+        `${caminho} deve citar o prazo de carência de 7 dias no idioma ${locale}`,
+      ).toBe(true);
+      expect(
+        regexPrazoOcultacao30MinutosPorLocale[locale].test(conteudo),
+        `${caminho} deve informar o prazo de ocultação de até 30 minutos no idioma ${locale}`,
+      ).toBe(true);
+      expect(
+        regexPrazoOcultacaoLegado10Minutos.test(conteudo),
+        `${caminho} não deve manter prazo legado de 10 minutos`,
+      ).toBe(false);
+      expect(/\bsupabase\b/i.test(conteudo), `${caminho} não deve mencionar Supabase`).toBe(false);
+
+      for (const { descricao, regex } of padroesTecnicosProibidos) {
+        expect(regex.test(conteudo), `${caminho} não deve conter ${descricao}`).toBe(false);
+      }
+
+      if (locale !== 'pt') {
+        expect(
+          conteudo,
+          `${caminho} deve conter o aviso de prevalência da versão original em pt-BR`,
+        ).toContain(AVISOS_PREVALENCIA_PT_BR[locale]);
       }
     }
   });
