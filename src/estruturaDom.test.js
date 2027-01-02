@@ -262,9 +262,12 @@ describe('Estrutura Semântica e Integridade das Páginas HTML', () => {
     expect(html).toContain('Monitorado com Sentry');
   });
 
-  it('public/robots.txt deve bloquear /cdn-cgi/, permitir rastreamento e referenciar sitemaps principal e de croquis', () => {
-    const robots = fs.readFileSync('public/robots.txt', 'utf8');
+  it('public/robots.txt deve bloquear /cdn-cgi/ e crawlers ruidosos, permitir rastreamento e referenciar sitemaps principal e de croquis', () => {
+    const robots = fs.readFileSync('public/robots.txt', 'utf8').replace(/\r\n/g, '\n');
 
+    expect(robots).toContain('User-agent: Epochal-Search\nDisallow: /');
+    expect(robots).toContain('User-agent: MJ12bot\nDisallow: /');
+    expect(robots).toContain('User-agent: SemrushBot\nDisallow: /');
     expect(robots).toContain('User-agent: *');
     expect(robots).toContain('Disallow: /cdn-cgi/');
     expect(robots).toContain('Allow: /');
