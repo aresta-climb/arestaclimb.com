@@ -225,6 +225,24 @@ export function ehExcecaoScriptExternoInjetado(quadros) {
   );
 }
 
+/**
+ * Indica se o cliente web deve recorrer automaticamente ao `DSN_SENTRY_WEB_PADRAO`
+ * quando nenhum DSN explícito foi informado.
+ *
+ * Restringe o envio automático aos ambientes `production` e `preview` fora do modo
+ * de testes automatizados (`MODE === 'test'`), evitando poluição de eventos no Sentry
+ * durante execuções do Vitest, Stryker ou desenvolvimento local em `localhost`.
+ *
+ * @param {{ ambiente: string, modoExecucao?: string }} opcoes
+ * @returns {boolean}
+ */
+export function deveUsarDsnPadraoSentry({
+  ambiente,
+  modoExecucao = import.meta.env.MODE,
+}) {
+  return modoExecucao !== 'test' && ambiente !== 'development';
+}
+
 function gerarIdEventoHex() {
   return crypto.randomUUID().replace(/-/g, '');
 }
@@ -236,6 +254,7 @@ function gerarIdEventoHex() {
  *   dsn?: string,
  *   servico?: string,
  *   ambiente?: string,
+ *   modoExecucao?: string,
  *   urlPagina?: string,
  *   userAgent?: string,
  *   estaOnline?: boolean,
@@ -246,12 +265,20 @@ function gerarIdEventoHex() {
  */
 export async function enviarExcecaoSentryWeb(erro, opcoes = {}) {
   const objetoGlobal = opcoes.objetoGlobal !== undefined ? opcoes.objetoGlobal : window;
+  const urlPagina = opcoes.urlPagina !== undefined ? opcoes.urlPagina : window.location.href;
+  const ambiente = opcoes.ambiente || resolverAmbientePorUrl(urlPagina);
+  const dsnPadraoElegivel = deveUsarDsnPadraoSentry({
+    ambiente,
+    modoExecucao: opcoes.modoExecucao,
+  })
+    ? DSN_SENTRY_WEB_PADRAO
+    : '';
   const dsnEfetivo =
     opcoes.dsn !== undefined
       ? opcoes.dsn
       : (objetoGlobal && objetoGlobal.__ARESTA_SENTRY_DSN__) ||
         import.meta.env.VITE_SENTRY_DSN ||
-        DSN_SENTRY_WEB_PADRAO;
+        dsnPadraoElegivel;
 
   const config = extrairConfiguracaoDsnSentry(dsnEfetivo);
   if (!config) {
@@ -281,8 +308,6 @@ export async function enviarExcecaoSentryWeb(erro, opcoes = {}) {
   const eventId = gerarIdEventoHex();
   const timestamp = new Date().toISOString();
   const servico = opcoes.servico || 'aresta-web';
-  const urlPagina = opcoes.urlPagina !== undefined ? opcoes.urlPagina : window.location.href;
-  const ambiente = opcoes.ambiente || resolverAmbientePorUrl(urlPagina);
   const userAgent = opcoes.userAgent !== undefined ? opcoes.userAgent : navigator.userAgent;
 
   const payloadEvento = {
