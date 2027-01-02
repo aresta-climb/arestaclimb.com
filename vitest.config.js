@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     environment: 'jsdom',
+    setupFiles: ['./scripts/setupVitestIsolamentoRede.mjs'],
     include: ['src/**/*.test.js'],
     coverage: {
       provider: 'v8',

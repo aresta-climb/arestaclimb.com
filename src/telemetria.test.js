@@ -7,6 +7,7 @@ import {
   extrairQuadrosPilhaNavegador,
   extrairImagensDebugMeta,
   resolverAmbientePorUrl,
+  deveUsarDsnPadraoSentry,
   enviarExcecaoSentryWeb,
   inicializarMonitoramentoErrosSentry,
 } from './telemetria.js';
@@ -239,16 +240,93 @@ describe('telemetria.js — Monitoramento de Exceções Client-Side (Sentry Enve
       expect(payloadStr.exception.values[0].value).toBe('Rejeição simples');
     });
 
-    it('usa DSN padrão e envia envelope HTTP real via fetch nativo para servidor local', async () => {
-      const fetchFake = criarFetchFake();
-      fetchFake.registrarErroRede('https://o4511980548849664.ingest.us.sentry.io/*', new Error('Off'));
+    it('bloqueia DSN padrão em modo de testes ou desenvolvimento local e usa DSN padrão apenas em production/preview', async () => {
+      expect(deveUsarDsnPadraoSentry({ ambiente: 'production', modoExecucao: 'production' })).toBe(true);
+      expect(deveUsarDsnPadraoSentry({ ambiente: 'preview', modoExecucao: 'production' })).toBe(true);
+      expect(deveUsarDsnPadraoSentry({ ambiente: 'development', modoExecucao: 'production' })).toBe(false);
+      expect(deveUsarDsnPadraoSentry({ ambiente: 'development', modoExecucao: 'development' })).toBe(false);
+      expect(deveUsarDsnPadraoSentry({ ambiente: 'production', modoExecucao: 'test' })).toBe(false);
+      expect(deveUsarDsnPadraoSentry({ ambiente: 'preview', modoExecucao: 'test' })).toBe(false);
+      expect(deveUsarDsnPadraoSentry({ ambiente: 'production' })).toBe(false);
 
+      const fetchFake = criarFetchFake({
+        rotas: {
+          'https://o4511980548849664.ingest.us.sentry.io/*': { status: 200 },
+        },
+      });
+
+      // Em modo de teste padrão (Vitest), nunca recorre ao DSN padrão real
+      expect(
+        await enviarExcecaoSentryWeb('Falha durante teste', {
+          urlPagina: 'https://arestaclimb.com/',
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(false);
+
+      // Em desenvolvimento local (localhost), nunca recorre ao DSN padrão real
+      expect(
+        await enviarExcecaoSentryWeb('Falha em localhost', {
+          urlPagina: 'http://localhost:5173/editor',
+          modoExecucao: 'development',
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(false);
+      expect(fetchFake.requisicoes).toHaveLength(0);
+
+      // Em preview fora de teste, recorre ao DSN padrão real
+      expect(
+        await enviarExcecaoSentryWeb('Falha em preview', {
+          urlPagina: 'https://pr-42.arestaclimb-com.pages.dev/',
+          modoExecucao: 'production',
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(true);
+      expect(fetchFake.requisicoes).toHaveLength(1);
+      expect(JSON.parse(fetchFake.requisicoes[0].corpo.split('\n')[2]).environment).toBe('preview');
+
+      // Em produção fora de teste, usa DSN padrão e retorna false se a rede falhar
+      fetchFake.registrarErroRede('https://o4511980548849664.ingest.us.sentry.io/*', new Error('Off'));
       const ok = await enviarExcecaoSentryWeb('Falha com DSN padrão', {
+        urlPagina: 'https://arestaclimb.com/',
+        modoExecucao: 'production',
         fetchImpl: fetchFake.fetch,
       });
       expect(ok).toBe(false);
-      expect(fetchFake.requisicoes).toHaveLength(1);
+      expect(fetchFake.requisicoes).toHaveLength(2);
 
+      // Opt-in explícito via __ARESTA_SENTRY_DSN__ funciona mesmo em localhost/test
+      window.__ARESTA_SENTRY_DSN__ = 'https://optin@o1.ingest.sentry.io/88';
+      fetchFake.registrarRota('https://o1.ingest.sentry.io/api/88/envelope/*', { status: 200 });
+      expect(
+        await enviarExcecaoSentryWeb('Falha com opt-in global', {
+          urlPagina: 'http://localhost:5173/',
+          fetchImpl: fetchFake.fetch,
+        }),
+      ).toBe(true);
+      expect(fetchFake.requisicoes).toHaveLength(3);
+      delete window.__ARESTA_SENTRY_DSN__;
+
+      // Opt-in explícito via VITE_SENTRY_DSN funciona mesmo em localhost/test
+      const dsnEnvAnterior = import.meta.env.VITE_SENTRY_DSN;
+      import.meta.env.VITE_SENTRY_DSN = 'https://envoptin@o1.ingest.sentry.io/89';
+      fetchFake.registrarRota('https://o1.ingest.sentry.io/api/89/envelope/*', { status: 200 });
+      try {
+        expect(
+          await enviarExcecaoSentryWeb('Falha com opt-in env', {
+            urlPagina: 'http://localhost:5173/',
+            fetchImpl: fetchFake.fetch,
+          }),
+        ).toBe(true);
+        expect(fetchFake.requisicoes).toHaveLength(4);
+      } finally {
+        if (dsnEnvAnterior === undefined) {
+          delete import.meta.env.VITE_SENTRY_DSN;
+        } else {
+          import.meta.env.VITE_SENTRY_DSN = dsnEnvAnterior;
+        }
+      }
+
+      // Opt-in explícito via opcoes.dsn contra servidor HTTP local real em 127.0.0.1
       const envelopesRecebidos = [];
       const servidor = http.createServer((req, res) => {
         let corpo = '';
